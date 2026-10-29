@@ -1,0 +1,5 @@
+minimumReleaseAge: 1440
+allowBuilds:
+  core-js: false
+  fsevents: false
+  puppeteer: false
