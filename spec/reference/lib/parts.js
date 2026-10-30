@@ -4,7 +4,7 @@ const JSZip = require('jszip');
 const { normalizeParts, RULES } = require('./normalize');
 
 const MAX_SNIPPET = 120;
-const utf8 = new TextDecoder('utf-8', { fatal: true });
+const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 async function unpackXlsx(buffer) {
   const zip = await JSZip.loadAsync(buffer);
@@ -46,7 +46,8 @@ function diffPart(name, actual, expected) {
       return `differs: ${name} line ${i + 1}: expected «${clip(eLines[i] || '')}» got «${clip(aLines[i] || '')}»`;
     }
   }
-  return null;
+  // Bytes differ but no line does (e.g. a stray BOM): never report equal.
+  return `differs: ${name} (bytes differ, no line difference)`;
 }
 
 function diffParts(actual, expected) {

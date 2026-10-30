@@ -20,6 +20,14 @@ describe('reference parts', () => {
     expect(diffParts(parts({ p: 'a' }), parts({ p: 'a' }))).to.deep.equal([]);
   });
 
+  it('detects byte-only differences such as a BOM', () => {
+    const a = new Map([['p', Buffer.from([0xef, 0xbb, 0xbf, 0x61])]]);
+    const e = new Map([['p', Buffer.from([0x61])]]);
+    const out = diffParts(a, e);
+    expect(out).to.have.length(1);
+    expect(out[0]).to.match(/^differs: p/);
+  });
+
   it('reports binary parts by sha256', () => {
     const a = new Map([['b', Buffer.from([0, 1, 2])]]);
     const e = new Map([['b', Buffer.from([0, 1, 3])]]);
