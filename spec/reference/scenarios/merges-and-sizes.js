@@ -1,6 +1,6 @@
 module.exports = {
   name: 'merges-and-sizes',
-  writers: ['memory'],
+  writers: ['memory', 'stream', 'stream-inline'],
   build(wb) {
     const ws = wb.addWorksheet('Merges');
     ws.mergeCells('A1:C2');

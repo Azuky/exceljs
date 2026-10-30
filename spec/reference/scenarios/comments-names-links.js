@@ -1,6 +1,6 @@
 module.exports = {
   name: 'comments-names-links',
-  writers: ['memory'],
+  writers: ['memory', 'stream', 'stream-inline'],
   build(wb) {
     const ws = wb.addWorksheet('Misc');
     ws.getCell('A1').value = 'With note';

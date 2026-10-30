@@ -1,6 +1,6 @@
 module.exports = {
   name: 'styles-and-numfmt',
-  writers: ['memory'],
+  writers: ['memory', 'stream', 'stream-inline'],
   build(wb) {
     const ws = wb.addWorksheet('Styles');
     ws.getCell('A1').value = 'Bold red';

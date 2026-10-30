@@ -2,8 +2,20 @@ const fs = require('fs');
 const path = require('path');
 const ExcelJS = require('../../../lib/exceljs.nodejs');
 const { writeScenario } = require('../../reference/lib/write');
-const { unpackXlsx } = require('../../reference/lib/parts');
+const { unpackXlsx, diffParts } = require('../../reference/lib/parts');
+const { normalizeParts } = require('../../reference/lib/normalize');
+const { pinTimezone, restoreTimezone } = require('../../reference/lib/fixed');
 const { scenarios } = require('../../reference/scenarios');
+const { PROTECTION } = require('../../reference/scenarios/sheet-views-protection');
+const encryptor = require('../../../lib/utils/encryptor');
+
+let previousTz;
+beforeAll(() => {
+  previousTz = pinTimezone();
+});
+afterAll(() => {
+  restoreTimezone(previousTz);
+});
 
 describe('reference writeScenario', () => {
   it('writes every registered scenario with each declared writer', async () => {
@@ -41,5 +53,46 @@ describe('reference writeScenario', () => {
       .filter((f) => f !== 'index.js')
       .map((f) => path.basename(f, '.js'));
     expect([...names].sort()).to.deep.equal(files.sort());
+  });
+
+  it('every scenario writes identically twice', { timeout: 60000 }, async () => {
+    for (const scenario of scenarios) {
+      for (const writerId of scenario.writers) {
+        const a = normalizeParts(await unpackXlsx(await writeScenario(ExcelJS, scenario, writerId)));
+        const b = normalizeParts(await unpackXlsx(await writeScenario(ExcelJS, scenario, writerId)));
+        expect(diffParts(a, b), `${scenario.name}/${writerId}`).to.deep.equal([]);
+      }
+    }
+  });
+
+  it('pivot source value missing from sharedItems throws', async () => {
+    const scenario = {
+      name: 'pivot-missing',
+      writers: ['memory'],
+      build(wb) {
+        const source = wb.addWorksheet('Source');
+        source.addRows([
+          ['A', 'B', 'C'],
+          ['a1', 'b1', 1],
+          ['a2', 'b2', 2],
+        ]);
+        const pivot = wb.addWorksheet('Pivot');
+        pivot.addPivotTable({ sourceSheet: source, rows: ['A'], columns: ['B'], values: ['C'], metric: 'sum' });
+        // sharedItems were captured by addPivotTable; this value is not among them
+        source.getCell('A3').value = 'a-new';
+      },
+    };
+    let error;
+    try {
+      await writeScenario(ExcelJS, scenario, 'memory');
+    } catch (e) {
+      error = e;
+    }
+    expect(error).to.be.an('error');
+    expect(error.message).to.match(/not in sharedItems/);
+  });
+
+  it('protect hash for the fixed salt is frozen', () => {
+    expect(encryptor.convertPasswordToHash('pass', 'SHA512', PROTECTION.salt, 1)).to.equal(PROTECTION.hash);
   });
 });

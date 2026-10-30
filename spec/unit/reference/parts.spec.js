@@ -47,6 +47,28 @@ describe('reference parts', () => {
     expect(text).to.include('>1970-01-01T00:00:00Z</dcterms:modified>');
     expect(text).to.not.include('2024');
     expect(out.get('xl/other.xml').toString()).to.equal(other);
+    // uuids outside worksheet parts are left alone
+    const styles = '<x>{11111111-2222-3333-4444-555555555555}</x>';
+    expect(
+      normalizeParts(parts({ 'xl/styles.xml': styles }))
+        .get('xl/styles.xml')
+        .toString(),
+    ).to.equal(styles);
+  });
+
+  it('normalizes worksheet uuids by first appearance', () => {
+    const norm = (text) =>
+      normalizeParts(parts({ 'xl/worksheets/sheet1.xml': text }))
+        .get('xl/worksheets/sheet1.xml')
+        .toString();
+    const A = '{AAAAAAAA-0000-0000-0000-000000000001}';
+    const B = '{bbbbbbbb-0000-0000-0000-000000000002}';
+    const C = '{CCCCCCCC-0000-0000-0000-000000000003}';
+    const D = '{DDDDDDDD-0000-0000-0000-000000000004}';
+    const P = (n) => `{00000000-0000-0000-0000-00000000000${n}}`;
+    expect(norm(`${A}|${B}|${A}`)).to.equal(`${P(1)}|${P(2)}|${P(1)}`);
+    expect(norm(`${A}|${B}|${A}`)).to.equal(norm(`${C}|${D}|${C}`));
+    expect(norm(`${A}|${B}|${A}`)).to.not.equal(norm(`${A}|${B}|${B}`));
   });
 
   it('unpackXlsx returns sorted part names', async () => {

@@ -1,6 +1,6 @@
 module.exports = {
   name: 'validation-and-cf',
-  writers: ['memory'],
+  writers: ['memory', 'stream', 'stream-inline'],
   build(wb) {
     const ws = wb.addWorksheet('Validation');
     ws.getCell('A1').dataValidation = {

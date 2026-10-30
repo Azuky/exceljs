@@ -1,6 +1,6 @@
 module.exports = {
   name: 'stream-writer',
-  writers: ['stream'],
+  writers: ['stream', 'stream-inline'],
   build(wb) {
     const ws = wb.addWorksheet('Stream');
     ws.columns = [
