@@ -38,7 +38,6 @@ module.exports = {
       type: 'dataBar',
       cfvo: [{ type: 'min' }, { type: 'max' }],
       color: { argb: 'FF638EC6' },
-      gradient: true,
     });
     add('H1:H8', {
       type: 'iconSet',
