@@ -62,13 +62,26 @@ describe('reference parts', () => {
         .get('xl/worksheets/sheet1.xml')
         .toString();
     const A = '{AAAAAAAA-0000-0000-0000-000000000001}';
-    const B = '{bbbbbbbb-0000-0000-0000-000000000002}';
+    const B = '{BBBBBBBB-0000-0000-0000-000000000002}';
     const C = '{CCCCCCCC-0000-0000-0000-000000000003}';
     const D = '{DDDDDDDD-0000-0000-0000-000000000004}';
     const P = (n) => `{00000000-0000-0000-0000-00000000000${n}}`;
-    expect(norm(`${A}|${B}|${A}`)).to.equal(`${P(1)}|${P(2)}|${P(1)}`);
-    expect(norm(`${A}|${B}|${A}`)).to.equal(norm(`${C}|${D}|${C}`));
-    expect(norm(`${A}|${B}|${A}`)).to.not.equal(norm(`${A}|${B}|${B}`));
+    const doc = (x, y, uri) =>
+      `<ext uri="${uri}"><x14:id>${x}</x14:id></ext><x14:cfRule id="${x}"/><x14:cfRule id="${y}"/><x14:id>${y}</x14:id>`;
+    const URI = '{78C0D931-6437-407d-A8EE-F0AAD7539E65}';
+    // pairing: ids and <x14:id> map consistently, by first appearance
+    expect(norm(doc(A, B, URI))).to.equal(doc(P(1), P(2), URI));
+    expect(norm(doc(A, B, URI))).to.equal(norm(doc(C, D, URI)));
+    expect(norm(doc(A, B, URI))).to.not.equal(norm(doc(A, A, URI)));
+    // uri GUIDs are constants: never rewritten, and a change in one stays visible
+    const other = '{78C0D931-6437-407d-A8EE-F0AAD7539E66}';
+    expect(norm(doc(A, B, URI))).to.include(`uri="${URI}"`);
+    const a = parts({ 'xl/worksheets/sheet1.xml': doc(A, B, URI) });
+    const b = parts({ 'xl/worksheets/sheet1.xml': doc(A, B, other) });
+    expect(diffParts(normalizeParts(a), normalizeParts(b))).to.have.length(1);
+    // case-only difference in an id is not hidden
+    const lower = doc(A, B, URI).replace(A, A.toLowerCase());
+    expect(norm(lower)).to.include(A.toLowerCase());
   });
 
   it('unpackXlsx returns sorted part names', async () => {
