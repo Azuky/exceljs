@@ -1,0 +1,53 @@
+const JSZip = require('jszip');
+const { unpackXlsx, normalizeParts, diffParts } = require('../../reference/lib/parts');
+
+const parts = (obj) => new Map(Object.entries(obj).map(([k, v]) => [k, Buffer.from(v)]));
+
+describe('reference parts', () => {
+  it('reports missing and extra parts', () => {
+    expect(diffParts(parts({ b: 'x', c: 'x' }), parts({ a: 'x', b: 'x' }))).to.deep.equal([
+      'extra part: c',
+      'missing part: a',
+    ]);
+  });
+
+  it('diff message names part and first differing line', () => {
+    const big = (n) => `${'same line\n'.repeat(2)}${'x'.repeat(1024 * 1024)}${n}\n`;
+    const out = diffParts(parts({ p: big('A') }), parts({ p: big('B') }));
+    expect(out).to.have.length(1);
+    expect(out[0]).to.include('differs: p line 3').and.to.include('«').and.to.include('»');
+    expect(out[0].length).to.be.below(400);
+    expect(diffParts(parts({ p: 'a' }), parts({ p: 'a' }))).to.deep.equal([]);
+  });
+
+  it('reports binary parts by sha256', () => {
+    const a = new Map([['b', Buffer.from([0, 1, 2])]]);
+    const e = new Map([['b', Buffer.from([0, 1, 3])]]);
+    expect(diffParts(a, e)[0]).to.match(/^differs: b \(binary, sha256 [0-9a-f]+… vs [0-9a-f]+…\)$/);
+  });
+
+  it('normalizes only core.xml timestamps', () => {
+    const core =
+      '<cp:coreProperties><dc:title>T</dc:title>' +
+      '<dcterms:created xsi:type="dcterms:W3CDTF">2024-05-01T10:00:00Z</dcterms:created>' +
+      '<dcterms:modified xsi:type="dcterms:W3CDTF">2024-05-02T11:00:00Z</dcterms:modified></cp:coreProperties>';
+    const other = '<x>2024-05-01T10:00:00Z</x>';
+    const out = normalizeParts(parts({ 'docProps/core.xml': core, 'xl/other.xml': other }));
+    const text = out.get('docProps/core.xml').toString();
+    expect(text).to.include('<dc:title>T</dc:title>');
+    expect(text).to.include('>1970-01-01T00:00:00Z</dcterms:created>');
+    expect(text).to.include('>1970-01-01T00:00:00Z</dcterms:modified>');
+    expect(text).to.not.include('2024');
+    expect(out.get('xl/other.xml').toString()).to.equal(other);
+  });
+
+  it('unpackXlsx returns sorted part names', async () => {
+    const zip = new JSZip();
+    zip.file('z.xml', 'z');
+    zip.file('dir/m.xml', 'm');
+    zip.file('a.xml', 'a');
+    const map = await unpackXlsx(await zip.generateAsync({ type: 'nodebuffer' }));
+    expect([...map.keys()]).to.deep.equal(['a.xml', 'dir/m.xml', 'z.xml']);
+    expect(map.get('a.xml').toString()).to.equal('a');
+  });
+});
