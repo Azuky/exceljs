@@ -48,7 +48,20 @@ async function readSheet(worksheet) {
     });
     rows.push({ number: row.number, height: row.height, hidden: row.hidden, outlineLevel: row.outlineLevel, cells });
   }
-  return { id: worksheet.id, name: worksheet.name, rows, hyperlinks: [] };
+  // columns and dimensions are only populated while the rows are consumed: read them after the loop
+  const columns = worksheet.columns
+    ? worksheet.columns.map((c) => ({
+        number: c.number,
+        width: c.width,
+        hidden: c.hidden,
+        outlineLevel: c.outlineLevel,
+        style: c.style,
+      }))
+    : null;
+  const dimensions = worksheet.dimensions
+    ? { range: worksheet.dimensions.range, model: worksheet.dimensions.model }
+    : null;
+  return { id: worksheet.id, name: worksheet.name, rows, columns, dimensions, hyperlinks: [] };
 }
 
 // XS-23: the stream reader skips mergeCells today; frozen as-is (no merge data in this model).
@@ -75,7 +88,12 @@ async function readStreamModel(ExcelJS, buffer) {
         hyperlinkGroups.push({ id: value.id, links });
       }
     }
-    const model = { entries, worksheets };
+    // workbook-level info the reader exposes once workbook.xml is parsed (`properties` is the workbookPr xform)
+    const workbook = {
+      properties: (reader.properties && reader.properties.model) || null,
+      model: reader.model || null,
+    };
+    const model = { entries, workbook, worksheets };
     for (const { id, links } of hyperlinkGroups) {
       const sheet = worksheets.find((w) => String(w.id) === String(id));
       if (sheet) sheet.hyperlinks = links;

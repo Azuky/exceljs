@@ -5,8 +5,52 @@
     "styles",
     "worksheet"
   ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId1"
+        }
+      ],
+      "views": [
+        {
+          "height": 16440,
+          "visibility": "visible",
+          "width": 27240,
+          "x": 5980,
+          "y": 2860
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
   "worksheets": [
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 1,
       "name": "Sheet1",

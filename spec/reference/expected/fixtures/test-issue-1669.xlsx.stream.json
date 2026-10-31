@@ -8,8 +8,64 @@
     "worksheet",
     "worksheet"
   ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId1"
+        },
+        {
+          "id": 2,
+          "name": "Sheet2",
+          "rId": "rId2"
+        }
+      ],
+      "views": [
+        {
+          "activeTab": 1,
+          "height": 15990,
+          "visibility": "visible",
+          "width": 29040,
+          "x": 25080,
+          "y": -495
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
   "worksheets": [
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 6,
+          "left": 1,
+          "right": 2,
+          "top": 1
+        },
+        "range": "A1:B6"
+      },
       "hyperlinks": [],
       "id": 1,
       "name": "Sheet1",
@@ -131,6 +187,29 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 6,
+          "left": 1,
+          "right": 2,
+          "top": 1
+        },
+        "range": "A1:B6"
+      },
       "hyperlinks": [],
       "id": 2,
       "name": "Sheet2",

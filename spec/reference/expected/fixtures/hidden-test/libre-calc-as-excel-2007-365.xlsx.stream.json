@@ -5,8 +5,67 @@
     "shared-strings",
     "worksheet"
   ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId2",
+          "state": "visible"
+        }
+      ],
+      "views": [
+        {
+          "activeTab": 0,
+          "firstSheet": 0,
+          "height": 8192,
+          "visibility": "visible",
+          "width": 16384,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
   "worksheets": [
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 3,
+          "top": 1
+        },
+        "range": "A1:C3"
+      },
       "hyperlinks": [],
       "id": 1,
       "name": "Sheet1",

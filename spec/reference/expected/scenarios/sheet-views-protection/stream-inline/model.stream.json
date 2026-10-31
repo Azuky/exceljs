@@ -8,8 +8,68 @@
     "worksheet",
     "worksheet"
   ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Frozen",
+          "rId": "rId3",
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "name": "Split",
+          "rId": "rId4",
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "name": "Hidden",
+          "rId": "rId5",
+          "state": "hidden"
+        },
+        {
+          "id": 4,
+          "name": "VeryHidden",
+          "rId": "rId6",
+          "state": "veryHidden"
+        },
+        {
+          "id": 5,
+          "name": "Protected",
+          "rId": "rId7",
+          "state": "visible"
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
   "worksheets": [
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 1,
       "name": "Frozen",
@@ -30,6 +90,23 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 2,
       "name": "Split",
@@ -50,6 +127,23 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 3,
       "name": "Hidden",
@@ -70,6 +164,23 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 4,
       "name": "VeryHidden",
@@ -90,6 +201,23 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 5,
       "name": "Protected",

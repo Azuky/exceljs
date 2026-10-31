@@ -7,8 +7,64 @@
     "worksheet",
     "worksheet"
   ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId1"
+        },
+        {
+          "id": 2,
+          "name": "Sheet2",
+          "rId": "rId2",
+          "state": "hidden"
+        },
+        {
+          "id": 3,
+          "name": "Sheet3",
+          "rId": "rId3"
+        }
+      ],
+      "views": [
+        {
+          "activeTab": 2,
+          "height": 9437,
+          "visibility": "visible",
+          "width": 24669,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
   "worksheets": [
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 2,
       "name": "Sheet2",
@@ -29,6 +85,23 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 3,
       "name": "Sheet3",
@@ -49,6 +122,23 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 1,
       "name": "Sheet1",

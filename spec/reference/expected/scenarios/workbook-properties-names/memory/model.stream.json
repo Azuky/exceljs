@@ -5,8 +5,88 @@
     "worksheet",
     "worksheet"
   ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "definedNames": [
+        {
+          "name": "SingleCell",
+          "ranges": [
+            "One!$A$1"
+          ]
+        },
+        {
+          "name": "CellRange",
+          "ranges": [
+            "One!$A$1:$B$2"
+          ]
+        },
+        {
+          "name": "MultiRange",
+          "ranges": [
+            "One!$A$1",
+            "'Two Words'!$A$1"
+          ]
+        }
+      ],
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "One",
+          "rId": "rId3",
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "name": "Two Words",
+          "rId": "rId4",
+          "state": "visible"
+        }
+      ],
+      "views": [
+        {
+          "activeTab": 1,
+          "firstSheet": 0,
+          "height": 10000,
+          "visibility": "visible",
+          "width": 20000,
+          "x": 10,
+          "y": 20
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
   "worksheets": [
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 2,
+          "left": 1,
+          "right": 2,
+          "top": 1
+        },
+        "range": "A1:B2"
+      },
       "hyperlinks": [],
       "id": 1,
       "name": "One",
@@ -40,6 +120,23 @@
       ]
     },
     {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
       "hyperlinks": [],
       "id": 2,
       "name": "Two Words",
