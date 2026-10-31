@@ -52,4 +52,37 @@ function normalizeParts(parts) {
   return out;
 }
 
-module.exports = { RULES, normalizeParts };
+// Model-level rules, applied to scenario read-back models only (never CSV or fixture models).
+const GUID_RE = new RegExp(`^${GUID}$`);
+const MODEL_RULES = [
+  {
+    key: 'x14Id',
+    why: 'cf ext rule x14Id is a random uuid on every write (lib/xlsx/xform/sheet/cf-ext/cf-rule-ext-xform.js:43; owner-approved 2026-10-30)',
+  },
+];
+
+// Mutates the model in place and returns it: every own property named exactly `x14Id` holding an uppercase braced GUID
+// becomes a placeholder numbered by first appearance (sorted keys, array order); equal ids share a placeholder.
+function normalizeModel(model) {
+  const keys = new Set(MODEL_RULES.map((rule) => rule.key));
+  const seen = new Map();
+  const placeholder = (id) => {
+    if (!seen.has(id)) seen.set(id, seen.size + 1);
+    return `{00000000-0000-0000-0000-${String(seen.get(id)).padStart(12, '0')}}`;
+  };
+  const walk = (node) => {
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+    } else if (node && Object.getPrototypeOf(node) === Object.prototype) {
+      for (const key of Object.keys(node).sort()) {
+        const value = node[key];
+        if (keys.has(key) && typeof value === 'string' && GUID_RE.test(value)) node[key] = placeholder(value);
+        else walk(value);
+      }
+    }
+  };
+  walk(model);
+  return model;
+}
+
+module.exports = { RULES, normalizeParts, MODEL_RULES, normalizeModel };

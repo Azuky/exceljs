@@ -15,6 +15,7 @@
     "spec/manual/",
     "spec/integration/data/",
     "spec/out/",
+    "spec/reference/expected/",
     "lib/xlsx/xml/",
     "*.md",
     "CLAUDE.local.md",

@@ -40,4 +40,12 @@ async function writeScenario(ExcelJS, scenario, writerId) {
   return Buffer.from(await WRITERS[writerId](ExcelJS, scenario));
 }
 
-module.exports = { writeScenario };
+async function writeCsvCase(ExcelJS, csvCase) {
+  const wb = new ExcelJS.Workbook();
+  wb.created = FIXED_DATE;
+  wb.modified = FIXED_DATE;
+  csvCase.build(wb);
+  return Buffer.from(await wb.csv.writeBuffer());
+}
+
+module.exports = { writeScenario, writeCsvCase };

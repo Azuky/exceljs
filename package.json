@@ -70,6 +70,7 @@
     "build": "pnpm run clean && tsdown",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "reference:update": "node scripts/reference/generate.js",
     "typecheck": "tsc -p tsconfig.json",
     "prepare": "husky",
     "prepack": "pnpm run build"

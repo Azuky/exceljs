@@ -10,10 +10,13 @@ const { PROTECTION } = require('../../reference/scenarios/sheet-views-protection
 const encryptor = require('../../../lib/utils/encryptor');
 
 let previousTz;
+let warn;
 beforeAll(() => {
   previousTz = pinTimezone();
+  warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
 afterAll(() => {
+  warn.mockRestore();
   restoreTimezone(previousTz);
 });
 
