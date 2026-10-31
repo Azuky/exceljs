@@ -117,6 +117,13 @@ Format: lib location - wrong vs expected - spec file: test title. `knownBug` tes
 - `lib/stream/xlsx/workbook-reader.js:43,141` - `fs.createReadStream` without an error listener: a missing file is an
   uncaught exception, and with a listener the reader never reports anything -
   `spec/integration/workbook-xlsx-stream-reader.spec.js`: emits 'error' for a file that does not exist.
+- `lib/stream/xlsx/worksheet-writer.js:611-613` and `lib/xlsx/xform/sheet/cell-xform.js:107-118` - a shared-formula
+  master is only marked `t="shared"` with its `ref`/`si` when a clone cell is prepared, but the stream writer prepares
+  and writes each row on its own, so the master row is already written as a plain `<f>A1*10</f>` while the clones
+  still write `<f t="shared" si="0"/>`; the in-memory writer prepares all rows first. The dangling `si` makes Excel
+  repair the file, so the references only cover the non-shared cells (`formulas-stream`) -
+  `spec/integration/workbook-xlsx-writer/workbook-xlsx-writer.spec.js`: stream writer writes the shared formula master
+  with t, ref and si.
 
 ## Resolved owner questions (2026-10-29)
 

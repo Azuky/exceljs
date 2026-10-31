@@ -1,6 +1,6 @@
 module.exports = {
   name: 'formulas',
-  writers: ['memory', 'stream', 'stream-inline'],
+  writers: ['memory'],
   build(wb) {
     const ws = wb.addWorksheet('Formulas');
     ws.getCell('A1').value = 1;

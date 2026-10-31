@@ -136,15 +136,6 @@
               }
             },
             {
-              "address": "C2",
-              "style": {},
-              "type": 3,
-              "value": {
-                "formula": "",
-                "result": 20
-              }
-            },
-            {
               "address": "D2",
               "style": {},
               "type": 2,
@@ -178,15 +169,6 @@
               "value": {
                 "formula": "A1&\"x\"",
                 "result": "1x"
-              }
-            },
-            {
-              "address": "C3",
-              "style": {},
-              "type": 3,
-              "value": {
-                "formula": "",
-                "result": 30
               }
             },
             {

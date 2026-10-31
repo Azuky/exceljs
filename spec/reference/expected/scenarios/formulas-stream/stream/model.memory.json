@@ -128,12 +128,6 @@
               "type": 6
             },
             {
-              "address": "C2",
-              "result": 20,
-              "style": {},
-              "type": 6
-            },
-            {
               "address": "D2",
               "style": {},
               "type": 2,
@@ -169,12 +163,6 @@
               "address": "B3",
               "formula": "A1&\"x\"",
               "result": "1x",
-              "style": {},
-              "type": 6
-            },
-            {
-              "address": "C3",
-              "result": 30,
               "style": {},
               "type": 6
             },
@@ -315,12 +303,6 @@
               "type": 6
             },
             {
-              "address": "C2",
-              "result": 20,
-              "style": {},
-              "type": 6
-            },
-            {
               "address": "D2",
               "style": {},
               "type": 2,
@@ -356,12 +338,6 @@
               "address": "B3",
               "formula": "A1&\"x\"",
               "result": "1x",
-              "style": {},
-              "type": 6
-            },
-            {
-              "address": "C3",
-              "result": 30,
               "style": {},
               "type": 6
             },

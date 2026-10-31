@@ -1,5 +1,6 @@
 const stylesAndNumfmt = require('./styles-and-numfmt');
 const formulas = require('./formulas');
+const formulasStream = require('./formulas-stream');
 const mergesAndSizes = require('./merges-and-sizes');
 const table = require('./table');
 const image = require('./image');
@@ -19,6 +20,7 @@ const dataTypes1904 = require('./data-types-1904');
 const scenarios = [
   stylesAndNumfmt,
   formulas,
+  formulasStream,
   mergesAndSizes,
   table,
   image,
