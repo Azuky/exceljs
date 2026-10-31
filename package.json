@@ -72,6 +72,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "reference:update": "node scripts/reference/generate.js",
+    "reference:export": "node scripts/reference/export-workbooks.js",
     "typecheck": "tsc -p tsconfig.json",
     "prepare": "husky",
     "prepack": "pnpm run build"

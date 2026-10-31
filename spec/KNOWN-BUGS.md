@@ -12,6 +12,8 @@
   `"... (known deviation)"` checks that the raw comparison still fails with `reason`. It goes red when the lib is fixed:
   drop the declaration then.
 - `reason` regexes pin chai's message text, so a chai or vitest bump may require updating them.
+- **Reference workbooks**: fixing a pinned bug also regenerates the affected references under `spec/reference/expected`
+  (`pnpm run reference:update`) in the same change; see `spec/reference/README.md`.
 - **Assertion style**: chai (`expect(...).to...`) everywhere. The one allowed exception is vitest spy matchers
   (`toHaveBeenCalled*`) together with `vi.spyOn`, because chai has no spy matchers.
 - **XML comparison**: `spec/utils/chai-xml-ordered.js` compares sibling element order (the old chai-xml did not).
