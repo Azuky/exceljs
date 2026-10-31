@@ -1,10 +1,10 @@
 const { PassThrough } = require('stream');
-const { FIXED_DATE } = require('./fixed');
+const { FIXED_DATE, FIXED_MODIFIED } = require('./fixed');
 
 async function writeMemory(ExcelJS, scenario) {
   const wb = new ExcelJS.Workbook();
   wb.created = FIXED_DATE;
-  wb.modified = FIXED_DATE;
+  wb.modified = FIXED_MODIFIED;
   await scenario.build(wb, ExcelJS);
   return wb.xlsx.writeBuffer();
 }
@@ -19,7 +19,7 @@ async function writeStream(ExcelJS, scenario, useSharedStrings) {
   });
   const wb = new ExcelJS.stream.xlsx.WorkbookWriter({ stream, useSharedStrings, useStyles: true });
   wb.created = FIXED_DATE;
-  wb.modified = FIXED_DATE;
+  wb.modified = FIXED_MODIFIED;
   await scenario.build(wb, ExcelJS);
   await wb.commit();
   await done;

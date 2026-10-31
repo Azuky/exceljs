@@ -42,10 +42,12 @@ describe('reference writeScenario', () => {
     expect(error.message).to.match(/not declared/);
   });
 
-  it('sets created/modified to FIXED_DATE', async () => {
+  it('sets created and modified to two distinct fixed dates', async () => {
     const buffer = await writeScenario(ExcelJS, { name: 'x', writers: ['memory'], build() {} }, 'memory');
     const parts = await unpackXlsx(buffer);
-    expect(parts.get('docProps/core.xml').toString()).to.include('2020-01-01T00:00:00Z');
+    const core = parts.get('docProps/core.xml').toString();
+    expect(core).to.match(/<dcterms:created[^>]*>2020-01-01T00:00:00Z</);
+    expect(core).to.match(/<dcterms:modified[^>]*>2020-01-02T00:00:00Z</);
   });
 
   it('registry names are unique and match file names', () => {

@@ -43,18 +43,14 @@ describe('reference parts', () => {
     expect(diffParts(a, e)[0]).to.match(/^differs: b \(binary, sha256 [0-9a-f]+… vs [0-9a-f]+…\)$/);
   });
 
-  it('normalizes only core.xml timestamps', () => {
+  it('leaves core.xml and other non-worksheet parts untouched', () => {
     const core =
       '<cp:coreProperties><dc:title>T</dc:title>' +
       '<dcterms:created xsi:type="dcterms:W3CDTF">2024-05-01T10:00:00Z</dcterms:created>' +
       '<dcterms:modified xsi:type="dcterms:W3CDTF">2024-05-02T11:00:00Z</dcterms:modified></cp:coreProperties>';
     const other = '<x>2024-05-01T10:00:00Z</x>';
     const out = normalizeParts(parts({ 'docProps/core.xml': core, 'xl/other.xml': other }));
-    const text = out.get('docProps/core.xml').toString();
-    expect(text).to.include('<dc:title>T</dc:title>');
-    expect(text).to.include('>1970-01-01T00:00:00Z</dcterms:created>');
-    expect(text).to.include('>1970-01-01T00:00:00Z</dcterms:modified>');
-    expect(text).to.not.include('2024');
+    expect(out.get('docProps/core.xml').toString()).to.equal(core);
     expect(out.get('xl/other.xml').toString()).to.equal(other);
     // uuids outside worksheet parts are left alone
     const styles = '<x>{11111111-2222-3333-4444-555555555555}</x>';

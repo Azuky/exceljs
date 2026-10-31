@@ -1,22 +1,9 @@
-const EPOCH = '1970-01-01T00:00:00Z';
-
 const GUID = '\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}';
 // Only the random x14Id positions: id="{GUID}" attributes and <x14:id>{GUID}</x14:id> text (uppercase, as the lib emits).
 const CF_EXT_ID = new RegExp(`(\\bid=")(${GUID})(")|(<x14:id>)(${GUID})(</x14:id>)`, 'g');
 
 // The only sanctioned normalizations; every entry must say why it is safe.
 const RULES = [
-  {
-    part: 'docProps/core.xml',
-    why: 'created/modified timestamps (pre-approved in the Stage 3 design)',
-    apply: (buf) =>
-      Buffer.from(
-        buf
-          .toString('utf8')
-          .replace(/(<dcterms:created\b[^>]*>)[^<]*(<\/dcterms:created>)/g, `$1${EPOCH}$2`)
-          .replace(/(<dcterms:modified\b[^>]*>)[^<]*(<\/dcterms:modified>)/g, `$1${EPOCH}$2`),
-      ),
-  },
   {
     part: /^xl\/worksheets\/[^/]+\.xml$/,
     why: 'cf ext rule x14Id (id attribute and <x14:id> text only) is a random uuid on every write (lib/xlsx/xform/sheet/cf-ext/cf-rule-ext-xform.js:43; owner-approved 2026-10-30)',
