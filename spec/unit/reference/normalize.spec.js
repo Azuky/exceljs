@@ -25,4 +25,16 @@ describe('reference normalizeModel', () => {
     expect(out.nested.x14Id).to.equal('plain');
     expect(out.when).to.be.instanceOf(Date);
   });
+
+  it('numbers a shared object once, not once per visit', () => {
+    const rule = { x14Id: A };
+    const out = normalizeModel({ a: [rule], b: [rule] });
+    expect(out.a[0].x14Id).to.equal('{00000000-0000-0000-0000-000000000001}');
+    expect(out.b[0].x14Id).to.equal(out.a[0].x14Id);
+  });
+
+  it('is idempotent', () => {
+    const once = toStableJson(normalizeModel(model(A, B)));
+    expect(toStableJson(normalizeModel(normalizeModel(model(A, B))))).to.equal(once);
+  });
 });

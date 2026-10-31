@@ -24,7 +24,7 @@ const RULES = [
       const seen = new Map();
       const placeholder = (id) => {
         if (!seen.has(id)) seen.set(id, seen.size + 1);
-        return `{00000000-0000-0000-0000-${String(seen.get(id)).padStart(12, '0')}}`;
+        return `${PLACEHOLDER_PREFIX}${String(seen.get(id)).padStart(12, '0')}}`;
       };
       return Buffer.from(
         buf
@@ -53,6 +53,7 @@ function normalizeParts(parts) {
 }
 
 // Model-level rules, applied to scenario read-back models only (never CSV or fixture models).
+const PLACEHOLDER_PREFIX = '{00000000-0000-0000-0000-';
 const GUID_RE = new RegExp(`^${GUID}$`);
 const MODEL_RULES = [
   {
@@ -68,16 +69,20 @@ function normalizeModel(model) {
   const seen = new Map();
   const placeholder = (id) => {
     if (!seen.has(id)) seen.set(id, seen.size + 1);
-    return `{00000000-0000-0000-0000-${String(seen.get(id)).padStart(12, '0')}}`;
+    return `${PLACEHOLDER_PREFIX}${String(seen.get(id)).padStart(12, '0')}}`;
   };
+  const visited = new WeakSet();
   const walk = (node) => {
+    if (node === null || typeof node !== 'object' || visited.has(node)) return;
+    visited.add(node);
     if (Array.isArray(node)) {
       node.forEach(walk);
-    } else if (node && Object.getPrototypeOf(node) === Object.prototype) {
+    } else if (Object.getPrototypeOf(node) === Object.prototype) {
       for (const key of Object.keys(node).sort()) {
         const value = node[key];
-        if (keys.has(key) && typeof value === 'string' && GUID_RE.test(value)) node[key] = placeholder(value);
-        else walk(value);
+        if (keys.has(key) && typeof value === 'string' && GUID_RE.test(value)) {
+          if (!value.startsWith(PLACEHOLDER_PREFIX)) node[key] = placeholder(value);
+        } else walk(value);
       }
     }
   };
