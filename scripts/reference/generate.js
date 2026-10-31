@@ -20,11 +20,11 @@ const {
   readCsvBufferModel,
 } = require('../../spec/reference/lib/read');
 const { writeRef } = require('../../spec/reference/lib/expected');
+const { collectApiSurface } = require('../../spec/reference/lib/api-surface');
 const { csvReadOnlyCases } = require('../../spec/reference/lib/csv-cases');
 const { scenarios, csvCases } = require('../../spec/reference/scenarios');
 
 const REQUIRED_NODE_MAJOR = 24;
-const PLANNED = ['api'];
 
 const writeFile = (file, data) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -80,8 +80,12 @@ async function generateFixtures(expectedDir) {
   }
 }
 
-// Task 6 adds a subtree by registering one function here.
-const SUBTREES = { scenarios: generateScenarios, csv: generateCsv, fixtures: generateFixtures };
+async function generateApi(expectedDir) {
+  writeFile(path.join(expectedDir, 'api-surface.json'), toStableJson(await collectApiSurface(ExcelJS)));
+}
+
+// A subtree is one function registered here.
+const SUBTREES = { scenarios: generateScenarios, csv: generateCsv, fixtures: generateFixtures, api: generateApi };
 
 function fail(message) {
   const error = new Error(message);
@@ -94,8 +98,7 @@ async function generate({ only, expectedDir = EXPECTED_DIR, nodeVersion = proces
     throw fail(`references must be generated on Node ${REQUIRED_NODE_MAJOR} (.nvmrc); current: ${nodeVersion}`);
   }
   if (only !== undefined && !SUBTREES[only]) {
-    const hint = PLANNED.includes(only) ? 'not implemented yet' : 'unknown';
-    throw fail(`--only ${only}: ${hint} (available: ${Object.keys(SUBTREES).join(', ')})`);
+    throw fail(`--only ${only}: unknown (available: ${Object.keys(SUBTREES).join(', ')})`);
   }
   const selected = only === undefined ? Object.keys(SUBTREES) : [only];
   // the lib warns that pivot tables are experimental

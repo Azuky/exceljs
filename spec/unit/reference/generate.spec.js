@@ -51,15 +51,19 @@ describe('reference generator', () => {
     expect(fs.existsSync(path.join(dir, 'fixtures', 'hidden-test', 'google-sheets.xlsx.stream.json'))).to.equal(true);
   }, 10000);
 
-  it('exits 2 for unimplemented and unknown subtrees', async () => {
-    for (const only of ['api', 'nope']) {
-      let error;
-      try {
-        await generate({ only, expectedDir: dir, nodeVersion: '24.0.0' });
-      } catch (e) {
-        error = e;
-      }
-      expect(error.exitCode, only).to.equal(2);
+  it('exits 2 for an unknown subtree', async () => {
+    let error;
+    try {
+      await generate({ only: 'nope', expectedDir: dir, nodeVersion: '24.0.0' });
+    } catch (e) {
+      error = e;
     }
+    expect(error.exitCode).to.equal(2);
   });
+
+  it('only=api writes api-surface.json', async () => {
+    await generate({ only: 'api', expectedDir: dir, nodeVersion: '24.0.0' });
+    const surface = JSON.parse(fs.readFileSync(path.join(dir, 'api-surface.json'), 'utf8'));
+    expect(Object.keys(surface)).to.deep.equal(['classes', 'exports', 'internal']);
+  }, 10000);
 });
