@@ -1,0 +1,76 @@
+{
+  "entries": [
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Merges",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Merged"
+            }
+          ],
+          "height": 42.5,
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A4",
+              "style": {},
+              "type": 3,
+              "value": "hidden row"
+            }
+          ],
+          "hidden": false,
+          "number": 4,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 5,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A6",
+              "style": {},
+              "type": 3,
+              "value": "short row"
+            }
+          ],
+          "height": 10,
+          "hidden": false,
+          "number": 6,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 7,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "entries": [
+    "hyperlinks",
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [
+        {
+          "rId": "rId1",
+          "target": "https://github.com/exceljs/exceljs",
+          "targetMode": "External",
+          "type": 5
+        },
+        {
+          "rId": "rId2",
+          "target": "#Misc!A1",
+          "targetMode": "External",
+          "type": 5
+        }
+      ],
+      "id": 1,
+      "name": "Misc",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "With note"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 2,
+              "value": 100
+            },
+            {
+              "address": "C1",
+              "style": {},
+              "type": 3,
+              "value": "ExcelJS"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 3,
+              "value": "Rich note"
+            },
+            {
+              "address": "C2",
+              "style": {},
+              "type": 3,
+              "value": "Internal"
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

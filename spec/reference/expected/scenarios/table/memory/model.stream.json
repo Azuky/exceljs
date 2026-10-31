@@ -1,0 +1,251 @@
+{
+  "entries": [
+    "hyperlinks",
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Table",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 3,
+              "value": "Date"
+            },
+            {
+              "address": "B1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true
+                },
+                "numFmt": "0.00"
+              },
+              "type": 3,
+              "value": "Amount"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2019-07-20T00:00:00.000Z"
+              }
+            },
+            {
+              "address": "B2",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true
+                },
+                "numFmt": "0.00"
+              },
+              "type": 2,
+              "value": 70.1
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2019-07-21T00:00:00.000Z"
+              }
+            },
+            {
+              "address": "B3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true
+                },
+                "numFmt": "0.00"
+              },
+              "type": 2,
+              "value": 70.6
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A4",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2019-07-22T00:00:00.000Z"
+              }
+            },
+            {
+              "address": "B4",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true
+                },
+                "numFmt": "0.00"
+              },
+              "type": 2,
+              "value": 70.1
+            }
+          ],
+          "hidden": false,
+          "number": 4,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A5",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 3,
+              "value": "Totals:"
+            },
+            {
+              "address": "B5",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true
+                },
+                "numFmt": "0.00"
+              },
+              "type": 6,
+              "value": {
+                "formula": "SUBTOTAL(109,MyTable[Amount])"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 5,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

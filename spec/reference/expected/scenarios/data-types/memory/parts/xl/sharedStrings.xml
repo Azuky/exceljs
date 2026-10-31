@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="6" uniqueCount="6"><si><t>text</t></si><si><t>External</t></si><si><t>with &lt;xml&gt; &amp; &quot;chars&quot;</t></si><si><t>Internal</t></si><si><t xml:space="preserve">  padded
+multiline  </t></si><si><t>Tooltip</t></si></sst>

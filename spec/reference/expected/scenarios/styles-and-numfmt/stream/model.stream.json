@@ -1,0 +1,319 @@
+{
+  "entries": [
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Styles",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "color": {
+                    "argb": "FFFF0000"
+                  },
+                  "italic": true,
+                  "name": "Arial",
+                  "size": 14
+                }
+              },
+              "type": 3,
+              "value": "Bold red"
+            },
+            {
+              "address": "B1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "#,##0.00"
+              },
+              "type": 2,
+              "value": 1234.5678
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "border": {},
+                "fill": {
+                  "fgColor": {
+                    "argb": "FF00FF00"
+                  },
+                  "pattern": "solid",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Solid fill"
+            },
+            {
+              "address": "B2",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "0.00%"
+              },
+              "type": 2,
+              "value": 0.256
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "degree": 0,
+                  "gradient": "angle",
+                  "stops": [
+                    {
+                      "color": {
+                        "argb": "FF0000FF"
+                      },
+                      "position": 0
+                    },
+                    {
+                      "color": {
+                        "argb": "FFFFFF00"
+                      },
+                      "position": 1
+                    }
+                  ],
+                  "type": "gradient"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Gradient"
+            },
+            {
+              "address": "B3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd hh:mm"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2021-06-15T12:30:00.000Z"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A4",
+              "style": {
+                "border": {
+                  "bottom": {
+                    "color": {
+                      "argb": "FF0000FF"
+                    },
+                    "style": "thick"
+                  },
+                  "left": {
+                    "style": "double"
+                  },
+                  "right": {
+                    "style": "dashed"
+                  },
+                  "top": {
+                    "color": {
+                      "argb": "FF000000"
+                    },
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Borders"
+            },
+            {
+              "address": "B4",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "mm-dd-yy"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2021-12-31T00:00:00.000Z"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 4,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A5",
+              "style": {
+                "alignment": {
+                  "horizontal": "center",
+                  "indent": 1,
+                  "textRotation": 45,
+                  "vertical": "middle",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Aligned wrapped text that is long"
+            },
+            {
+              "address": "B5",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "\"$\"#,##0;[Red]-\"$\"#,##0",
+                "protection": {
+                  "hidden": true,
+                  "locked": false
+                }
+              },
+              "type": 2,
+              "value": 42
+            }
+          ],
+          "hidden": false,
+          "number": 5,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

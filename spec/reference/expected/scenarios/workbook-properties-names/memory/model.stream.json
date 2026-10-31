@@ -1,0 +1,63 @@
+{
+  "entries": [
+    "styles",
+    "workbook",
+    "worksheet",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "One",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 2,
+              "value": 1
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "B2",
+              "style": {},
+              "type": 2,
+              "value": 2
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "hyperlinks": [],
+      "id": 2,
+      "name": "Two Words",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 2,
+              "value": 3
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}
