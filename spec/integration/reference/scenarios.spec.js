@@ -7,7 +7,7 @@ const { normalizeParts } = require('../../reference/lib/normalize');
 const { toStableJson } = require('../../reference/lib/stable-json');
 const { readScenarioModels } = require('../../reference/lib/read');
 const { readExpectedParts, firstDifferingLine } = require('../../reference/lib/expected');
-const { scenarioDir } = require('../../reference/lib/paths');
+const { scenarioDir, EXPECTED_DIR } = require('../../reference/lib/paths');
 const { pinTimezone, restoreTimezone } = require('../../reference/lib/fixed');
 const { scenarios } = require('../../reference/scenarios');
 
@@ -20,6 +20,19 @@ beforeAll(() => {
 afterAll(() => {
   warn.mockRestore();
   restoreTimezone(previousTz);
+});
+
+describe('reference scenarios (orphans)', () => {
+  it('has no reference directory for an unregistered scenario or writer', () => {
+    const root = path.join(EXPECTED_DIR, 'scenarios');
+    const known = new Set(scenarios.flatMap((s) => s.writers.map((w) => `${s.name}/${w}`)));
+    const found = [];
+    for (const name of fs.readdirSync(root)) {
+      for (const writerId of fs.readdirSync(path.join(root, name))) found.push(`${name}/${writerId}`);
+    }
+    const orphans = found.filter((entry) => !known.has(entry));
+    expect(orphans, `orphan scenario references: ${orphans.join(', ')}`).to.deep.equal([]);
+  });
 });
 
 const cases = scenarios.flatMap((scenario) => scenario.writers.map((writerId) => [scenario.name, writerId, scenario]));

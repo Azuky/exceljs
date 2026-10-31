@@ -5,7 +5,7 @@ const { writeCsvCase } = require('../../reference/lib/write');
 const { toStableJson } = require('../../reference/lib/stable-json');
 const { readCsvModel, readCsvBufferModel } = require('../../reference/lib/read');
 const { firstDifferingLine } = require('../../reference/lib/expected');
-const { csvDir } = require('../../reference/lib/paths');
+const { csvDir, EXPECTED_DIR } = require('../../reference/lib/paths');
 const { pinTimezone, restoreTimezone } = require('../../reference/lib/fixed');
 const { csvCases } = require('../../reference/scenarios');
 const { csvReadOnlyCases } = require('../../reference/lib/csv-cases');
@@ -23,6 +23,14 @@ const expectModel = (model, name) => {
   const diff = firstDifferingLine(toStableJson(model), expected);
   expect(diff, `model.json differs at ${diff}`).to.equal('');
 };
+
+describe('reference csv (orphans)', () => {
+  it('has no reference directory for an unknown csv case', () => {
+    const known = new Set([...csvCases, ...csvReadOnlyCases].map((c) => c.name));
+    const orphans = fs.readdirSync(path.join(EXPECTED_DIR, 'csv')).filter((name) => !known.has(name));
+    expect(orphans, `orphan csv references: ${orphans.join(', ')}`).to.deep.equal([]);
+  });
+});
 
 describe.each(csvCases.map((c) => [c.name, c]))('reference csv %s', (name, csvCase) => {
   let buffer;
