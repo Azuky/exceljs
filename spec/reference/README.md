@@ -22,7 +22,35 @@ Fixed conventions that are not normalizations:
 - The sheet-protection scenario passes a fixed salt and hash to `ws.protect` (owner decision).
 - `test-issue-1842.xlsx` is read in memory with `ignoreNodes: ['dataValidations']` because the in-memory reader never
   finishes on it (owner decision, see `FIXTURE_LOAD_OPTIONS`).
+- Scenario workbooks are written with two distinct fixed dates (`created` = `FIXED_DATE`, `modified` =
+  `FIXED_MODIFIED`), so `docProps/core.xml` is compared byte for byte and a created/modified swap is caught.
 - The timezone is pinned to UTC (dates are rendered in local time).
+
+A reference with no registered source fails its own test: a directory under `expected/scenarios/<scenario>/<writer>`
+for an unregistered scenario/writer, `expected/csv/<case>` for an unknown case, or a file under `expected/fixtures`
+for a name outside `FIXTURE_FILES`. Removing a scenario, case or fixture means regenerating (the script wipes and
+rewrites each subtree).
+
+## Internal API warnings
+
+Changes to `_`-prefixed (internal) members never fail the API net; `compareApiSurface` returns them as `warnings`.
+`internal api surface (warnings only)` in `spec/integration/reference/api-surface.spec.js` prints them with
+`console.warn` and reports itself as skipped when there are any (the default reporter prints the `stderr | ...` block;
+the agent/dot reporters hide console output, so use `--reporter=default` or `--reporter=verbose`). No warnings means a
+plain pass.
+
+Triage them in Stage 4 (the rewrite) like this:
+
+- Warnings that are only renamed or moved private members are expected: regenerate the api net
+  (`pnpm run reference:update -- --only api`) once the rewrite is done.
+- Arity (`fn.length`) is part of the public section: a TypeScript default parameter (`fn(a, b = 1)`) lowers
+  `fn.length`, so a faithful port can show `changed: Class.method (method(2) -> method(1))`. Check the behaviour, then
+  accept it by regenerating.
+- Incidental reachable classes (xforms, `StreamBuf`, ...) appear in the public `classes` section because the walk
+  reaches them from the roots; they are not documented API. If the rewrite removes or renames one, decide whether it is
+  reachable by users before treating it as a break.
+- Nested exports are recorded by dotted path (`export stream.xlsx.WorkbookReader`), so a removed or added nested export
+  is reported on its own line.
 
 ## Regenerate
 
@@ -44,10 +72,9 @@ references in the same change, so the diff shows exactly what the fix changed. S
 
 Output is compared byte for byte except for these owner-approved rules, all in `spec/reference/lib/normalize.js`:
 
-1. `docProps/core.xml` created/modified timestamps: the writer stamps the current time.
-2. cf ext rule ids in `xl/worksheets/*.xml` (`id="{GUID}"` attributes and `<x14:id>` text): random GUIDs, replaced by
+1. cf ext rule ids in `xl/worksheets/*.xml` (`id="{GUID}"` attributes and `<x14:id>` text): random GUIDs, replaced by
    placeholders numbered by first appearance.
-3. Model-level `x14Id` (scenario read-back models only, never CSV or fixture models): the same random GUIDs, numbered
+2. Model-level `x14Id` (scenario read-back models only, never CSV or fixture models): the same random GUIDs, numbered
    the same way.
 
 Any new rule needs owner approval and goes in `normalize.js` with a one-line reason. Never normalize to make a flaky
@@ -70,7 +97,9 @@ pnpm run benchmark:compare -- --base /tmp/base.json --head /tmp/head.json   # ma
 ```
 
 In CI the pull-request job runs base and head alternately twice and posts the table; slowdowns are warnings, never
-failures.
+failures: the CI benchmark job is also `continue-on-error`, so an infrastructure problem never turns the run red.
+`memory-read` and `csv-read` build their inputs with the lib under test, so a write-side change also moves them; this
+is intentional (changing it would change what is measured).
 
 ## Manual check
 
