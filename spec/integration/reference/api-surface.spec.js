@@ -13,9 +13,18 @@ describe('reference api surface', () => {
   });
 
   it('live API surface matches reference', () => {
-    const { errors, warnings } = compareApiSurface(actual, expected());
-    if (warnings.length) console.warn(`api surface: internal changes (not failing):\n${warnings.join('\n')}`);
+    const { errors } = compareApiSurface(actual, expected());
     expect(errors, errors.join('\n')).to.deep.equal([]);
+  });
+
+  // Internal (`_` prefixed) changes never fail. They are printed with console.warn (the default reporter shows it as
+  // `stderr | ...`; the agent/dot reporters hide it) and the test is skipped when there are any, so the summary line
+  // also counts them.
+  it('internal api surface (warnings only)', async (context) => {
+    const { warnings } = compareApiSurface(actual, expected());
+    if (!warnings.length) return;
+    console.warn(`api surface: ${warnings.length} internal change(s) (not failing):\n${warnings.join('\n')}`);
+    context.skip(`${warnings.length} internal api change(s)`);
   });
 
   it('covers the classes Stage 5 needs', () => {

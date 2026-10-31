@@ -75,6 +75,41 @@ describe('compareApiSurface', () => {
     ]);
   });
 
+  it('nested export removal and addition are reported by dotted path', () => {
+    const withNested = () => {
+      const surface = base();
+      surface.exports.stream = { type: 'object' };
+      surface.exports['stream.xlsx'] = { type: 'object' };
+      surface.exports['stream.xlsx.WorkbookReader'] = { type: 'class', name: 'WorkbookReader' };
+      return surface;
+    };
+    const removed = withNested();
+    delete removed.exports['stream.xlsx.WorkbookReader'];
+    expect(compareApiSurface(removed, withNested()).errors).to.deep.equal([
+      'removed: export stream.xlsx.WorkbookReader',
+    ]);
+    const added = withNested();
+    added.exports['stream.xlsx.WorkbookWriter'] = { type: 'class', name: 'WorkbookWriter' };
+    expect(compareApiSurface(added, withNested()).errors).to.deep.equal(['added: export stream.xlsx.WorkbookWriter']);
+  });
+
+  it('extends change is an error', () => {
+    const actual = base();
+    actual.classes.Worksheet.extends = ['Base'];
+    expect(compareApiSurface(actual, base()).errors).to.deep.equal(['changed: Worksheet extends (nothing → Base)']);
+  });
+
+  it('enum export value change is an error', () => {
+    const expected = base();
+    expected.exports.ValueType = { type: 'enum', values: { Null: 0, Merge: 1 } };
+    const actual = clone(expected);
+    actual.exports.ValueType.values.Merge = 2;
+    const { errors } = compareApiSurface(actual, expected);
+    expect(errors).to.have.length(1);
+    expect(errors[0]).to.match(/^changed: export ValueType \(/);
+    expect(errors[0]).to.include('"Merge":1').and.to.include('"Merge":2');
+  });
+
   it('internal change is only a warning', () => {
     const actual = base();
     delete actual.internal.Cell.members._value;

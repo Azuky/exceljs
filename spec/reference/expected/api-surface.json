@@ -3918,10 +3918,18 @@
       "type": "class"
     },
     "stream": {
-      "keys": [
-        "xlsx"
-      ],
       "type": "object"
+    },
+    "stream.xlsx": {
+      "type": "object"
+    },
+    "stream.xlsx.WorkbookReader": {
+      "name": "WorkbookReader",
+      "type": "class"
+    },
+    "stream.xlsx.WorkbookWriter": {
+      "name": "WorkbookWriter",
+      "type": "class"
     }
   },
   "internal": {

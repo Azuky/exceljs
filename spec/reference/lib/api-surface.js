@@ -6,7 +6,8 @@ const { FIXED_DATE, pinTimezone, restoreTimezone } = require('./fixed');
 // Snapshot of the runtime public API surface of the lib (input of the Stage 4 rewrite net and of Stage 5's typings
 // check). Shape of collectApiSurface():
 //   exports:  { <top-level key>: { type: 'class', name } | { type: 'function', arity } | { type: 'enum', values }
-//                                 | { type: 'object', keys: [...] } | { type: <typeof> } }
+//                                 | { type: 'object' } (its members follow as `a.b` keys) | { type: <typeof> } }
+//             keyed by dotted path for nested objects, e.g. `stream.xlsx.WorkbookReader`
 //   classes:  { <constructor.name>: { extends: [<ancestor names>], members, statics, instance } }  (public names)
 //   internal: { <constructor.name>: { members, statics, instance } }                                (`_` names)
 //     members:  prototype members (lib prototypes only):  { kind: 'method', arity } | { kind: 'accessor', get, set }
@@ -173,21 +174,31 @@ function walk(roots, libCtors) {
   return { classes, internal };
 }
 
+// Flat map keyed by dotted path (`stream.xlsx.WorkbookReader`): objects holding objects/functions are recorded as
+// `{ type: 'object' }` and recursed into, so a nested addition or removal is reported by its own path.
 function describeExports(ExcelJS, libCtors) {
   const out = {};
-  for (const key of Object.keys(ExcelJS).sort()) {
-    const value = ExcelJS[key];
-    if (typeof value === 'function') {
-      out[key] = libCtors.has(value) ? { type: 'class', name: value.name } : { type: 'function', arity: value.length };
-    } else if (value !== null && typeof value === 'object') {
-      const values = Object.values(value);
-      out[key] = values.every((v) => v === null || (typeof v !== 'object' && typeof v !== 'function'))
-        ? { type: 'enum', values: sortKeys(value) }
-        : { type: 'object', keys: Object.keys(value).sort() };
-    } else {
-      out[key] = { type: typeof value };
+  const seen = new Set();
+  const describe = (prefix, container) => {
+    seen.add(container);
+    for (const key of Object.keys(container).sort()) {
+      const value = container[key];
+      const id = prefix ? `${prefix}.${key}` : key;
+      if (typeof value === 'function') {
+        out[id] = libCtors.has(value) ? { type: 'class', name: value.name } : { type: 'function', arity: value.length };
+      } else if (value !== null && typeof value === 'object') {
+        if (Object.values(value).every((v) => v === null || (typeof v !== 'object' && typeof v !== 'function'))) {
+          out[id] = { type: 'enum', values: sortKeys(value) };
+        } else {
+          out[id] = { type: 'object' };
+          if (!seen.has(value)) describe(id, value);
+        }
+      } else {
+        out[id] = { type: typeof value };
+      }
     }
-  }
+  };
+  describe('', ExcelJS);
   return out;
 }
 
