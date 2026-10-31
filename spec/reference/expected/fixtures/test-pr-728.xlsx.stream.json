@@ -1,0 +1,72 @@
+{
+  "entries": [
+    "workbook",
+    "shared-strings",
+    "styles",
+    "worksheet",
+    "worksheet",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 2,
+      "name": "Sheet2",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "hidden"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "hyperlinks": [],
+      "id": 3,
+      "name": "Sheet3",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "visible"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "visible"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

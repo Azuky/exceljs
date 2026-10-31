@@ -1,0 +1,28 @@
+{
+  "entries": [
+    "workbook",
+    "styles",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

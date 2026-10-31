@@ -1,0 +1,30 @@
+{
+  "entries": [
+    "workbook",
+    "shared-strings",
+    "styles",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "_x005F_x000D_"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

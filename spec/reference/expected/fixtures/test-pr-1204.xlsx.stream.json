@@ -1,0 +1,299 @@
+{
+  "entries": [
+    "workbook",
+    "styles",
+    "hyperlinks",
+    "shared-strings",
+    "worksheet",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 2,
+      "name": "Sheet 2",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Hi"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 3,
+              "value": "Hello"
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {},
+              "type": 3,
+              "value": "Howdy"
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet 1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "alignment": {
+                  "horizontal": "center",
+                  "vertical": "middle"
+                },
+                "border": {
+                  "left": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  },
+                  "top": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "PROJECT NAME"
+            },
+            {
+              "address": "E1",
+              "style": {
+                "alignment": {
+                  "horizontal": "center",
+                  "vertical": "middle",
+                  "wrapText": true
+                },
+                "border": {
+                  "left": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  },
+                  "top": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "bgColor": {
+                    "indexed": 64
+                  },
+                  "fgColor": {
+                    "theme": 0,
+                    "tint": -0.1499984740745262
+                  },
+                  "pattern": "solid",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "protection": {
+                  "hidden": false,
+                  "locked": false
+                }
+              },
+              "type": 3,
+              "value": "(Enter Name)"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A4",
+              "style": {
+                "alignment": {
+                  "horizontal": "center",
+                  "vertical": "middle"
+                },
+                "border": {
+                  "left": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  },
+                  "top": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "PROJECT DESCRIPTION"
+            },
+            {
+              "address": "E4",
+              "style": {
+                "alignment": {
+                  "horizontal": "center",
+                  "vertical": "middle",
+                  "wrapText": true
+                },
+                "border": {
+                  "left": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  },
+                  "top": {
+                    "color": {
+                      "indexed": 64
+                    },
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "bgColor": {
+                    "indexed": 64
+                  },
+                  "fgColor": {
+                    "theme": 0,
+                    "tint": -0.1499984740745262
+                  },
+                  "pattern": "solid",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "protection": {
+                  "hidden": false,
+                  "locked": false
+                }
+              },
+              "type": 3,
+              "value": "(Enter Description)"
+            }
+          ],
+          "hidden": false,
+          "number": 4,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 5,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 6,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 7,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 8,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 9,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

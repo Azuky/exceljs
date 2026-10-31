@@ -1,0 +1,67 @@
+{
+  "entries": [
+    "workbook",
+    "styles",
+    "shared-strings",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Date"
+            }
+          ],
+          "height": 12.8,
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "bottom",
+                  "wrapText": false
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "family": 2,
+                  "name": "Arial",
+                  "size": 10
+                },
+                "numFmt": "DD/MM/YY"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2020-11-20T00:00:00.000Z"
+              }
+            }
+          ],
+          "height": 12.8,
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

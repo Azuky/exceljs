@@ -1,0 +1,30 @@
+{
+  "entries": [
+    "workbook",
+    "styles",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "duplicateTest",
+      "rows": [
+        {
+          "cells": [],
+          "height": 15.75,
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "height": 15.75,
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

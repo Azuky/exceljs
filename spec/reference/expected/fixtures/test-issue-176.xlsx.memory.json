@@ -1,0 +1,887 @@
+{
+  "calcProperties": {},
+  "creator": "Unknown",
+  "definedNames": [],
+  "description": "",
+  "language": "en-US",
+  "lastModifiedBy": "Unknown",
+  "media": [],
+  "modified": {
+    "$date": "2016-09-06T09:40:50.000Z"
+  },
+  "pivotTables": [],
+  "properties": {
+    "date1904": false
+  },
+  "revision": 3,
+  "sheets": [
+    {
+      "cols": [
+        {
+          "collapsed": false,
+          "hidden": false,
+          "isCustomWidth": true,
+          "max": 1,
+          "min": 1,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 31.7085020242915
+        },
+        {
+          "collapsed": false,
+          "hidden": false,
+          "isCustomWidth": true,
+          "max": 2,
+          "min": 2,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 7.49797570850202
+        },
+        {
+          "collapsed": false,
+          "hidden": false,
+          "isCustomWidth": true,
+          "max": 1025,
+          "min": 3,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 8.57085020242915
+        }
+      ],
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 4,
+          "left": 1,
+          "right": 2,
+          "top": 1
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "none",
+        "copies": 1,
+        "draft": false,
+        "errors": "displayed",
+        "firstPageNumber": 0,
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 300,
+        "margins": {
+          "bottom": 0.75,
+          "footer": 0.511805555555555,
+          "header": 0.511805555555555,
+          "left": 0.7,
+          "right": 0.7,
+          "top": 0.75
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "paperSize": 1,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "useFirstPageNumber": false,
+        "usePrinterDefaults": false,
+        "verticalCentered": false,
+        "verticalDpi": 300
+      },
+      "properties": {
+        "defaultRowHeight": 13.8,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "bottom",
+                  "wrapText": false
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "charset": 1,
+                  "family": 1,
+                  "name": "Cambria",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Name"
+            },
+            {
+              "address": "B1",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "bottom",
+                  "wrapText": false
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "charset": 1,
+                  "family": 1,
+                  "name": "Cambria",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Rating"
+            }
+          ],
+          "collapsed": false,
+          "height": 13.8,
+          "hidden": false,
+          "max": 2,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "bottom",
+              "wrapText": false
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "bold": true,
+              "charset": 1,
+              "family": 1,
+              "name": "Cambria",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "First"
+            }
+          ],
+          "collapsed": false,
+          "height": 14.9,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "top",
+              "wrapText": true
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "charset": 1,
+              "color": {
+                "argb": "FF000000"
+              },
+              "family": 2,
+              "name": "Calibri",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Second"
+            }
+          ],
+          "collapsed": false,
+          "height": 14.9,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "top",
+              "wrapText": true
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "charset": 1,
+              "color": {
+                "argb": "FF000000"
+              },
+              "family": 2,
+              "name": "Calibri",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        },
+        {
+          "cells": [
+            {
+              "address": "A4",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Third"
+            },
+            {
+              "address": "B4",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 2,
+              "value": 2
+            }
+          ],
+          "collapsed": false,
+          "height": 14.9,
+          "hidden": false,
+          "max": 2,
+          "min": 1,
+          "number": 4,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "top",
+              "wrapText": true
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "charset": 1,
+              "color": {
+                "argb": "FF000000"
+              },
+              "family": 2,
+              "name": "Calibri",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        }
+      ],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "activeCell": "A4",
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "style": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ],
+  "subject": "",
+  "themes": {},
+  "title": "",
+  "views": [
+    {
+      "activeTab": 0,
+      "firstSheet": 0,
+      "height": 8192,
+      "visibility": "visible",
+      "width": 16384,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "worksheets": [
+    {
+      "cols": [
+        {
+          "collapsed": false,
+          "hidden": false,
+          "isCustomWidth": true,
+          "max": 1,
+          "min": 1,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 31.7085020242915
+        },
+        {
+          "collapsed": false,
+          "hidden": false,
+          "isCustomWidth": true,
+          "max": 2,
+          "min": 2,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 7.49797570850202
+        },
+        {
+          "collapsed": false,
+          "hidden": false,
+          "isCustomWidth": true,
+          "max": 1025,
+          "min": 3,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 8.57085020242915
+        }
+      ],
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 4,
+          "left": 1,
+          "right": 2,
+          "top": 1
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "none",
+        "copies": 1,
+        "draft": false,
+        "errors": "displayed",
+        "firstPageNumber": 0,
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 300,
+        "margins": {
+          "bottom": 0.75,
+          "footer": 0.511805555555555,
+          "header": 0.511805555555555,
+          "left": 0.7,
+          "right": 0.7,
+          "top": 0.75
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "paperSize": 1,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "useFirstPageNumber": false,
+        "usePrinterDefaults": false,
+        "verticalCentered": false,
+        "verticalDpi": 300
+      },
+      "properties": {
+        "defaultRowHeight": 13.8,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "bottom",
+                  "wrapText": false
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "charset": 1,
+                  "family": 1,
+                  "name": "Cambria",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Name"
+            },
+            {
+              "address": "B1",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "bottom",
+                  "wrapText": false
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "charset": 1,
+                  "family": 1,
+                  "name": "Cambria",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Rating"
+            }
+          ],
+          "collapsed": false,
+          "height": 13.8,
+          "hidden": false,
+          "max": 2,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "bottom",
+              "wrapText": false
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "bold": true,
+              "charset": 1,
+              "family": 1,
+              "name": "Cambria",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "First"
+            }
+          ],
+          "collapsed": false,
+          "height": 14.9,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "top",
+              "wrapText": true
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "charset": 1,
+              "color": {
+                "argb": "FF000000"
+              },
+              "family": 2,
+              "name": "Calibri",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Second"
+            }
+          ],
+          "collapsed": false,
+          "height": 14.9,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "top",
+              "wrapText": true
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "charset": 1,
+              "color": {
+                "argb": "FF000000"
+              },
+              "family": 2,
+              "name": "Calibri",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        },
+        {
+          "cells": [
+            {
+              "address": "A4",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 3,
+              "value": "Third"
+            },
+            {
+              "address": "B4",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "top",
+                  "wrapText": true
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "charset": 1,
+                  "color": {
+                    "argb": "FF000000"
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "size": 11
+                },
+                "numFmt": "General"
+              },
+              "type": 2,
+              "value": 2
+            }
+          ],
+          "collapsed": false,
+          "height": 14.9,
+          "hidden": false,
+          "max": 2,
+          "min": 1,
+          "number": 4,
+          "outlineLevel": 0,
+          "style": {
+            "alignment": {
+              "horizontal": "general",
+              "indent": 0,
+              "shrinkToFit": false,
+              "textRotation": 0,
+              "vertical": "top",
+              "wrapText": true
+            },
+            "border": {},
+            "fill": {
+              "pattern": "none",
+              "type": "pattern"
+            },
+            "font": {
+              "charset": 1,
+              "color": {
+                "argb": "FF000000"
+              },
+              "family": 2,
+              "name": "Calibri",
+              "size": 11
+            },
+            "numFmt": "General"
+          }
+        }
+      ],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "activeCell": "A4",
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "style": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ]
+}

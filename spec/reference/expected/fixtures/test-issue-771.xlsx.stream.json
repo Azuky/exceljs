@@ -1,0 +1,14 @@
+{
+  "entries": [
+    "workbook",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": []
+    }
+  ]
+}

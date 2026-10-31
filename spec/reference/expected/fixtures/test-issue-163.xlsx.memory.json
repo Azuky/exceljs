@@ -1,0 +1,250 @@
+{
+  "calcProperties": {},
+  "creator": "Unknown",
+  "definedNames": [],
+  "lastModifiedBy": "Unknown",
+  "media": [],
+  "pivotTables": [],
+  "properties": {
+    "date1904": false
+  },
+  "sheets": [
+    {
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        }
+      },
+      "headerFooter": null,
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet1",
+      "pageSetup": {
+        "fitToPage": false,
+        "margins": null
+      },
+      "properties": {
+        "defaultColWidth": 14.43,
+        "defaultRowHeight": 15.75,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 1
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 2
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 3
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ],
+  "themes": {},
+  "worksheets": [
+    {
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        }
+      },
+      "headerFooter": null,
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet1",
+      "pageSetup": {
+        "fitToPage": false,
+        "margins": null
+      },
+      "properties": {
+        "defaultColWidth": 14.43,
+        "defaultRowHeight": 15.75,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 1
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 2
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 3
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ]
+}

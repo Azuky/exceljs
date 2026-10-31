@@ -7,17 +7,24 @@ const fs = require('fs');
 const path = require('path');
 
 const ExcelJS = require('../../lib/exceljs.nodejs');
-const { EXPECTED_DIR } = require('../../spec/reference/lib/paths');
+const { EXPECTED_DIR, FIXTURE_FILES, FIXTURE_LOAD_OPTIONS, fixtureRefPath } = require('../../spec/reference/lib/paths');
 const { writeScenario, writeCsvCase } = require('../../spec/reference/lib/write');
 const { normalizeParts } = require('../../spec/reference/lib/normalize');
 const { unpackXlsx } = require('../../spec/reference/lib/parts');
 const { toStableJson } = require('../../spec/reference/lib/stable-json');
-const { readScenarioModels, readCsvModel, readCsvBufferModel } = require('../../spec/reference/lib/read');
+const {
+  readScenarioModels,
+  readMemoryModel,
+  readStreamModel,
+  readCsvModel,
+  readCsvBufferModel,
+} = require('../../spec/reference/lib/read');
+const { writeRef } = require('../../spec/reference/lib/expected');
 const { csvReadOnlyCases } = require('../../spec/reference/lib/csv-cases');
 const { scenarios, csvCases } = require('../../spec/reference/scenarios');
 
 const REQUIRED_NODE_MAJOR = 24;
-const PLANNED = ['fixtures', 'api'];
+const PLANNED = ['api'];
 
 const writeFile = (file, data) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -55,8 +62,26 @@ async function generateCsv(expectedDir) {
   }
 }
 
-// Tasks 5/6 add a subtree by registering one function here.
-const SUBTREES = { scenarios: generateScenarios, csv: generateCsv };
+async function generateFixtures(expectedDir) {
+  fs.rmSync(path.join(expectedDir, 'fixtures'), { recursive: true, force: true });
+  const dataDir = path.resolve(__dirname, '../../spec/integration/data');
+  for (const file of FIXTURE_FILES) {
+    // read from a buffer so no absolute path leaks into error messages; no normalization (ids come from the input)
+    const buffer = fs.readFileSync(path.join(dataDir, ...file.split('/')));
+    const refs = {
+      memory: await readMemoryModel(ExcelJS, buffer, FIXTURE_LOAD_OPTIONS[file]),
+      stream: await readStreamModel(ExcelJS, buffer),
+    };
+    for (const [reader, model] of Object.entries(refs)) {
+      // fixtureRefPath is anchored to the default EXPECTED_DIR; re-anchor for a custom expectedDir
+      const rel = path.relative(EXPECTED_DIR, fixtureRefPath(file, reader));
+      writeRef(path.join(expectedDir, rel), toStableJson(model));
+    }
+  }
+}
+
+// Task 6 adds a subtree by registering one function here.
+const SUBTREES = { scenarios: generateScenarios, csv: generateCsv, fixtures: generateFixtures };
 
 function fail(message) {
   const error = new Error(message);

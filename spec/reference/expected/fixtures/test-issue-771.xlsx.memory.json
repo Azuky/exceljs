@@ -1,0 +1,232 @@
+{
+  "calcProperties": {},
+  "company": "IBM",
+  "created": {
+    "$date": "2008-01-18T09:35:00.000Z"
+  },
+  "creator": "SkyUN.Org",
+  "definedNames": [],
+  "description": "",
+  "language": "zh-CN",
+  "lastModifiedBy": "Unknown",
+  "lastPrinted": {
+    "$date": "2008-01-18T10:03:00.000Z"
+  },
+  "media": [],
+  "modified": {
+    "$date": "2020-04-20T10:32:05.000Z"
+  },
+  "pivotTables": [],
+  "properties": {
+    "date1904": false
+  },
+  "revision": 3,
+  "sheets": [
+    {
+      "conditionalFormattings": [],
+      "dataValidations": {
+        "G1": {
+          "formulae": [
+            "0",
+            "0"
+          ],
+          "showErrorMessage": true,
+          "showInputMessage": true,
+          "type": "any"
+        },
+        "H1": {
+          "formulae": [
+            "0",
+            "0"
+          ],
+          "showErrorMessage": true,
+          "showInputMessage": true,
+          "type": "any"
+        }
+      },
+      "dimensions": {
+        "model": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet1",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "none",
+        "copies": 1,
+        "draft": false,
+        "errors": "displayed",
+        "firstPageNumber": 0,
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 300,
+        "margins": {
+          "bottom": 1,
+          "footer": 0.511805555555555,
+          "header": 0.511805555555555,
+          "left": 0.75,
+          "right": 0.75,
+          "top": 1
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "paperSize": 9,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "useFirstPageNumber": false,
+        "usePrinterDefaults": false,
+        "verticalCentered": false,
+        "verticalDpi": 300
+      },
+      "properties": {
+        "defaultColWidth": 8.71875,
+        "defaultRowHeight": 16.5,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "activeCell": "A1",
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "style": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ],
+  "subject": "",
+  "themes": {},
+  "title": "",
+  "views": [
+    {
+      "activeTab": 0,
+      "firstSheet": 0,
+      "height": 8192,
+      "visibility": "visible",
+      "width": 16384,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "worksheets": [
+    {
+      "conditionalFormattings": [],
+      "dataValidations": {
+        "G1": {
+          "formulae": [
+            "0",
+            "0"
+          ],
+          "showErrorMessage": true,
+          "showInputMessage": true,
+          "type": "any"
+        },
+        "H1": {
+          "formulae": [
+            "0",
+            "0"
+          ],
+          "showErrorMessage": true,
+          "showInputMessage": true,
+          "type": "any"
+        }
+      },
+      "dimensions": {
+        "model": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet1",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "none",
+        "copies": 1,
+        "draft": false,
+        "errors": "displayed",
+        "firstPageNumber": 0,
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 300,
+        "margins": {
+          "bottom": 1,
+          "footer": 0.511805555555555,
+          "header": 0.511805555555555,
+          "left": 0.75,
+          "right": 0.75,
+          "top": 1
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "paperSize": 9,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "useFirstPageNumber": false,
+        "usePrinterDefaults": false,
+        "verticalCentered": false,
+        "verticalDpi": 300
+      },
+      "properties": {
+        "defaultColWidth": 8.71875,
+        "defaultRowHeight": 16.5,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "activeCell": "A1",
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "style": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ]
+}

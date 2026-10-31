@@ -1,0 +1,42 @@
+{
+  "entries": [
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "foo",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": " leading"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 3,
+              "value": "trailing "
+            },
+            {
+              "address": "C1",
+              "style": {},
+              "type": 3,
+              "value": " both "
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

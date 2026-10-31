@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 // Reads the committed `parts/` tree of a reference directory; keys use `/` on every OS, sorted.
 async function readExpectedParts(dir) {
@@ -31,4 +32,29 @@ function firstDifferingLine(actual, expected) {
   return '';
 }
 
-module.exports = { readExpectedParts, firstDifferingLine };
+const GZIP_THRESHOLD = 1048576; // refs larger than 1 MiB are stored gzipped
+
+// Writes a reference as `<jsonPath>` or, above 1 MiB, `<jsonPath>.gz` (level 9, no mtime: deterministic). Exactly one
+// variant exists afterwards.
+function writeRef(jsonPath, text) {
+  const buf = Buffer.from(text, 'utf8');
+  const gzipped = buf.length > GZIP_THRESHOLD;
+  fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
+  fs.rmSync(jsonPath, { force: true });
+  fs.rmSync(`${jsonPath}.gz`, { force: true });
+  fs.writeFileSync(gzipped ? `${jsonPath}.gz` : jsonPath, gzipped ? zlib.gzipSync(buf, { level: 9 }) : buf);
+  return gzipped;
+}
+
+// Reads what writeRef wrote; throws unless exactly one of `<jsonPath>` / `<jsonPath>.gz` exists.
+function readRef(jsonPath) {
+  const plain = fs.existsSync(jsonPath);
+  const gz = fs.existsSync(`${jsonPath}.gz`);
+  if (plain === gz)
+    throw new Error(`expected exactly one of ${jsonPath} / ${jsonPath}.gz, found ${plain ? 'both' : 'neither'}`);
+  return plain
+    ? fs.readFileSync(jsonPath, 'utf8')
+    : zlib.gunzipSync(fs.readFileSync(`${jsonPath}.gz`)).toString('utf8');
+}
+
+module.exports = { readExpectedParts, firstDifferingLine, writeRef, readRef };

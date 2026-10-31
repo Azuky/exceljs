@@ -4,10 +4,13 @@ const { normalizeModel } = require('./normalize');
 
 const errorRef = (e) => ({ error: { name: e && e.name, message: e && e.message } });
 
-async function readMemoryModel(ExcelJS, buffer) {
+async function readMemoryModel(ExcelJS, buffer, loadOptions) {
   try {
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load(buffer);
+    // a fresh Workbook stamps created/modified with now(); only files without dcterms:created/modified keep it
+    wb.created = FIXED_DATE;
+    wb.modified = FIXED_DATE;
+    await wb.xlsx.load(buffer, loadOptions);
     return wb.model;
   } catch (e) {
     return errorRef(e);

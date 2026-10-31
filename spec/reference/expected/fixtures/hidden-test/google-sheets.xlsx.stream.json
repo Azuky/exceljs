@@ -1,0 +1,139 @@
+{
+  "entries": [
+    "hyperlinks",
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 3,
+              "value": "BEGIN"
+            },
+            {
+              "address": "B1",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "HIDDEN"
+            },
+            {
+              "address": "C1",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "VISIBLE"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "HIDDEN"
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "VISIBLE"
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

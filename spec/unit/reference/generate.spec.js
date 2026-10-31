@@ -42,8 +42,17 @@ describe('reference generator', () => {
     expect(fs.existsSync(path.join(dir, 'csv', 'test-issue-991', 'model.json'))).to.equal(true);
   });
 
+  it('only=fixtures writes exactly one of .json / .json.gz per fixture and reader', async () => {
+    await generate({ only: 'fixtures', expectedDir: dir, nodeVersion: '24.0.0' });
+    const files = fs.readdirSync(path.join(dir, 'fixtures'));
+    expect(files).to.include('1904.xlsx.memory.json');
+    expect(files).to.include('test-issue-877.xlsx.memory.json.gz');
+    expect(files).to.not.include('test-issue-877.xlsx.memory.json');
+    expect(fs.existsSync(path.join(dir, 'fixtures', 'hidden-test', 'google-sheets.xlsx.stream.json'))).to.equal(true);
+  }, 10000);
+
   it('exits 2 for unimplemented and unknown subtrees', async () => {
-    for (const only of ['fixtures', 'api', 'nope']) {
+    for (const only of ['api', 'nope']) {
       let error;
       try {
         await generate({ only, expectedDir: dir, nodeVersion: '24.0.0' });

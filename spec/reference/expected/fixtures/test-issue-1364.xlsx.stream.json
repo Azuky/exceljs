@@ -1,0 +1,70 @@
+{
+  "entries": [
+    "workbook",
+    "styles",
+    "shared-strings",
+    "worksheet"
+  ],
+  "worksheets": [
+    {
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sum Worksheet",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Addend 1"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 3,
+              "value": "Addend 2"
+            },
+            {
+              "address": "C1",
+              "style": {},
+              "type": 3,
+              "value": "Sum"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 2,
+              "value": 1
+            },
+            {
+              "address": "B2",
+              "style": {},
+              "type": 2,
+              "value": 1
+            },
+            {
+              "address": "C2",
+              "style": {},
+              "type": 6,
+              "value": {
+                "formula": "SUM(A2,B2)",
+                "result": 2
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}
