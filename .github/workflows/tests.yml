@@ -43,18 +43,55 @@ jobs:
           CI: true
 
   benchmark:
-    timeout-minutes: 15
+    timeout-minutes: 30
     name: Measure performance impact of changes
     runs-on: ubuntu-latest
+    env:
+      CI: true
 
     steps:
       - uses: actions/checkout@v5
+      - name: Check out the base branch
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run benchmark
-        env:
-          CI: true
+      - name: Install base dependencies
+        if: github.event_name == 'pull_request'
+        run: pnpm install --frozen-lockfile
+        working-directory: base
+
+      # Pull requests: run the PR's benchmark against both libs, alternating to spread runner noise.
+      # Slowdowns are reported as warnings, never as failures.
+      - name: Benchmark base vs head
+        if: github.event_name == 'pull_request'
+        run: |
+          for n in 1 2; do
+            node --expose-gc benchmark.js --lib base/lib/exceljs.nodejs.js --runs 3 --json "$RUNNER_TEMP/bench-base-$n.json"
+            node --expose-gc benchmark.js --lib lib/exceljs.nodejs.js --runs 3 --json "$RUNNER_TEMP/bench-head-$n.json"
+          done
+      - name: Compare base vs head
+        if: github.event_name == 'pull_request'
+        run: |
+          node scripts/benchmark/compare.mjs \
+            --base "$RUNNER_TEMP/bench-base-1.json,$RUNNER_TEMP/bench-base-2.json" \
+            --head "$RUNNER_TEMP/bench-head-1.json,$RUNNER_TEMP/bench-head-2.json" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Pushes to main: record the numbers as an artifact, no comparison.
+      - name: Benchmark main
+        if: github.event_name == 'push'
+        run: pnpm run benchmark -- --runs 3 --json "$RUNNER_TEMP/bench-head.json"
+      - name: Upload benchmark results
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ github.sha }}
+          path: ${{ runner.temp }}/bench-head.json
