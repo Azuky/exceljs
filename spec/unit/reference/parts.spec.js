@@ -20,6 +20,15 @@ describe('reference parts', () => {
     expect(diffParts(parts({ p: 'a' }), parts({ p: 'a' }))).to.deep.equal([]);
   });
 
+  it('shows the differing column of a single-line 1 MB part', () => {
+    const big = (tail) => `<?xml version="1.0"?>\n<root>${'a'.repeat(1024 * 1024)}${tail}</root>`;
+    const out = diffParts(parts({ p: big('SUM(A1:A3)*3') }), parts({ p: big('SUM(A1:A3)*2') }));
+    expect(out).to.have.length(1);
+    expect(out[0]).to.match(/^differs: p line 2 col 1048\d+: expected «…/);
+    expect(out[0]).to.include('SUM(A1:A3)*2').and.to.include('SUM(A1:A3)*3');
+    expect(out[0].length).to.be.below(400);
+  });
+
   it('detects byte-only differences such as a BOM', () => {
     const a = new Map([['p', Buffer.from([0xef, 0xbb, 0xbf, 0x61])]]);
     const e = new Map([['p', Buffer.from([0x61])]]);

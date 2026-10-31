@@ -3,7 +3,7 @@ const { TextDecoder } = require('util');
 const JSZip = require('jszip');
 const { normalizeParts, RULES } = require('./normalize');
 
-const MAX_SNIPPET = 120;
+const CONTEXT = 60; // chars shown on each side of the first differing column
 const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 async function unpackXlsx(buffer) {
@@ -19,7 +19,21 @@ async function unpackXlsx(buffer) {
 }
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
-const clip = (s) => (s.length > MAX_SNIPPET ? s.slice(0, MAX_SNIPPET) : s);
+
+// Index of the first character where two strings differ (the shorter length when one is a prefix of the other).
+function firstDiffIndex(a, b) {
+  const max = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < max && a[i] === b[i]) i++;
+  return i;
+}
+
+// ~CONTEXT chars either side of `index`, with an ellipsis where the line is clipped.
+function snippet(line, index) {
+  const start = Math.max(0, index - CONTEXT);
+  const end = Math.min(line.length, index + CONTEXT);
+  return `${start > 0 ? '…' : ''}${line.slice(start, end)}${end < line.length ? '…' : ''}`;
+}
 
 // Returns the text of a buffer, or null when it is binary (NUL byte or invalid UTF-8).
 function asText(buf) {
@@ -43,7 +57,10 @@ function diffPart(name, actual, expected) {
   const max = Math.max(aLines.length, eLines.length);
   for (let i = 0; i < max; i++) {
     if (aLines[i] !== eLines[i]) {
-      return `differs: ${name} line ${i + 1}: expected «${clip(eLines[i] || '')}» got «${clip(aLines[i] || '')}»`;
+      const expectedLine = eLines[i] || '';
+      const actualLine = aLines[i] || '';
+      const col = firstDiffIndex(actualLine, expectedLine);
+      return `differs: ${name} line ${i + 1} col ${col + 1}: expected «${snippet(expectedLine, col)}» got «${snippet(actualLine, col)}»`;
     }
   }
   // Bytes differ but no line does (e.g. a stray BOM): never report equal.
