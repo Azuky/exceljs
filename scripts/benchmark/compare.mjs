@@ -75,9 +75,11 @@ export const renderTable = (rows) =>
 
 const parseArgs = (argv) => {
   const args = { margin: DEFAULT_MARGIN };
-  for (let i = 0; i < argv.length; i += 2) {
-    const flag = argv[i];
-    const value = argv[i + 1];
+  // pnpm forwards the `--` separator to the script: ignore it (benchmark.js does the same)
+  const tokens = argv.filter((token) => token !== '--');
+  for (let i = 0; i < tokens.length; i += 2) {
+    const flag = tokens[i];
+    const value = tokens[i + 1];
     if (value === undefined) throw new Error(`Missing value for ${flag}`);
     if (flag === '--base') args.base = value.split(',').filter(Boolean);
     else if (flag === '--head') args.head = value.split(',').filter(Boolean);

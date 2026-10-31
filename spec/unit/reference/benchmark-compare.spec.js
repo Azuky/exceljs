@@ -2,6 +2,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { pathToFileURL } = require('url');
 
 const COMPARE = path.resolve(__dirname, '../../../scripts/benchmark/compare.mjs');
 
@@ -14,7 +15,7 @@ const ok = (runsMs) => {
 describe('benchmark compare', () => {
   let compare;
   beforeAll(async () => {
-    ({ compare } = await import(COMPARE));
+    ({ compare } = await import(pathToFileURL(COMPARE).href));
   });
 
   it('flags a case slower than the margin', () => {
@@ -83,6 +84,16 @@ describe('benchmark compare', () => {
       expect(res.stdout).to.include('| case | base ms | head ms | Δ% | status |');
       expect(res.stdout).to.include('slower');
       expect(res.stdout).to.include('::warning::');
+    });
+
+    it('ignores the -- separator that pnpm forwards', () => {
+      const base = path.join(dir, 'sep-base.json');
+      const head = path.join(dir, 'sep-head.json');
+      fs.writeFileSync(base, JSON.stringify(result({ a: ok([100]) })));
+      fs.writeFileSync(head, JSON.stringify(result({ a: ok([100]) })));
+      const res = run(['--', '--base', base, '--head', head]);
+      expect(res.status, res.stderr).to.equal(0);
+      expect(res.stdout).to.include('| a |');
     });
 
     it('exits 2 on invalid arguments', () => {
