@@ -34,6 +34,15 @@ function firstDifferingLine(actual, expected) {
 
 const GZIP_THRESHOLD = 1048576; // refs larger than 1 MiB are stored gzipped
 
+const GZIP_OS_UNIX = 3;
+
+// gzipSync stamps the header OS byte (offset 9) with the platform it runs on; pin it so any OS writes the same bytes.
+function gzipDeterministic(buf) {
+  const out = zlib.gzipSync(buf, { level: 9 });
+  out[9] = GZIP_OS_UNIX;
+  return out;
+}
+
 // Writes a reference as `<jsonPath>` or, above 1 MiB, `<jsonPath>.gz` (level 9, no mtime: deterministic). Exactly one
 // variant exists afterwards.
 function writeRef(jsonPath, text) {
@@ -42,7 +51,7 @@ function writeRef(jsonPath, text) {
   fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
   fs.rmSync(jsonPath, { force: true });
   fs.rmSync(`${jsonPath}.gz`, { force: true });
-  fs.writeFileSync(gzipped ? `${jsonPath}.gz` : jsonPath, gzipped ? zlib.gzipSync(buf, { level: 9 }) : buf);
+  fs.writeFileSync(gzipped ? `${jsonPath}.gz` : jsonPath, gzipped ? gzipDeterministic(buf) : buf);
   return gzipped;
 }
 
@@ -57,4 +66,4 @@ function readRef(jsonPath) {
     : zlib.gunzipSync(fs.readFileSync(`${jsonPath}.gz`)).toString('utf8');
 }
 
-module.exports = { readExpectedParts, firstDifferingLine, writeRef, readRef };
+module.exports = { gzipDeterministic, readExpectedParts, firstDifferingLine, writeRef, readRef };
