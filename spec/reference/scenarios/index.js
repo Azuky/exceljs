@@ -18,6 +18,7 @@ const dataTypes = require('./data-types');
 const dataTypes1904 = require('./data-types-1904');
 const autoFilter = require('./auto-filter');
 const backgroundImage = require('./background-image');
+const columnsAndRows = require('./columns-and-rows');
 
 const scenarios = [
   stylesAndNumfmt,
@@ -40,6 +41,7 @@ const scenarios = [
   dataTypes1904,
   autoFilter,
   backgroundImage,
+  columnsAndRows,
 ];
 
 const csvCases = [
