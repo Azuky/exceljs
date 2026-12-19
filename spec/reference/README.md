@@ -53,6 +53,22 @@ Triage them in Stage 4 (the rewrite) like this:
 - Nested exports are recorded by dotted path (`export stream.xlsx.WorkbookReader`), so a removed or added nested export
   is reported on its own line.
 
+## Rename map
+
+`spec/reference/renames.json` is the committed list of Stage 4 member renames, so the API net can tell a renamed
+private member from a new public one. Without it, `_rows` becoming `rows` would look like a new public member.
+Each entry:
+
+```json
+{ "class": "Worksheet", "section": "instance", "from": "_rows", "to": "rows", "visibility": "private" }
+```
+
+- `section` is `members`, `statics` or `instance`; `visibility` is `private`, `protected` or `internal`.
+- `to` is the new name, or `null` when the member is removed.
+- `from` is removed from the reference (public or internal) before diffing; a non-null `to` is classified as
+  internal, so the change only warns. An entry whose `from` is not in the reference is an error.
+- Every Stage 4 rename gets an entry in the same commit as the rename.
+
 ## Regenerate
 
 ```sh

@@ -23,7 +23,10 @@ const LIB_DIR = path.resolve(__dirname, '../../../build/lib') + path.sep;
 // `arguments`/`caller` are own properties of sloppy-mode functions (e.g. StreamBuf) on Node <= 24 only: engine, not API
 const EXCLUDED_STATICS = new Set(['length', 'name', 'prototype', 'arguments', 'caller']);
 
-const isInternal = (name) => name.startsWith('_');
+// `_` names are internal; so are the `to` names of the committed rename map (spec/reference/renames.json), which
+// are internal members whose underscore was dropped.
+const isInternalName = (className, section, name, renames = []) =>
+  name.startsWith('_') || renames.some((r) => r.class === className && r.section === section && r.to === name);
 
 function collectLibConstructors() {
   const ctors = new Set();
@@ -88,7 +91,7 @@ function isPlain(value) {
   return Array.isArray(value) || proto === Object.prototype || proto === null;
 }
 
-function walk(roots, libCtors) {
+function walk(roots, libCtors, renames) {
   const byName = new Map(); // constructor.name -> { ctor, instanceProps: Map }
   const visited = new Set();
   const queue = [...roots];
@@ -135,7 +138,8 @@ function walk(roots, libCtors) {
     const { ctor, instanceProps } = byName.get(name);
     const pub = emptyGroup();
     const priv = emptyGroup();
-    const place = (section, key, entry) => ((isInternal(key) ? priv : pub)[section][key] = entry);
+    const place = (section, key, entry) =>
+      ((isInternalName(name, section, key, renames) ? priv : pub)[section][key] = entry);
 
     const extendsChain = [];
     for (let proto = Object.getPrototypeOf(ctor.prototype); proto && proto !== Object.prototype;) {
@@ -299,13 +303,13 @@ async function buildRoots(ExcelJS) {
   };
 }
 
-async function collectApiSurface(ExcelJS) {
+async function collectApiSurface(ExcelJS, renames = []) {
   const previousTz = pinTimezone();
   try {
     const { roots, finish } = await buildRoots(ExcelJS);
     try {
       const libCtors = collectLibConstructors();
-      const { classes, internal } = walk(roots, libCtors);
+      const { classes, internal } = walk(roots, libCtors, renames);
       return { exports: describeExports(ExcelJS, libCtors), classes, internal };
     } finally {
       await finish();
@@ -347,9 +351,29 @@ function flattenGroups(section) {
   return flat;
 }
 
-function compareApiSurface(actual, expected) {
+// Applies the rename map to a copy of the reference: each `from` leaves its group; a non-null `to` re-enters as internal.
+function applyRenames(expected, renames, errors) {
+  const copy = JSON.parse(JSON.stringify(expected));
+  for (const { class: className, section, from, to } of renames) {
+    const group = ['classes', 'internal'].find((g) => copy[g]?.[className]?.[section]?.[from]);
+    if (!group) {
+      errors.push(`rename map: ${className}.${from} not in reference`);
+      continue;
+    }
+    const descriptor = copy[group][className][section][from];
+    delete copy[group][className][section][from];
+    if (to === null) continue;
+    copy.internal = copy.internal || {};
+    const target = (copy.internal[className] = copy.internal[className] || { members: {}, statics: {}, instance: {} });
+    (target[section] = target[section] || {})[to] = descriptor;
+  }
+  return copy;
+}
+
+function compareApiSurface(actual, reference, renames = []) {
   const errors = [];
   const warnings = [];
+  const expected = applyRenames(reference, renames, errors);
 
   const flatExports = (surface) =>
     Object.fromEntries(Object.entries(surface.exports || {}).map(([key, entry]) => [`export ${key}`, entry]));
@@ -375,4 +399,4 @@ function compareApiSurface(actual, expected) {
   return { errors: errors.sort(), warnings: warnings.sort() };
 }
 
-module.exports = { collectApiSurface, compareApiSurface, LIB_DIR };
+module.exports = { collectApiSurface, compareApiSurface, isInternalName, LIB_DIR };

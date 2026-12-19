@@ -1,5 +1,5 @@
 const ExcelJS = require('../../../build/lib/exceljs.nodejs');
-const { collectApiSurface, compareApiSurface } = require('../../reference/lib/api-surface');
+const { collectApiSurface, compareApiSurface, isInternalName } = require('../../reference/lib/api-surface');
 const { toStableJson } = require('../../reference/lib/stable-json');
 
 const base = () => ({
@@ -118,6 +118,56 @@ describe('compareApiSurface', () => {
       errors: [],
       warnings: ['added: Cell._renamed', 'removed: Cell._value'],
     });
+  });
+});
+
+describe('rename map', () => {
+  const entry = (from, to, section = 'members') => ({ class: 'Cell', section, from, to, visibility: 'private' });
+
+  it('renamed internal member reports nothing', () => {
+    const actual = base();
+    delete actual.internal.Cell.members._value;
+    actual.internal.Cell.members.rawValue = { kind: 'property', type: 'object' };
+    expect(compareApiSurface(actual, base(), [entry('_value', 'rawValue')])).to.deep.equal({
+      errors: [],
+      warnings: [],
+    });
+  });
+
+  it('undocumented public member renamed to internal reports nothing', () => {
+    const actual = base();
+    const { toString, ...rest } = actual.classes.Cell.members;
+    actual.classes.Cell.members = rest;
+    actual.internal.Cell.members.describe = toString;
+    expect(compareApiSurface(actual, base(), [entry('toString', 'describe')])).to.deep.equal({
+      errors: [],
+      warnings: [],
+    });
+  });
+
+  it('removal listed with to null reports nothing', () => {
+    const actual = base();
+    delete actual.classes.Cell.members.toString;
+    expect(compareApiSurface(actual, base(), [entry('toString', null)])).to.deep.equal({ errors: [], warnings: [] });
+  });
+
+  it('unlisted public removal is still an error', () => {
+    const actual = base();
+    delete actual.classes.Cell.members.toString;
+    expect(compareApiSurface(actual, base(), []).errors).to.deep.equal(['removed: Cell.toString']);
+  });
+
+  it('map entry whose from is not in the reference is an error', () => {
+    expect(compareApiSurface(base(), base(), [entry('_missing', 'x')]).errors).to.deep.equal([
+      'rename map: Cell._missing not in reference',
+    ]);
+  });
+
+  it('a mapped name is classified internal', () => {
+    const map = [{ class: 'Worksheet', section: 'instance', from: '_rows', to: 'rows', visibility: 'private' }];
+    expect(isInternalName('Worksheet', 'instance', 'rows', map)).to.equal(true);
+    expect(isInternalName('Worksheet', 'instance', 'name', [])).to.equal(false);
+    expect(isInternalName('X', 'members', '_a', [])).to.equal(true);
   });
 });
 
