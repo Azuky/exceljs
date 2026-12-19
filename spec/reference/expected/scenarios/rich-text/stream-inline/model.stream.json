@@ -1,0 +1,112 @@
+{
+  "entries": [
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Rich",
+          "rId": "rId3",
+          "state": "visible"
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 2,
+          "top": 1
+        },
+        "range": "A1:B3"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Rich",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "italic"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 6,
+              "value": {
+                "formula": "LEN(A3)",
+                "result": 15
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 3,
+              "value": "super"
+            },
+            {
+              "address": "B2",
+              "style": {},
+              "type": 3,
+              "value": "after formula"
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {},
+              "type": 3,
+              "value": "plain neighbour"
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

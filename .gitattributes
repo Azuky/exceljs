@@ -2,3 +2,4 @@
 *.xlsx binary
 *.png binary
 *.numbers binary
+spec/reference/expected/** -text

@@ -1,0 +1,341 @@
+{
+  "calcProperties": {},
+  "category": "",
+  "company": "",
+  "created": {
+    "$date": "2020-01-01T00:00:00.000Z"
+  },
+  "creator": "Unknown",
+  "definedNames": [],
+  "description": "",
+  "keywords": "",
+  "lastModifiedBy": "Unknown",
+  "manager": "",
+  "media": [],
+  "modified": {
+    "$date": "2020-01-01T00:00:00.000Z"
+  },
+  "pivotTables": [],
+  "properties": {},
+  "sheets": [
+    {
+      "autoFilter": null,
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 3,
+          "top": 1
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false,
+        "evenFooter": null,
+        "evenHeader": null,
+        "firstFooter": null,
+        "firstHeader": null,
+        "oddFooter": null,
+        "oddHeader": null
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "sheet1",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "None",
+        "colBreaks": null,
+        "draft": false,
+        "errors": "displayed",
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 4294967295,
+        "margins": {
+          "bottom": 0.75,
+          "footer": 0.3,
+          "header": 0.3,
+          "left": 0.7,
+          "right": 0.7,
+          "top": 0.75
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "rowBreaks": null,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "verticalCentered": false,
+        "verticalDpi": 4294967295
+      },
+      "pivotTables": [],
+      "properties": {
+        "defaultRowHeight": 15,
+        "dyDescent": 55,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "a"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 3,
+              "value": "b, with comma"
+            },
+            {
+              "address": "C1",
+              "style": {},
+              "type": 3,
+              "value": "c \"quoted\""
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 2,
+              "value": 1
+            },
+            {
+              "address": "B2",
+              "style": {},
+              "type": 2,
+              "value": 2.5
+            },
+            {
+              "address": "C2",
+              "style": {},
+              "type": 4,
+              "value": {
+                "$date": "2020-01-01T00:00:00.000Z"
+              }
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {},
+              "type": 9,
+              "value": true
+            },
+            {
+              "address": "B3",
+              "style": {},
+              "type": 0
+            },
+            {
+              "address": "C3",
+              "style": {},
+              "type": 2,
+              "value": 3.5
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "sheetProtection": null,
+      "state": "visible",
+      "tables": [],
+      "views": []
+    }
+  ],
+  "subject": "",
+  "title": "",
+  "views": [],
+  "worksheets": [
+    {
+      "autoFilter": null,
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 3,
+          "top": 1
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false,
+        "evenFooter": null,
+        "evenHeader": null,
+        "firstFooter": null,
+        "firstHeader": null,
+        "oddFooter": null,
+        "oddHeader": null
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "sheet1",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "None",
+        "colBreaks": null,
+        "draft": false,
+        "errors": "displayed",
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 4294967295,
+        "margins": {
+          "bottom": 0.75,
+          "footer": 0.3,
+          "header": 0.3,
+          "left": 0.7,
+          "right": 0.7,
+          "top": 0.75
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "rowBreaks": null,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "verticalCentered": false,
+        "verticalDpi": 4294967295
+      },
+      "pivotTables": [],
+      "properties": {
+        "defaultRowHeight": 15,
+        "dyDescent": 55,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "a"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 3,
+              "value": "b, with comma"
+            },
+            {
+              "address": "C1",
+              "style": {},
+              "type": 3,
+              "value": "c \"quoted\""
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 2,
+              "value": 1
+            },
+            {
+              "address": "B2",
+              "style": {},
+              "type": 2,
+              "value": 2.5
+            },
+            {
+              "address": "C2",
+              "style": {},
+              "type": 4,
+              "value": {
+                "$date": "2020-01-01T00:00:00.000Z"
+              }
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {},
+              "type": 9,
+              "value": true
+            },
+            {
+              "address": "B3",
+              "style": {},
+              "type": 0
+            },
+            {
+              "address": "C3",
+              "style": {},
+              "type": 2,
+              "value": 3.5
+            }
+          ],
+          "collapsed": false,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "sheetProtection": null,
+      "state": "visible",
+      "tables": [],
+      "views": []
+    }
+  ]
+}

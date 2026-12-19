@@ -12,6 +12,8 @@
   `"... (known deviation)"` checks that the raw comparison still fails with `reason`. It goes red when the lib is fixed:
   drop the declaration then.
 - `reason` regexes pin chai's message text, so a chai or vitest bump may require updating them.
+- **Reference workbooks**: fixing a pinned bug also regenerates the affected references under `spec/reference/expected`
+  (`pnpm run reference:update`) in the same change; see `spec/reference/README.md`.
 - **Assertion style**: chai (`expect(...).to...`) everywhere. The one allowed exception is vitest spy matchers
   (`toHaveBeenCalled*`) together with `vi.spyOn`, because chai has no spy matchers.
 - **XML comparison**: `spec/utils/chai-xml-ordered.js` compares sibling element order (the old chai-xml did not).
@@ -115,6 +117,13 @@ Format: lib location - wrong vs expected - spec file: test title. `knownBug` tes
 - `lib/stream/xlsx/workbook-reader.js:43,141` - `fs.createReadStream` without an error listener: a missing file is an
   uncaught exception, and with a listener the reader never reports anything -
   `spec/integration/workbook-xlsx-stream-reader.spec.js`: emits 'error' for a file that does not exist.
+- `lib/stream/xlsx/worksheet-writer.js:611-613` and `lib/xlsx/xform/sheet/cell-xform.js:107-118` - a shared-formula
+  master is only marked `t="shared"` with its `ref`/`si` when a clone cell is prepared, but the stream writer prepares
+  and writes each row on its own, so the master row is already written as a plain `<f>A1*10</f>` while the clones
+  still write `<f t="shared" si="0"/>`; the in-memory writer prepares all rows first. The dangling `si` makes Excel
+  repair the file, so the references only cover the non-shared cells (`formulas-stream`) -
+  `spec/integration/workbook-xlsx-writer/workbook-xlsx-writer.spec.js`: stream writer writes the shared formula master
+  with t, ref and si.
 
 ## Resolved owner questions (2026-10-29)
 

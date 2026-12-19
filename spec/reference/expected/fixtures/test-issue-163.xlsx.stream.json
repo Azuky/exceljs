@@ -1,0 +1,115 @@
+{
+  "entries": [
+    "hyperlinks",
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "definedNames": [],
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId3",
+          "state": "visible"
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A3"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 1
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 2
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {}
+              },
+              "type": 2,
+              "value": 3
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

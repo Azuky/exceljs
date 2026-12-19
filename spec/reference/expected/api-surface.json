@@ -1,0 +1,4685 @@
+{
+  "classes": {
+    "AlignmentXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {},
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "Anchor": {
+      "extends": [],
+      "instance": {
+        "nativeCol": {
+          "kind": "property",
+          "type": "number"
+        },
+        "nativeColOff": {
+          "kind": "property",
+          "type": "number"
+        },
+        "nativeRow": {
+          "kind": "property",
+          "type": "number"
+        },
+        "nativeRowOff": {
+          "kind": "property",
+          "type": "number"
+        },
+        "worksheet": {
+          "ctor": "Worksheet",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "col": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "colWidth": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "row": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "rowHeight": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "asInstance": {
+          "arity": 1,
+          "kind": "method"
+        }
+      }
+    },
+    "BooleanXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "attr": {
+          "kind": "property",
+          "type": "string"
+        },
+        "tag": {
+          "kind": "property",
+          "type": "string"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "BorderXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "CSV": {
+      "extends": [],
+      "instance": {
+        "workbook": {
+          "ctor": "Workbook",
+          "kind": "property",
+          "type": "object"
+        },
+        "worksheet": {
+          "kind": "property",
+          "type": "null"
+        }
+      },
+      "members": {
+        "createInputStream": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "read": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "readFile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "write": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "writeBuffer": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "writeFile": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "Cell": {
+      "extends": [],
+      "instance": {
+        "style": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "$col$row": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "addMergeRef": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addName": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "address": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "alignment": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "border": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "col": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "dataValidation": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "destroy": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "effectiveType": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "fill": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "font": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "formula": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "formulaType": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "fullAddress": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "html": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "hyperlink": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "isHyperlink": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "isMerged": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "isMergedTo": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "master": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "merge": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "name": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "names": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "note": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "numFmt": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "protection": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "releaseMergeRef": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "removeAllNames": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "removeName": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "result": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "row": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "text": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toCsvString": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "type": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "unmerge": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "value": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "workbook": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "worksheet": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "Types": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      }
+    },
+    "CellMatrix": {
+      "extends": [],
+      "instance": {
+        "sheets": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "template": {
+          "kind": "property",
+          "type": "undefined"
+        }
+      },
+      "members": {
+        "addCell": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addCellEx": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "findCell": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "findCellAt": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "findCellEx": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "findRowCell": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "findSheet": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "findSheetRow": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "forEach": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "forEachInSheet": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "getCell": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getCellAt": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "getCellEx": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "map": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "removeCellEx": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "spliceColumns": {
+          "arity": 4,
+          "kind": "method"
+        },
+        "spliceRows": {
+          "arity": 4,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "ColorXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "name": {
+          "kind": "property",
+          "type": "string"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "Column": {
+      "extends": [],
+      "instance": {
+        "style": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "width": {
+          "kind": "property",
+          "type": "number"
+        }
+      },
+      "members": {
+        "alignment": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "border": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "collapsed": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "defn": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "eachCell": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "equivalentTo": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "fill": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "font": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "header": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "headerCount": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "headers": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "hidden": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "isCustomWidth": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "isDefault": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "key": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "letter": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "numFmt": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "number": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "outlineLevel": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "protection": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "values": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "worksheet": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "fromModel": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "toModel": {
+          "arity": 1,
+          "kind": "method"
+        }
+      }
+    },
+    "DataValidations": {
+      "extends": [],
+      "instance": {
+        "model": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "add": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "find": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "remove": {
+          "arity": 1,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "DefinedNames": {
+      "extends": [],
+      "instance": {
+        "matrixMap": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "add": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addEx": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "forEach": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getMatrix": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getNames": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getNamesEx": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getRanges": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "normaliseMatrix": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "remove": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "removeAllNames": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "removeEx": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "spliceColumns": {
+          "arity": 4,
+          "kind": "method"
+        },
+        "spliceRows": {
+          "arity": 4,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "DxfXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "FillXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "validStyle": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "GradientFillXform": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "PatternFillXform": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "StopXform": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "validPatternValues": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      }
+    },
+    "FontXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "options": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "OPTIONS": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      }
+    },
+    "GradientFillXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "name": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "Image": {
+      "extends": [],
+      "instance": {
+        "imageId": {
+          "kind": "property",
+          "type": "number"
+        },
+        "range": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "type": {
+          "kind": "property",
+          "type": "string"
+        },
+        "worksheet": {
+          "ctor": "Worksheet",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        }
+      },
+      "statics": {}
+    },
+    "IntegerXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "attr": {
+          "kind": "property",
+          "type": "string"
+        },
+        "attrs": {
+          "kind": "property",
+          "type": "undefined"
+        },
+        "tag": {
+          "kind": "property",
+          "type": "string"
+        },
+        "zero": {
+          "kind": "property",
+          "type": "undefined"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "ListXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "$": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": [
+            "object",
+            "undefined"
+          ]
+        },
+        "$count": {
+          "kind": "property",
+          "type": "string"
+        },
+        "always": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "childXform": {
+          "ctor": [
+            "BorderXform",
+            "DxfXform",
+            "FillXform",
+            "FontXform",
+            "NumFmtXform",
+            "StyleXform"
+          ],
+          "kind": "property",
+          "type": "object"
+        },
+        "count": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "empty": {
+          "kind": "property",
+          "type": "undefined"
+        },
+        "maxItems": {
+          "kind": "property",
+          "type": "undefined"
+        },
+        "tag": {
+          "kind": "property",
+          "type": "string"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "ModelContainer": {
+      "extends": [],
+      "instance": {
+        "model": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "xlsx": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "Note": {
+      "extends": [],
+      "instance": {
+        "note": {
+          "kind": "property",
+          "type": "string"
+        }
+      },
+      "members": {
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        }
+      },
+      "statics": {
+        "DEFAULT_CONFIGS": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "fromModel": {
+          "arity": 1,
+          "kind": "method"
+        }
+      }
+    },
+    "NumFmtXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "formatCode": {
+          "kind": "property",
+          "type": "undefined"
+        },
+        "id": {
+          "kind": "property",
+          "type": "undefined"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "getDefaultFmtCode": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getDefaultFmtId": {
+          "arity": 1,
+          "kind": "method"
+        }
+      }
+    },
+    "PatternFillXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "name": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "ProtectionXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {},
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "Range": {
+      "extends": [],
+      "instance": {
+        "model": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "$b$r": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "$range": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "$shortRange": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "$t$l": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "bottom": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "br": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "contains": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "containsEx": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "count": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "decode": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "expand": {
+          "arity": 4,
+          "kind": "method"
+        },
+        "expandRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "expandToAddress": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "forEachAddress": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "intersects": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "left": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "range": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "right": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "setTLBR": {
+          "arity": 5,
+          "kind": "method"
+        },
+        "sheetName": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "shortRange": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "tl": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "top": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        }
+      },
+      "statics": {}
+    },
+    "Row": {
+      "extends": [],
+      "instance": {
+        "style": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "actualCellCount": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "addPageBreak": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "alignment": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "border": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "cellCount": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "collapsed": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "commit": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "destroy": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "dimensions": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "eachCell": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "fill": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "findCell": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "font": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "getCell": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getCellEx": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "hasValues": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "hidden": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "numFmt": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "number": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "outlineLevel": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "protection": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "splice": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "values": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "worksheet": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "SharedStrings": {
+      "extends": [],
+      "instance": {},
+      "members": {
+        "add": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "count": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "getString": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "totalRefs": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "values": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "SheetCommentsWriter": {
+      "extends": [],
+      "instance": {
+        "count": {
+          "kind": "property",
+          "type": "number"
+        },
+        "id": {
+          "kind": "property",
+          "type": "number"
+        }
+      },
+      "members": {
+        "addComments": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "commentsStream": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "commit": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "vmlStream": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "SheetRelsWriter": {
+      "extends": [],
+      "instance": {
+        "count": {
+          "kind": "property",
+          "type": "number"
+        },
+        "id": {
+          "kind": "property",
+          "type": "number"
+        }
+      },
+      "members": {
+        "addHyperlink": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addMedia": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addRelationship": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "commit": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "each": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "hyperlinksProxy": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "length": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "stream": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "StaticXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {},
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "StopXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "StreamBuf": {
+      "extends": [
+        "Duplex",
+        "Readable",
+        "Stream",
+        "EventEmitter"
+      ],
+      "instance": {
+        "batch": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "bufSize": {
+          "kind": "property",
+          "type": "number"
+        },
+        "buffers": {
+          "kind": "property",
+          "type": "array"
+        },
+        "corked": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "encoding": {
+          "kind": "property",
+          "type": "null"
+        },
+        "inPos": {
+          "kind": "property",
+          "type": "number"
+        },
+        "outPos": {
+          "kind": "property",
+          "type": "number"
+        },
+        "paused": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "pipes": {
+          "kind": "property",
+          "type": "array"
+        }
+      },
+      "members": {
+        "cork": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "destroyed": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "end": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "isPaused": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "pause": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "pipe": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "read": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "resume": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "setDefaultEncoding": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "setEncoding": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "toBuffer": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "uncork": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "unpipe": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "unshift": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "wrap": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "writableBuffer": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "writableHighWaterMark": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "writableLength": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "write": {
+          "arity": 3,
+          "kind": "method"
+        }
+      },
+      "statics": {
+        "super_": {
+          "arity": 1,
+          "kind": "method"
+        }
+      }
+    },
+    "StringXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "attr": {
+          "kind": "property",
+          "type": "string"
+        },
+        "attrs": {
+          "kind": "property",
+          "type": "undefined"
+        },
+        "tag": {
+          "kind": "property",
+          "type": "string"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "StyleXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "xfId": {
+          "kind": "property",
+          "type": "boolean"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "StylesXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "index": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "map": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "model": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "weakMap": {
+          "ctor": "WeakMap",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "addDxfStyle": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addStyleModel": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "getDxfStyle": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getStyleModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "init": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "initIndex": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "Mock": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "STATIC_XFORMS": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "STYLESHEET_ATTRIBUTES": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      }
+    },
+    "Table": {
+      "extends": [],
+      "instance": {
+        "table": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "worksheet": {
+          "ctor": "Worksheet",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "addColumn": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "addRow": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "cacheState": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "commit": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "displayName": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "displayNamename": {
+          "get": false,
+          "kind": "accessor",
+          "set": true
+        },
+        "filterHeight": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "getColumn": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getFormula": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "headerRow": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "height": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "load": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "name": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "ref": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "removeColumns": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "removeRows": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "showColumnStripes": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "showFirstColumn": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "showLastColumn": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "showRowStripes": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "store": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tableHeight": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "theme": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "totalsRow": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "validate": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "width": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "UnderlineXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "model": {
+          "kind": "property",
+          "type": "undefined"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "tag": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {
+        "Attributes": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      }
+    },
+    "Workbook": {
+      "extends": [],
+      "instance": {
+        "calcProperties": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "category": {
+          "kind": "property",
+          "type": "string"
+        },
+        "company": {
+          "kind": "property",
+          "type": "string"
+        },
+        "created": {
+          "ctor": "Date",
+          "kind": "property",
+          "type": "object"
+        },
+        "description": {
+          "kind": "property",
+          "type": "string"
+        },
+        "keywords": {
+          "kind": "property",
+          "type": "string"
+        },
+        "manager": {
+          "kind": "property",
+          "type": "string"
+        },
+        "media": {
+          "kind": "property",
+          "type": "array"
+        },
+        "modified": {
+          "ctor": "Date",
+          "kind": "property",
+          "type": "object"
+        },
+        "pivotTables": {
+          "kind": "property",
+          "type": "array"
+        },
+        "properties": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "subject": {
+          "kind": "property",
+          "type": "string"
+        },
+        "title": {
+          "kind": "property",
+          "type": "string"
+        },
+        "views": {
+          "kind": "property",
+          "type": "array"
+        }
+      },
+      "members": {
+        "addImage": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addWorksheet": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "clearThemes": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "csv": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "definedNames": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "eachSheet": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getImage": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getWorksheet": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "nextId": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "removeWorksheet": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "removeWorksheetEx": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "worksheets": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "xlsx": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "WorkbookReader": {
+      "extends": [
+        "EventEmitter"
+      ],
+      "instance": {
+        "input": {
+          "ctor": "Readable",
+          "kind": "property",
+          "type": "object"
+        },
+        "model": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "options": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "properties": {
+          "ctor": "WorksheetPropertiesXform",
+          "kind": "property",
+          "type": "object"
+        },
+        "sharedStrings": {
+          "kind": "property",
+          "type": "array"
+        },
+        "stream": {
+          "ctor": "Readable",
+          "kind": "property",
+          "type": "object"
+        },
+        "styles": {
+          "ctor": "StylesXform",
+          "kind": "property",
+          "type": "object"
+        },
+        "workbookRels": {
+          "kind": "property",
+          "type": "array"
+        }
+      },
+      "members": {
+        "parse": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "read": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {
+        "Options": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      }
+    },
+    "WorkbookWriter": {
+      "extends": [],
+      "instance": {
+        "commentRefs": {
+          "kind": "property",
+          "type": "array"
+        },
+        "created": {
+          "ctor": "Date",
+          "kind": "property",
+          "type": "object"
+        },
+        "creator": {
+          "kind": "property",
+          "type": "string"
+        },
+        "lastModifiedBy": {
+          "kind": "property",
+          "type": "string"
+        },
+        "lastPrinted": {
+          "kind": "property",
+          "type": "undefined"
+        },
+        "media": {
+          "kind": "property",
+          "type": "array"
+        },
+        "modified": {
+          "ctor": "Date",
+          "kind": "property",
+          "type": "object"
+        },
+        "promise": {
+          "ctor": "Promise",
+          "kind": "property",
+          "type": "object"
+        },
+        "sharedStrings": {
+          "ctor": "SharedStrings",
+          "kind": "property",
+          "type": "object"
+        },
+        "stream": {
+          "ctor": "PassThrough",
+          "kind": "property",
+          "type": "object"
+        },
+        "styles": {
+          "ctor": "StylesXform",
+          "kind": "property",
+          "type": "object"
+        },
+        "useSharedStrings": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "views": {
+          "kind": "property",
+          "type": "array"
+        },
+        "zip": {
+          "ctor": "Archiver",
+          "kind": "property",
+          "type": "object"
+        },
+        "zipOptions": {
+          "kind": "property",
+          "type": "undefined"
+        }
+      },
+      "members": {
+        "addApp": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addContentTypes": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addCore": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addImage": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addMedia": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addOfficeRels": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addSharedStrings": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addStyles": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addThemes": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addWorkbook": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addWorkbookRels": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "addWorksheet": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "commit": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "definedNames": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "getImage": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getWorksheet": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "nextId": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "Worksheet": {
+      "extends": [],
+      "instance": {
+        "autoFilter": {
+          "kind": "property",
+          "type": "null"
+        },
+        "conditionalFormattings": {
+          "kind": "property",
+          "type": "array"
+        },
+        "dataValidations": {
+          "ctor": "DataValidations",
+          "kind": "property",
+          "type": "object"
+        },
+        "headerFooter": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "id": {
+          "kind": "property",
+          "type": "number"
+        },
+        "orderNo": {
+          "kind": "property",
+          "type": "number"
+        },
+        "pageSetup": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "pivotTables": {
+          "kind": "property",
+          "type": "array"
+        },
+        "properties": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "rowBreaks": {
+          "kind": "property",
+          "type": "array"
+        },
+        "sheetProtection": {
+          "kind": "property",
+          "type": "null"
+        },
+        "state": {
+          "kind": "property",
+          "type": "string"
+        },
+        "tables": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "views": {
+          "kind": "property",
+          "type": "array"
+        }
+      },
+      "members": {
+        "actualColumnCount": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "actualRowCount": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "addBackgroundImage": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addConditionalFormatting": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addImage": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addPivotTable": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addRows": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addTable": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "columnCount": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "columns": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "deleteColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "destroy": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "dimensions": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "duplicateRow": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "eachColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "eachRow": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "fillFormula": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "findCell": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "findRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "findRows": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "getBackgroundImageId": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "getCell": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "getColumn": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getImages": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "getRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getRows": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "getSheetValues": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "getTable": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getTables": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "hasMerges": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "insertRow": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "insertRows": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "lastColumn": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "lastRow": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "mergeCells": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "mergeCellsWithoutStyle": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "model": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "name": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "protect": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "removeConditionalFormatting": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "removeTable": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "rowCount": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "setColumnKey": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "spliceColumns": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "spliceRows": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "tabColor": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "unMergeCells": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "unprotect": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "workbook": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "WorksheetPropertiesXform": {
+      "extends": [
+        "BaseXform"
+      ],
+      "instance": {
+        "model": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "mergeModel": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "parseOpen": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseText": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "prepare": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "render": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reset": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "toXml": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "xml": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "WorksheetReader": {
+      "extends": [
+        "EventEmitter"
+      ],
+      "instance": {
+        "id": {
+          "kind": "property",
+          "type": "number"
+        },
+        "iterator": {
+          "ctor": "ReadStream",
+          "kind": "property",
+          "type": "object"
+        },
+        "name": {
+          "kind": "property",
+          "type": "string"
+        },
+        "options": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "state": {
+          "kind": "property",
+          "type": "string"
+        },
+        "workbook": {
+          "ctor": "WorkbookReader",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "columns": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "deleteColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "destroy": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "dimensions": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "eachColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getColumn": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parse": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "read": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "setColumnKey": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "WorksheetWriter": {
+      "extends": [],
+      "instance": {
+        "autoFilter": {
+          "kind": "property",
+          "type": "null"
+        },
+        "committed": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "conditionalFormatting": {
+          "kind": "property",
+          "type": "array"
+        },
+        "dataValidations": {
+          "ctor": "DataValidations",
+          "kind": "property",
+          "type": "object"
+        },
+        "hasComments": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "headerFooter": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "id": {
+          "kind": "property",
+          "type": "number"
+        },
+        "name": {
+          "kind": "property",
+          "type": "string"
+        },
+        "pageSetup": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "properties": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "rowBreaks": {
+          "kind": "property",
+          "type": "array"
+        },
+        "sheetProtection": {
+          "kind": "property",
+          "type": "null"
+        },
+        "startedData": {
+          "kind": "property",
+          "type": "boolean"
+        },
+        "state": {
+          "kind": "property",
+          "type": "string"
+        },
+        "useSharedStrings": {
+          "kind": "property",
+          "type": "boolean"
+        }
+      },
+      "members": {
+        "addBackgroundImage": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addConditionalFormatting": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "columns": {
+          "get": true,
+          "kind": "accessor",
+          "set": true
+        },
+        "commit": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "deleteColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "destroy": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "dimensions": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "eachColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "eachRow": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "findCell": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "findRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getBackgroundImageId": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "getCell": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "getColumn": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getColumnKey": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "getRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "lastRow": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "mergeCells": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "protect": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "removeConditionalFormatting": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "setColumnKey": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "stream": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "unprotect": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "views": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "workbook": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "XLSX": {
+      "extends": [],
+      "instance": {
+        "workbook": {
+          "ctor": "Workbook",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "addApp": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addContentTypes": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addCore": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addDrawings": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addMedia": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addOfficeRels": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "addPivotTables": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addSharedStrings": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addStyles": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addTables": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addThemes": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addWorkbook": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addWorkbookRels": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "addWorksheets": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "createInputStream": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "load": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "parseRels": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseSharedStrings": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "parseWorkbook": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "prepareModel": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "read": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "readFile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "reconcile": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "write": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "writeBuffer": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "writeFile": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {
+        "RelType": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        }
+      }
+    }
+  },
+  "exports": {
+    "DocumentType": {
+      "type": "enum",
+      "values": {
+        "Xlsx": 1
+      }
+    },
+    "ErrorValue": {
+      "type": "enum",
+      "values": {
+        "DivZero": "#DIV/0!",
+        "Name": "#NAME?",
+        "NotApplicable": "#N/A",
+        "Null": "#NULL!",
+        "Num": "#NUM!",
+        "Ref": "#REF!",
+        "Value": "#VALUE!"
+      }
+    },
+    "FormulaType": {
+      "type": "enum",
+      "values": {
+        "Master": 1,
+        "None": 0,
+        "Shared": 2
+      }
+    },
+    "ModelContainer": {
+      "name": "ModelContainer",
+      "type": "class"
+    },
+    "ReadingOrder": {
+      "type": "enum",
+      "values": {
+        "LeftToRight": 1,
+        "RightToLeft": 2
+      }
+    },
+    "RelationshipType": {
+      "type": "enum",
+      "values": {
+        "CalcChain": 3,
+        "Hyperlink": 7,
+        "None": 0,
+        "OfficeDocument": 1,
+        "SharedStrings": 4,
+        "Styles": 5,
+        "Theme": 6,
+        "Worksheet": 2
+      }
+    },
+    "ValueType": {
+      "type": "enum",
+      "values": {
+        "Boolean": 9,
+        "Date": 4,
+        "Error": 10,
+        "Formula": 6,
+        "Hyperlink": 5,
+        "Merge": 1,
+        "Null": 0,
+        "Number": 2,
+        "RichText": 8,
+        "SharedString": 7,
+        "String": 3
+      }
+    },
+    "Workbook": {
+      "name": "Workbook",
+      "type": "class"
+    },
+    "stream": {
+      "type": "object"
+    },
+    "stream.xlsx": {
+      "type": "object"
+    },
+    "stream.xlsx.WorkbookReader": {
+      "name": "WorkbookReader",
+      "type": "class"
+    },
+    "stream.xlsx.WorkbookWriter": {
+      "name": "WorkbookWriter",
+      "type": "class"
+    }
+  },
+  "internal": {
+    "Cell": {
+      "instance": {
+        "_address": {
+          "kind": "property",
+          "type": "string"
+        },
+        "_column": {
+          "ctor": "Column",
+          "kind": "property",
+          "type": "object"
+        },
+        "_comment": {
+          "ctor": "Note",
+          "kind": "property",
+          "type": "object"
+        },
+        "_mergeCount": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_row": {
+          "ctor": "Row",
+          "kind": "property",
+          "type": "object"
+        },
+        "_value": {
+          "ctor": [
+            "BooleanValue",
+            "DateValue",
+            "ErrorValue",
+            "FormulaValue",
+            "HyperlinkValue",
+            "JSONValue",
+            "MergeValue",
+            "NullValue",
+            "NumberValue",
+            "RichTextValue",
+            "StringValue"
+          ],
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "_dataValidations": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "_mergeStyle": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_upgradeToHyperlink": {
+          "arity": 1,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "Column": {
+      "instance": {
+        "_number": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_outlineLevel": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_worksheet": {
+          "ctor": [
+            "Worksheet",
+            "WorksheetReader",
+            "WorksheetWriter"
+          ],
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "_applyStyle": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "DefinedNames": {
+      "instance": {},
+      "members": {
+        "_explore": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "Range": {
+      "instance": {},
+      "members": {
+        "_serialisedSheetName": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        }
+      },
+      "statics": {}
+    },
+    "Row": {
+      "instance": {
+        "_cells": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_number": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_outlineLevel": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_worksheet": {
+          "ctor": [
+            "Worksheet",
+            "WorksheetReader"
+          ],
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "_applyStyle": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "SharedStrings": {
+      "instance": {
+        "_hash": {
+          "kind": "property",
+          "type": "object"
+        },
+        "_totalRefs": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_values": {
+          "kind": "property",
+          "type": "array"
+        }
+      },
+      "members": {},
+      "statics": {}
+    },
+    "SheetCommentsWriter": {
+      "instance": {
+        "_sheetRelsWriter": {
+          "ctor": "SheetRelsWriter",
+          "kind": "property",
+          "type": "object"
+        },
+        "_workbook": {
+          "ctor": "WorkbookWriter",
+          "kind": "property",
+          "type": "object"
+        },
+        "_worksheet": {
+          "ctor": "WorksheetWriter",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "_addCommentRefs": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_addRelationships": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeComment": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "_writeOpen": {
+          "arity": 0,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "SheetRelsWriter": {
+      "instance": {
+        "_hyperlinks": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_hyperlinksProxy": {
+          "ctor": "HyperlinksProxy",
+          "kind": "property",
+          "type": "object"
+        },
+        "_workbook": {
+          "ctor": "WorkbookWriter",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "_writeClose": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeOpen": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeRelationship": {
+          "arity": 1,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "StaticXform": {
+      "instance": {
+        "_model": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "_xml": {
+          "kind": "property",
+          "type": "string"
+        }
+      },
+      "members": {},
+      "statics": {}
+    },
+    "StreamBuf": {
+      "instance": {
+        "_events": {
+          "kind": "property",
+          "type": "object"
+        },
+        "_eventsCount": {
+          "kind": "property",
+          "type": "number"
+        }
+      },
+      "members": {
+        "_flush": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_getWritableBuffer": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_pipe": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_write": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_writeToBuffers": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_writev": {
+          "kind": "property",
+          "type": "null"
+        }
+      },
+      "statics": {}
+    },
+    "StylesXform": {
+      "instance": {},
+      "members": {
+        "_addBorder": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_addFill": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_addFont": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_addNumFmtStr": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_addStyle": {
+          "arity": 1,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "Table": {
+      "instance": {},
+      "members": {
+        "_assign": {
+          "arity": 3,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "Workbook": {
+      "instance": {
+        "_csv": {
+          "ctor": "CSV",
+          "kind": "property",
+          "type": "object"
+        },
+        "_definedNames": {
+          "ctor": "DefinedNames",
+          "kind": "property",
+          "type": "object"
+        },
+        "_worksheets": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_xlsx": {
+          "ctor": "XLSX",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {},
+      "statics": {}
+    },
+    "WorkbookReader": {
+      "instance": {
+        "_events": {
+          "kind": "property",
+          "type": "object"
+        },
+        "_eventsCount": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_maxListeners": {
+          "kind": "property",
+          "type": "undefined"
+        }
+      },
+      "members": {
+        "_emitEntry": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_getStream": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_parseHyperlinks": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "_parseRels": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_parseSharedStrings": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_parseStyles": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_parseWorkbook": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_parseWorksheet": {
+          "arity": 2,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "WorkbookWriter": {
+      "instance": {
+        "_definedNames": {
+          "ctor": "DefinedNames",
+          "kind": "property",
+          "type": "object"
+        },
+        "_worksheets": {
+          "kind": "property",
+          "type": "array"
+        }
+      },
+      "members": {
+        "_commitWorksheets": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_finalize": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_openStream": {
+          "arity": 1,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "Worksheet": {
+      "instance": {
+        "_columns": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_keys": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "_media": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_merges": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "_name": {
+          "kind": "property",
+          "type": "string"
+        },
+        "_rows": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_workbook": {
+          "ctor": "Workbook",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "_commitRow": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_copyStyle": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "_lastRowNumber": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "_mergeCellsInternal": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "_nextRow": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "_parseMergeCells": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_parseRows": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_setStyleOption": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_unMergeMaster": {
+          "arity": 1,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "WorksheetReader": {
+      "instance": {
+        "_columns": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_dimensions": {
+          "ctor": "Range",
+          "kind": "property",
+          "type": "object"
+        },
+        "_events": {
+          "kind": "property",
+          "type": "object"
+        },
+        "_eventsCount": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_keys": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "_maxListeners": {
+          "kind": "property",
+          "type": "undefined"
+        }
+      },
+      "members": {},
+      "statics": {}
+    },
+    "WorksheetWriter": {
+      "instance": {
+        "_columns": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_dimensions": {
+          "ctor": "Range",
+          "kind": "property",
+          "type": "object"
+        },
+        "_formulae": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "_keys": {
+          "ctor": "Object",
+          "kind": "property",
+          "type": "object"
+        },
+        "_media": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_merges": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_rowZero": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_rows": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_sheetCommentsWriter": {
+          "ctor": "SheetCommentsWriter",
+          "kind": "property",
+          "type": "object"
+        },
+        "_sheetRelsWriter": {
+          "ctor": "SheetRelsWriter",
+          "kind": "property",
+          "type": "object"
+        },
+        "_siFormulae": {
+          "kind": "property",
+          "type": "number"
+        },
+        "_stream": {
+          "ctor": "StreamBuf",
+          "kind": "property",
+          "type": "object"
+        },
+        "_views": {
+          "kind": "property",
+          "type": "array"
+        },
+        "_workbook": {
+          "ctor": "WorkbookWriter",
+          "kind": "property",
+          "type": "object"
+        }
+      },
+      "members": {
+        "_commitRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_nextRow": {
+          "get": true,
+          "kind": "accessor",
+          "set": false
+        },
+        "_write": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_writeAutoFilter": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeBackground": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeCloseSheetData": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeCloseWorksheet": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeColumns": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeConditionalFormatting": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeDataValidations": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeDimensions": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeHeaderFooter": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeHyperlinks": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeLegacyData": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeMergeCells": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeOpenSheetData": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeOpenWorksheet": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writePageMargins": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writePageSetup": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeRow": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_writeRowBreaks": {
+          "arity": 0,
+          "kind": "method"
+        },
+        "_writeSheetFormatProperties": {
+          "arity": 2,
+          "kind": "method"
+        },
+        "_writeSheetProperties": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_writeSheetProtection": {
+          "arity": 0,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    },
+    "XLSX": {
+      "instance": {},
+      "members": {
+        "_finalize": {
+          "arity": 1,
+          "kind": "method"
+        },
+        "_processCommentEntry": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_processDrawingEntry": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_processDrawingRelsEntry": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_processMediaEntry": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_processTableEntry": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_processThemeEntry": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_processVmlDrawingEntry": {
+          "arity": 3,
+          "kind": "method"
+        },
+        "_processWorksheetEntry": {
+          "arity": 5,
+          "kind": "method"
+        },
+        "_processWorksheetRelsEntry": {
+          "arity": 3,
+          "kind": "method"
+        }
+      },
+      "statics": {}
+    }
+  }
+}

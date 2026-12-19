@@ -1,0 +1,277 @@
+{
+  "entries": [
+    "hyperlinks",
+    "shared-strings",
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "definedNames": [],
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId4",
+          "state": "visible"
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 3,
+          "top": 1
+        },
+        "range": "A1:C3"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "A"
+            },
+            {
+              "address": "B1",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "B"
+            },
+            {
+              "address": "C1",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "C"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "1.0"
+            },
+            {
+              "address": "B2",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "2.0"
+            },
+            {
+              "address": "C2",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "3.0"
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "4.0"
+            },
+            {
+              "address": "B3",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "5.0"
+            },
+            {
+              "address": "C3",
+              "style": {
+                "alignment": {
+                  "readingOrder": "ltr"
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "name": "Arial"
+                }
+              },
+              "type": 3,
+              "value": "6.0"
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

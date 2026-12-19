@@ -1,0 +1,54 @@
+{
+  "entries": [
+    "workbook",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId2",
+          "state": "visible"
+        }
+      ],
+      "views": [
+        {
+          "activeTab": 0,
+          "firstSheet": 0,
+          "height": 8192,
+          "visibility": "visible",
+          "width": 16384,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": null,
+      "dimensions": {
+        "model": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0
+        },
+        "range": "A1:A1"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": []
+    }
+  ]
+}

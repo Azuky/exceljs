@@ -1,6 +1,7 @@
 const fs = require('fs');
 const { promisify } = require('util');
 const { Writable } = require('stream');
+const JSZip = require('jszip');
 
 const testUtils = require('../../utils/index');
 const { knownBug } = require('../../utils/known-bug');
@@ -784,5 +785,42 @@ describe('WorkbookWriter', () => {
         expect(rule.style.numFmt.formatCode).to.be.a('string');
       });
     });
+  });
+
+  describe('Shared formulas', () => {
+    const writeSharedFormula = async () => {
+      const chunks = [];
+      const stream = new Writable({
+        write(chunk, encoding, callback) {
+          chunks.push(chunk);
+          callback();
+        },
+      });
+      const wb = new ExcelJS.stream.xlsx.WorkbookWriter({ stream });
+      const ws = wb.addWorksheet('Formulas');
+      ws.getCell('A1').value = 1;
+      ws.getCell('C1').value = { formula: 'A1*10', result: 10 };
+      ws.getCell('C2').value = { sharedFormula: 'C1', result: 20 };
+      ws.getCell('C3').value = { sharedFormula: 'C1', result: 30 };
+      await wb.commit();
+      const zip = await JSZip.loadAsync(Buffer.concat(chunks));
+      return zip.file('xl/worksheets/sheet1.xml').async('string');
+    };
+
+    // the master row is serialised before the clone rows give it its si/range (cell-xform.js prepare)
+    knownBug(
+      'stream writer writes the shared formula master with t, ref and si',
+      async () => {
+        const xml = await writeSharedFormula();
+        const f = /<c r="C1"[^>]*><f([^>]*)>/.exec(xml);
+        expect(f, 'C1 has an <f> element').to.not.equal(null);
+        const attrs = {};
+        f[1].replace(/(\w+)="([^"]*)"/g, (m, k, v) => {
+          attrs[k] = v;
+        });
+        expect(attrs).to.deep.equal({ t: 'shared', ref: 'C1:C3', si: '0' });
+      },
+      /expected \{\} to deeply equal/,
+    );
   });
 });

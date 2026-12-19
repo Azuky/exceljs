@@ -1,0 +1,241 @@
+{
+  "entries": [
+    "styles",
+    "workbook",
+    "worksheet",
+    "worksheet",
+    "worksheet",
+    "worksheet",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Frozen",
+          "rId": "rId3",
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "name": "Split",
+          "rId": "rId4",
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "name": "Hidden",
+          "rId": "rId5",
+          "state": "hidden"
+        },
+        {
+          "id": 4,
+          "name": "VeryHidden",
+          "rId": "rId6",
+          "state": "veryHidden"
+        },
+        {
+          "id": 5,
+          "name": "Protected",
+          "rId": "rId7",
+          "state": "visible"
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Frozen",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Frozen"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
+      "hyperlinks": [],
+      "id": 2,
+      "name": "Split",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Split"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
+      "hyperlinks": [],
+      "id": 3,
+      "name": "Hidden",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "hidden"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
+      "hyperlinks": [],
+      "id": 4,
+      "name": "VeryHidden",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "veryHidden"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    },
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
+      "hyperlinks": [],
+      "id": 5,
+      "name": "Protected",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Protected"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

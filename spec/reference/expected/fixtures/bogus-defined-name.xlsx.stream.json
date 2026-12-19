@@ -1,0 +1,82 @@
+{
+  "entries": [
+    "workbook",
+    "styles",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "definedNames": [
+        {
+          "name": "foo",
+          "ranges": []
+        }
+      ],
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId1"
+        }
+      ],
+      "views": [
+        {
+          "height": 16940,
+          "visibility": "visible",
+          "width": 27640,
+          "x": 5580,
+          "y": 2360
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A1"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 6,
+              "value": {
+                "formula": "foo",
+                "result": "OFFSET($A$10;0;0;0;1)"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

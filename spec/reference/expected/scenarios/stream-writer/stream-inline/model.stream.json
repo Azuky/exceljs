@@ -1,0 +1,550 @@
+{
+  "entries": [
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Stream",
+          "rId": "rId3",
+          "state": "visible"
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 4,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 5,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "hidden": false,
+          "number": 6,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 7,
+          "left": 1,
+          "right": 3,
+          "top": 1
+        },
+        "range": "A1:C7"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Stream",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "fgColor": {
+                    "argb": "FF333333"
+                  },
+                  "pattern": "solid",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "color": {
+                    "argb": "FFFFFFFF"
+                  }
+                }
+              },
+              "type": 3,
+              "value": "Name"
+            },
+            {
+              "address": "B1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "fgColor": {
+                    "argb": "FF333333"
+                  },
+                  "pattern": "solid",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "color": {
+                    "argb": "FFFFFFFF"
+                  }
+                },
+                "numFmt": "#,##0.00"
+              },
+              "type": 3,
+              "value": "Amount"
+            },
+            {
+              "address": "C1",
+              "style": {
+                "border": {},
+                "fill": {
+                  "fgColor": {
+                    "argb": "FF333333"
+                  },
+                  "pattern": "solid",
+                  "type": "pattern"
+                },
+                "font": {
+                  "bold": true,
+                  "color": {
+                    "argb": "FFFFFFFF"
+                  }
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 3,
+              "value": "When"
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {
+                "border": {
+                  "bottom": {
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Item 1"
+            },
+            {
+              "address": "B3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "#,##0.00"
+              },
+              "type": 2,
+              "value": 1.5
+            },
+            {
+              "address": "C3",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2020-02-01T00:00:00.000Z"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 3,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A4",
+              "style": {
+                "border": {
+                  "bottom": {
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Item 2"
+            },
+            {
+              "address": "B4",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "#,##0.00"
+              },
+              "type": 2,
+              "value": 3
+            },
+            {
+              "address": "C4",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2020-03-01T00:00:00.000Z"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 4,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A5",
+              "style": {
+                "border": {
+                  "bottom": {
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Item 3"
+            },
+            {
+              "address": "B5",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "#,##0.00"
+              },
+              "type": 2,
+              "value": 4.5
+            },
+            {
+              "address": "C5",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2020-04-01T00:00:00.000Z"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 5,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A6",
+              "style": {
+                "border": {
+                  "bottom": {
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Item 4"
+            },
+            {
+              "address": "B6",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "#,##0.00"
+              },
+              "type": 2,
+              "value": 6
+            },
+            {
+              "address": "C6",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2020-05-01T00:00:00.000Z"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 6,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A7",
+              "style": {
+                "border": {
+                  "bottom": {
+                    "style": "thin"
+                  }
+                },
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                }
+              },
+              "type": 3,
+              "value": "Item 5"
+            },
+            {
+              "address": "B7",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "#,##0.00"
+              },
+              "type": 2,
+              "value": 7.5
+            },
+            {
+              "address": "C7",
+              "style": {
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "color": {
+                    "theme": 1
+                  },
+                  "family": 2,
+                  "name": "Calibri",
+                  "scheme": "minor",
+                  "size": 11
+                },
+                "numFmt": "yyyy-mm-dd"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2020-06-01T00:00:00.000Z"
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 7,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

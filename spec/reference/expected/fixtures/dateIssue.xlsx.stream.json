@@ -1,0 +1,114 @@
+{
+  "entries": [
+    "workbook",
+    "styles",
+    "shared-strings",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Sheet1",
+          "rId": "rId2",
+          "state": "visible"
+        }
+      ],
+      "views": [
+        {
+          "activeTab": 0,
+          "firstSheet": 0,
+          "height": 8192,
+          "visibility": "visible",
+          "width": 16384,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 2,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A2"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Sheet1",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "Date"
+            }
+          ],
+          "height": 12.8,
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {
+                "alignment": {
+                  "horizontal": "general",
+                  "indent": 0,
+                  "shrinkToFit": false,
+                  "textRotation": 0,
+                  "vertical": "bottom",
+                  "wrapText": false
+                },
+                "border": {},
+                "fill": {
+                  "pattern": "none",
+                  "type": "pattern"
+                },
+                "font": {
+                  "family": 2,
+                  "name": "Arial",
+                  "size": 10
+                },
+                "numFmt": "DD/MM/YY"
+              },
+              "type": 4,
+              "value": {
+                "$date": "2020-11-20T00:00:00.000Z"
+              }
+            }
+          ],
+          "height": 12.8,
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}

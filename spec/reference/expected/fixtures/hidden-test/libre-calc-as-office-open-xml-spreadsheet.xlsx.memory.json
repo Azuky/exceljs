@@ -1,0 +1,352 @@
+{
+  "calcProperties": {},
+  "created": {
+    "$date": "2020-05-08T05:01:51.000Z"
+  },
+  "creator": "Unknown",
+  "definedNames": [],
+  "description": "",
+  "language": "en-US",
+  "lastModifiedBy": "Unknown",
+  "media": [],
+  "modified": {
+    "$date": "2020-05-08T05:03:34.000Z"
+  },
+  "pivotTables": [],
+  "properties": {
+    "date1904": false
+  },
+  "revision": 1,
+  "sheets": [
+    {
+      "cols": [
+        {
+          "collapsed": false,
+          "hidden": true,
+          "isCustomWidth": true,
+          "max": 2,
+          "min": 2,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 11.52
+        }
+      ],
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 3,
+          "top": 1
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false,
+        "oddFooter": "&C&\"Times New Roman,Regular\"&12Page &P",
+        "oddHeader": "&C&\"Times New Roman,Regular\"&12&A"
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet1",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "none",
+        "copies": 1,
+        "draft": false,
+        "errors": "displayed",
+        "firstPageNumber": 1,
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 300,
+        "margins": {
+          "bottom": 1.05277777777778,
+          "footer": 0.7875,
+          "header": 0.7875,
+          "left": 0.7875,
+          "right": 0.7875,
+          "top": 1.05277777777778
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "paperSize": 1,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "useFirstPageNumber": false,
+        "usePrinterDefaults": false,
+        "verticalCentered": false,
+        "verticalDpi": 300
+      },
+      "properties": {
+        "defaultColWidth": 11.53515625,
+        "defaultRowHeight": 12.8,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "BEGIN"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 3,
+              "value": "HIDDEN"
+            },
+            {
+              "address": "C1",
+              "style": {},
+              "type": 3,
+              "value": "VISIBLE"
+            }
+          ],
+          "collapsed": false,
+          "height": 12.8,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 3,
+              "value": "HIDDEN"
+            }
+          ],
+          "collapsed": false,
+          "height": 12.8,
+          "hidden": true,
+          "max": 1,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {},
+              "type": 3,
+              "value": "VISIBLE"
+            }
+          ],
+          "collapsed": false,
+          "height": 12.8,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "activeCell": "C9",
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "style": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ],
+  "subject": "",
+  "themes": {},
+  "title": "",
+  "views": [
+    {
+      "activeTab": 0,
+      "firstSheet": 0,
+      "height": 8192,
+      "visibility": "visible",
+      "width": 16384,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "worksheets": [
+    {
+      "cols": [
+        {
+          "collapsed": false,
+          "hidden": true,
+          "isCustomWidth": true,
+          "max": 2,
+          "min": 2,
+          "outlineLevel": 0,
+          "style": {},
+          "width": 11.52
+        }
+      ],
+      "conditionalFormattings": [],
+      "dataValidations": {},
+      "dimensions": {
+        "model": {
+          "bottom": 3,
+          "left": 1,
+          "right": 3,
+          "top": 1
+        }
+      },
+      "headerFooter": {
+        "differentFirst": false,
+        "differentOddEven": false,
+        "oddFooter": "&C&\"Times New Roman,Regular\"&12Page &P",
+        "oddHeader": "&C&\"Times New Roman,Regular\"&12&A"
+      },
+      "id": 1,
+      "media": [],
+      "merges": [],
+      "name": "Sheet1",
+      "pageSetup": {
+        "blackAndWhite": false,
+        "cellComments": "none",
+        "copies": 1,
+        "draft": false,
+        "errors": "displayed",
+        "firstPageNumber": 1,
+        "fitToHeight": 1,
+        "fitToPage": false,
+        "fitToWidth": 1,
+        "horizontalCentered": false,
+        "horizontalDpi": 300,
+        "margins": {
+          "bottom": 1.05277777777778,
+          "footer": 0.7875,
+          "header": 0.7875,
+          "left": 0.7875,
+          "right": 0.7875,
+          "top": 1.05277777777778
+        },
+        "orientation": "portrait",
+        "pageOrder": "downThenOver",
+        "paperSize": 1,
+        "scale": 100,
+        "showGridLines": false,
+        "showRowColHeaders": false,
+        "useFirstPageNumber": false,
+        "usePrinterDefaults": false,
+        "verticalCentered": false,
+        "verticalDpi": 300
+      },
+      "properties": {
+        "defaultColWidth": 11.53515625,
+        "defaultRowHeight": 12.8,
+        "dyDescent": 0,
+        "outlineLevelCol": 0,
+        "outlineLevelRow": 0
+      },
+      "rowBreaks": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 3,
+              "value": "BEGIN"
+            },
+            {
+              "address": "B1",
+              "style": {},
+              "type": 3,
+              "value": "HIDDEN"
+            },
+            {
+              "address": "C1",
+              "style": {},
+              "type": 3,
+              "value": "VISIBLE"
+            }
+          ],
+          "collapsed": false,
+          "height": 12.8,
+          "hidden": false,
+          "max": 3,
+          "min": 1,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 3,
+              "value": "HIDDEN"
+            }
+          ],
+          "collapsed": false,
+          "height": 12.8,
+          "hidden": true,
+          "max": 1,
+          "min": 1,
+          "number": 2,
+          "outlineLevel": 0,
+          "style": {}
+        },
+        {
+          "cells": [
+            {
+              "address": "A3",
+              "style": {},
+              "type": 3,
+              "value": "VISIBLE"
+            }
+          ],
+          "collapsed": false,
+          "height": 12.8,
+          "hidden": false,
+          "max": 1,
+          "min": 1,
+          "number": 3,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "state": "visible",
+      "tables": [],
+      "views": [
+        {
+          "activeCell": "C9",
+          "rightToLeft": false,
+          "showGridLines": true,
+          "showRowColHeaders": true,
+          "showRuler": true,
+          "state": "normal",
+          "style": "normal",
+          "workbookViewId": 0,
+          "zoomScale": 100,
+          "zoomScaleNormal": 100
+        }
+      ]
+    }
+  ]
+}
