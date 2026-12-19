@@ -16,6 +16,8 @@ const workbookPropertiesNames = require('./workbook-properties-names');
 const richText = require('./rich-text');
 const dataTypes = require('./data-types');
 const dataTypes1904 = require('./data-types-1904');
+const autoFilter = require('./auto-filter');
+const backgroundImage = require('./background-image');
 
 const scenarios = [
   stylesAndNumfmt,
@@ -36,6 +38,8 @@ const scenarios = [
   richText,
   dataTypes,
   dataTypes1904,
+  autoFilter,
+  backgroundImage,
 ];
 
 const csvCases = [
