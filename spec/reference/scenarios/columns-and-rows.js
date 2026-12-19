@@ -23,6 +23,7 @@ module.exports = {
     ws.getRow(3).alignment = { vertical: 'top', wrapText: true };
     ws.getRow(4).border = { bottom: { style: 'thin' } };
     ws.getRow(5).numFmt = '0.000';
+    // Styled row with no cells: the in-memory writer drops it today; kept so a fix shows up as a reference diff.
     ws.getRow(8).font = { color: { argb: 'FF0000FF' } };
   },
 };
