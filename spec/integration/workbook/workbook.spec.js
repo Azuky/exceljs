@@ -966,6 +966,21 @@ describe('Workbook', () => {
         /expected 'R & D' to equal 'R &amp; D'/,
       );
     });
+
+    // Row#model returns null without a height or cells (lib/doc/row.js), so the writer drops the styled row
+    knownBug(
+      'keeps the style of a row with no cells',
+      async () => {
+        const wb = new ExcelJS.Workbook();
+        const ws = wb.addWorksheet('rows');
+        ws.getCell('A1').value = 'first';
+        ws.getRow(2).font = { color: { argb: 'FF0000FF' } };
+        const wb2 = new ExcelJS.Workbook();
+        await wb2.xlsx.load(await wb.xlsx.writeBuffer());
+        expect(wb2.getWorksheet('rows').getRow(2).font).to.deep.equal({ color: { argb: 'FF0000FF' } });
+      },
+      /expected undefined to deeply equal \{ color: \{ argb: 'FF0000FF' \} \}/,
+    );
   });
 
   describe('Sheet Views', () => {

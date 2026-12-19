@@ -823,4 +823,29 @@ describe('WorkbookWriter', () => {
       /expected \{\} to deeply equal/,
     );
   });
+
+  describe('Document properties', () => {
+    // addApp passes only the worksheets to AppXform, so company and manager never reach docProps/app.xml
+    knownBug(
+      'stream writer writes company and manager to app.xml',
+      async () => {
+        const chunks = [];
+        const stream = new Writable({
+          write(chunk, encoding, callback) {
+            chunks.push(chunk);
+            callback();
+          },
+        });
+        const wb = new ExcelJS.stream.xlsx.WorkbookWriter({ stream });
+        wb.company = 'Acme';
+        wb.manager = 'Jane';
+        wb.addWorksheet('Props').getCell('A1').value = 1;
+        await wb.commit();
+        const wb2 = new ExcelJS.Workbook();
+        await wb2.xlsx.load(Buffer.concat(chunks));
+        expect({ company: wb2.company, manager: wb2.manager }).to.deep.equal({ company: 'Acme', manager: 'Jane' });
+      },
+      /expected \{ company: '', manager: undefined \} to deeply equal/,
+    );
+  });
 });
