@@ -20,12 +20,13 @@ if (!entry || !out) {
 const ExcelJS = require(path.resolve(entry));
 
 const { writeScenario } = require('../spec/reference/lib/write');
-const { unpackXlsx } = require('../spec/reference/lib/parts');
+const { unpackXlsx, normalizeParts } = require('../spec/reference/lib/parts');
 const { FIXED_DATE } = require('../spec/reference/lib/fixed');
 const { scenarios, csvCases } = require('../spec/reference/scenarios');
 
 async function unpack(buffer, dir) {
-  const parts = await unpackXlsx(buffer);
+  // Same sanctioned normalizations as the reference nets (random cf ext x14Id), so two runs of one lib match.
+  const parts = normalizeParts(await unpackXlsx(buffer));
   for (const name of [...parts.keys()].sort()) {
     const target = path.join(dir, name);
     fs.mkdirSync(path.dirname(target), { recursive: true });

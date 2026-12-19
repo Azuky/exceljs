@@ -110,4 +110,5 @@ const main = () => {
   if (warnings.length) console.log(`\n${warnings.join('\n')}`);
 };
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+// Node resolves the main module to its realpath, so compare against the realpath of argv[1] (symlinked checkouts).
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) main();
