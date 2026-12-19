@@ -13,7 +13,8 @@ output is correct: a pinned bug stays pinned until someone fixes it on purpose.
 | API surface | The runtime public API (classes, members, enums) must equal the snapshot. | `expected/api-surface.json` |
 
 Specs: `spec/integration/reference/*.spec.js` (the nets), `spec/unit/reference/*.spec.js` (the helpers in
-`spec/reference/lib`). Run them with `pnpm vitest run --project integration spec/integration/reference`.
+`spec/reference/lib`). The specs and scripts load the lib from `build/lib/` (a per-file build of `lib/`, built by the vitest globalSetup or
+`pnpm run build:lib`). Run them with `pnpm vitest run --project integration spec/integration/reference`.
 
 Fixed conventions that are not normalizations:
 
@@ -92,7 +93,7 @@ two must exist.
 
 ```sh
 pnpm run benchmark -- --runs 3 --json /tmp/head.json            # this checkout
-node --expose-gc benchmark.js --lib <other-checkout>/lib/exceljs.nodejs.js --runs 3 --json /tmp/base.json
+node --expose-gc benchmark.js --lib <other-checkout>/build/lib/exceljs.nodejs.js --runs 3 --json /tmp/base.json
 pnpm run benchmark:compare -- --base /tmp/base.json --head /tmp/head.json   # markdown table, --margin 0.10
 ```
 

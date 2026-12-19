@@ -19,7 +19,7 @@ const { FIXED_DATE, pinTimezone, restoreTimezone } = require('./fixed');
 // EventEmitter, dependency classes) is recorded as a plain property value (`type` + `ctor`) or as an `extends` name.
 // Lib-entry only: the dist bundles have no per-file modules, so this cannot run against them.
 
-const LIB_DIR = path.resolve(__dirname, '../../../lib') + path.sep;
+const LIB_DIR = path.resolve(__dirname, '../../../build/lib') + path.sep;
 // `arguments`/`caller` are own properties of sloppy-mode functions (e.g. StreamBuf) on Node <= 24 only: engine, not API
 const EXCLUDED_STATICS = new Set(['length', 'name', 'prototype', 'arguments', 'caller']);
 
@@ -375,4 +375,4 @@ function compareApiSurface(actual, expected) {
   return { errors: errors.sort(), warnings: warnings.sort() };
 }
 
-module.exports = { collectApiSurface, compareApiSurface };
+module.exports = { collectApiSurface, compareApiSurface, LIB_DIR };

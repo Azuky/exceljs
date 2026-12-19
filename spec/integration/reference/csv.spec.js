@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const ExcelJS = require('../../../lib/exceljs.nodejs');
+const ExcelJS = require('../../../build/lib/exceljs.nodejs');
 const { writeCsvCase } = require('../../reference/lib/write');
 const { toStableJson } = require('../../reference/lib/stable-json');
 const { readCsvModel, readCsvBufferModel } = require('../../reference/lib/read');

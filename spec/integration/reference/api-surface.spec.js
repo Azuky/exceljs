@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const ExcelJS = require('../../../lib/exceljs.nodejs');
+const ExcelJS = require('../../../build/lib/exceljs.nodejs');
 const { collectApiSurface, compareApiSurface } = require('../../reference/lib/api-surface');
 const { EXPECTED_DIR } = require('../../reference/lib/paths');
 

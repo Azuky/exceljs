@@ -6,7 +6,7 @@ process.env.TZ = 'UTC';
 const fs = require('fs');
 const path = require('path');
 
-const ExcelJS = require('../../lib/exceljs.nodejs');
+const ExcelJS = require('../../build/lib/exceljs.nodejs');
 const { EXPECTED_DIR, FIXTURE_FILES, FIXTURE_LOAD_OPTIONS, fixtureRefPath } = require('../../spec/reference/lib/paths');
 const { writeScenario, writeCsvCase } = require('../../spec/reference/lib/write');
 const { normalizeParts } = require('../../spec/reference/lib/normalize');

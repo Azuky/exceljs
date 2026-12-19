@@ -1,13 +1,13 @@
 const fs = require('fs');
 const path = require('path');
-const ExcelJS = require('../../../lib/exceljs.nodejs');
+const ExcelJS = require('../../../build/lib/exceljs.nodejs');
 const { writeScenario } = require('../../reference/lib/write');
 const { unpackXlsx, diffParts } = require('../../reference/lib/parts');
 const { normalizeParts } = require('../../reference/lib/normalize');
 const { pinTimezone, restoreTimezone } = require('../../reference/lib/fixed');
 const { scenarios } = require('../../reference/scenarios');
 const { PROTECTION } = require('../../reference/scenarios/sheet-views-protection');
-const encryptor = require('../../../lib/utils/encryptor');
+const encryptor = require('../../../build/lib/utils/encryptor');
 
 let previousTz;
 let warn;

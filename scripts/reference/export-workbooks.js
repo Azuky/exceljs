@@ -7,7 +7,7 @@ process.env.TZ = 'UTC';
 const fs = require('fs');
 const path = require('path');
 
-const ExcelJS = require('../../lib/exceljs.nodejs');
+const ExcelJS = require('../../build/lib/exceljs.nodejs');
 const { writeScenario, writeCsvCase } = require('../../spec/reference/lib/write');
 const { scenarios, csvCases } = require('../../spec/reference/scenarios');
 

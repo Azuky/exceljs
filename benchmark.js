@@ -6,7 +6,7 @@ const path = require('path');
 const cases = require('./scripts/benchmark/cases');
 
 const parseArgs = (argv) => {
-  const args = { lib: './lib/exceljs.nodejs.js', json: null, runs: 3, only: null };
+  const args = { lib: './build/lib/exceljs.nodejs.js', json: null, runs: 3, only: null };
   for (let i = 0; i < argv.length; i += 2) {
     const flag = argv[i];
     const value = argv[i + 1];

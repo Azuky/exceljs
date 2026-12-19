@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const ExcelJS = require('../../../lib/exceljs.nodejs');
+const ExcelJS = require('../../../build/lib/exceljs.nodejs');
 const { writeScenario } = require('../../reference/lib/write');
 const { unpackXlsx, diffParts } = require('../../reference/lib/parts');
 const { normalizeParts } = require('../../reference/lib/normalize');
