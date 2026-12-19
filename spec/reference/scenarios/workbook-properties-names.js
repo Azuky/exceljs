@@ -1,6 +1,6 @@
 module.exports = {
   name: 'workbook-properties-names',
-  writers: ['memory'],
+  writers: ['memory', 'stream', 'stream-inline'],
   build(wb) {
     wb.creator = 'Reference Author';
     wb.lastModifiedBy = 'Reference Editor';
@@ -11,7 +11,7 @@ module.exports = {
     wb.description = 'Reference description';
     wb.company = 'Reference Co';
     wb.manager = 'Reference Manager';
-    wb.calcProperties.fullCalcOnLoad = true;
+    wb.lastPrinted = new Date(Date.UTC(2020, 0, 3));
     wb.views = [
       { x: 10, y: 20, width: 20000, height: 10000, firstSheet: 0, activeTab: 1, visibility: 'visible', tabRatio: 700 },
     ];
