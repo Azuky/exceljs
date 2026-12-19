@@ -1,0 +1,81 @@
+{
+  "entries": [
+    "styles",
+    "workbook",
+    "worksheet"
+  ],
+  "workbook": {
+    "model": {
+      "calcProperties": {},
+      "properties": {
+        "date1904": false
+      },
+      "sheets": [
+        {
+          "id": 1,
+          "name": "Calc",
+          "rId": "rId3",
+          "state": "visible"
+        }
+      ]
+    },
+    "properties": {
+      "date1904": false
+    }
+  },
+  "worksheets": [
+    {
+      "columns": [
+        {
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0,
+          "style": {}
+        }
+      ],
+      "dimensions": {
+        "model": {
+          "bottom": 2,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        },
+        "range": "A1:A2"
+      },
+      "hyperlinks": [],
+      "id": 1,
+      "name": "Calc",
+      "rows": [
+        {
+          "cells": [
+            {
+              "address": "A1",
+              "style": {},
+              "type": 2,
+              "value": 1
+            }
+          ],
+          "hidden": false,
+          "number": 1,
+          "outlineLevel": 0
+        },
+        {
+          "cells": [
+            {
+              "address": "A2",
+              "style": {},
+              "type": 6,
+              "value": {
+                "formula": "A1*2",
+                "result": 2
+              }
+            }
+          ],
+          "hidden": false,
+          "number": 2,
+          "outlineLevel": 0
+        }
+      ]
+    }
+  ]
+}
