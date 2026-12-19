@@ -54,6 +54,9 @@ Format: lib location - wrong vs expected - spec file: test title. `knownBug` tes
   `spec/integration/workbook/workbook.spec.js`: reads back the UTC timestamps that write emits with dateUTC.
 - `lib/csv/csv.js:88` - `parserOptions.headers` makes fast-csv emit objects but `read()` calls `data.map` on each row,
   so every read rejects - `spec/integration/workbook/workbook.spec.js`: reads with parserOptions.headers.
+- `lib/doc/row.js:331-350` - `Row#model` returns `null` for a row with no height and no cells, so the in-memory
+  writer drops a styled empty row and its style is lost (the `columns-and-rows` reference freezes the drop, row 8) -
+  `spec/integration/workbook/workbook.spec.js`: keeps the style of a row with no cells.
 
 ### XLSX xforms
 
@@ -124,6 +127,11 @@ Format: lib location - wrong vs expected - spec file: test title. `knownBug` tes
   repair the file, so the references only cover the non-shared cells (`formulas-stream`) -
   `spec/integration/workbook-xlsx-writer/workbook-xlsx-writer.spec.js`: stream writer writes the shared formula master
   with t, ref and si.
+- `lib/stream/xlsx/workbook-writer.js:251-260` - `addApp` passes only the worksheets to `AppXform`, so `company` and
+  `manager` never reach `docProps/app.xml` (`<Company></Company>`, no `<Manager>`); the in-memory writer writes both
+  (the stream `workbook-properties-names` references freeze the drop) -
+  `spec/integration/workbook-xlsx-writer/workbook-xlsx-writer.spec.js`: stream writer writes company and manager to
+  app.xml.
 
 ## Resolved owner questions (2026-10-29)
 
