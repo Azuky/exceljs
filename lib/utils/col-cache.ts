@@ -1,8 +1,8 @@
 const addressRegex = /^[A-Z]+\d+$/;
 // =========================================================================
 // Column Letter to Number conversion
-const colCache = {
-  _dictionary: [
+class ColCache {
+  _dictionary = [
     'A',
     'B',
     'C',
@@ -29,10 +29,10 @@ const colCache = {
     'X',
     'Y',
     'Z',
-  ],
-  _l2nFill: 0,
-  _l2n: {},
-  _n2l: [],
+  ];
+  _l2nFill = 0;
+  _l2n = {};
+  _n2l = [];
   _level(n) {
     if (n <= 26) {
       return 1;
@@ -41,7 +41,7 @@ const colCache = {
       return 2;
     }
     return 3;
-  },
+  }
   _fill(level) {
     let c;
     let v;
@@ -88,7 +88,7 @@ const colCache = {
       }
       this._l2nFill = 3;
     }
-  },
+  }
   l2n(l) {
     if (!this._l2n[l]) {
       this._fill(l.length);
@@ -97,7 +97,7 @@ const colCache = {
       throw new Error(`Out of bounds. Invalid column letter: ${l}`);
     }
     return this._l2n[l];
-  },
+  }
   n2l(n) {
     if (n < 1 || n > 16384) {
       throw new Error(`${n} is out of bounds. Excel supports columns from 1 to 16384`);
@@ -106,11 +106,11 @@ const colCache = {
       this._fill(this._level(n));
     }
     return this._n2l[n];
-  },
+  }
 
   // =========================================================================
   // Address processing
-  _hash: {},
+  _hash = {};
 
   // check if value looks like an address
   validateAddress(value) {
@@ -118,7 +118,7 @@ const colCache = {
       throw new Error(`Invalid Address: ${value}`);
     }
     return true;
-  },
+  }
 
   // convert address string into structure
   decodeAddress(value) {
@@ -180,7 +180,7 @@ const colCache = {
     }
 
     return address;
-  },
+  }
 
   // convert r,c into structure (if only 1 arg, assume r is address string)
   getAddress(r, c) {
@@ -189,7 +189,7 @@ const colCache = {
       return this.decodeAddress(address);
     }
     return this.decodeAddress(r);
-  },
+  }
 
   // convert [address], [tl:br] into address structures
   decode(value) {
@@ -210,7 +210,7 @@ const colCache = {
       return result;
     }
     return this.decodeAddress(value);
-  },
+  }
 
   // convert [sheetName!][$]col[$]row[[$]col[$]row] into address or range structures
   decodeEx(value) {
@@ -254,34 +254,33 @@ const colCache = {
 
     const address = this.decodeAddress(reference);
     return sheetName ? { sheetName, ...address } : address;
-  },
+  }
 
   // convert row,col into address string
   encodeAddress(row, col) {
-    return colCache.n2l(col) + row;
-  },
+    return this.n2l(col) + row;
+  }
 
   // convert row,col into string address or t,l,b,r into range
-  encode() {
-    switch (arguments.length) {
+  encode(...args) {
+    switch (args.length) {
       case 2:
-        return colCache.encodeAddress(arguments[0], arguments[1]);
+        return this.encodeAddress(args[0], args[1]);
       case 4:
-        return `${colCache.encodeAddress(arguments[0], arguments[1])}:${colCache.encodeAddress(
-          arguments[2],
-          arguments[3],
-        )}`;
+        return `${this.encodeAddress(args[0], args[1])}:${this.encodeAddress(args[2], args[3])}`;
       default:
         throw new Error('Can only encode with 2 or 4 arguments');
     }
-  },
+  }
 
   // return true if address is contained within range
   inRange(range, address) {
     const [left, top, , right, bottom] = range;
     const [col, row] = address;
     return col >= left && col <= right && row >= top && row <= bottom;
-  },
-};
+  }
+}
 
-module.exports = colCache;
+const colCache: ColCache = new ColCache();
+
+export = colCache;
