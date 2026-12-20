@@ -30,41 +30,6 @@
   {
     "class": "StreamBuf",
     "section": "members",
-    "from": "destroyed",
-    "to": null,
-    "visibility": "internal"
-  },
-  {
-    "class": "StreamBuf",
-    "section": "members",
-    "from": "setDefaultEncoding",
-    "to": null,
-    "visibility": "internal"
-  },
-  {
-    "class": "StreamBuf",
-    "section": "members",
-    "from": "writableBuffer",
-    "to": null,
-    "visibility": "internal"
-  },
-  {
-    "class": "StreamBuf",
-    "section": "members",
-    "from": "writableHighWaterMark",
-    "to": null,
-    "visibility": "internal"
-  },
-  {
-    "class": "StreamBuf",
-    "section": "members",
-    "from": "writableLength",
-    "to": null,
-    "visibility": "internal"
-  },
-  {
-    "class": "StreamBuf",
-    "section": "members",
     "from": "_getWritableBuffer",
     "to": "getWritableBuffer",
     "visibility": "private"
