@@ -26,7 +26,7 @@ Format: lib location - wrong vs expected - spec file: test title. `knownBug` tes
 
 ### Utils, doc and CSV
 
-- `lib/utils/stream-buf.js:123` - `read(size)` copies up to index `size` instead of `iRead + size`; a second partial
+- `lib/utils/stream-buf.ts:138` - `read(size)` copies up to index `size` instead of `readIndex + size`; a second partial
   read returns NUL bytes - `spec/unit/utils/stream-buf.spec.js`: reads a buffer back in consecutive slices.
 - `lib/doc/cell.js:827-850` - `FormulaValue.effectiveType` has no branch for boolean or error results and reports
   Null - `spec/unit/doc/cell.spec.js`: is Boolean for a boolean result; is Error for an error result.
@@ -94,8 +94,8 @@ Format: lib location - wrong vs expected - spec file: test title. `knownBug` tes
 
 ### XLSX container and streaming
 
-- `lib/utils/zip-stream.js:26-27`, `lib/stream/xlsx/workbook-writer.js:243` - the `base64` entry option is not honoured
-  by the zip layer, so the base64 text is stored instead of the image bytes -
+- `lib/stream/xlsx/workbook-writer.js:243` - the `base64` entry option is not honoured by archiver (the streaming
+  writer's zip layer), so the base64 text is stored instead of the image bytes -
   `spec/integration/workbook-xlsx-writer/workbook-xlsx-writer.spec.js`: with background image from base64 stores the
   decoded bytes.
 - `lib/stream/xlsx/workbook-reader.js:50-53,271-272` - `_parseSharedStrings` yields bare `{ index, text }` objects but
