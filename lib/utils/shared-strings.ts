@@ -1,33 +1,33 @@
 class SharedStrings {
   constructor() {
-    this._values = [];
-    this._totalRefs = 0;
-    this._hash = Object.create(null);
+    this.strings = [];
+    this.referenceCount = 0;
+    this.indexByString = Object.create(null);
   }
 
   get count() {
-    return this._values.length;
+    return this.strings.length;
   }
 
   get values() {
-    return this._values;
+    return this.strings;
   }
 
   get totalRefs() {
-    return this._totalRefs;
+    return this.referenceCount;
   }
 
   getString(index) {
-    return this._values[index];
+    return this.strings[index];
   }
 
   add(value) {
-    let index = this._hash[value];
+    let index = this.indexByString[value];
     if (index === undefined) {
-      index = this._hash[value] = this._values.length;
-      this._values.push(value);
+      index = this.indexByString[value] = this.strings.length;
+      this.strings.push(value);
     }
-    this._totalRefs++;
+    this.referenceCount++;
     return index;
   }
 }

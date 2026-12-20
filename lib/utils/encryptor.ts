@@ -2,7 +2,7 @@
 
 import crypto = require('crypto');
 
-const Encryptor = {
+const encryptor = {
   /**
    * Calculate a hash of the concatenated buffers with the given algorithm.
    * @param {string} algorithm - The hash algorithm.
@@ -33,14 +33,14 @@ const Encryptor = {
     // Password must be in unicode buffer
     const passwordBuffer = Buffer.from(password, 'utf16le');
     // Generate the initial hash
-    let key = this.hash(hashAlgorithm, Buffer.from(saltValue, 'base64'), passwordBuffer);
+    let key = encryptor.hash(hashAlgorithm, Buffer.from(saltValue, 'base64'), passwordBuffer);
     // Now regenerate until spin count
     for (let i = 0; i < spinCount; i++) {
       const iterator = Buffer.alloc(4);
       // this is the 'special' element of Excel password hashing
       // that stops us from using crypto.pbkdf2()
       iterator.writeUInt32LE(i, 0);
-      key = this.hash(hashAlgorithm, key, iterator);
+      key = encryptor.hash(hashAlgorithm, key, iterator);
     }
     return key.toString('base64');
   },
@@ -52,4 +52,4 @@ const Encryptor = {
     return crypto.randomBytes(size);
   },
 };
-export = Encryptor;
+export = encryptor;

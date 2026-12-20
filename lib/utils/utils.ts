@@ -34,7 +34,7 @@ const inherits = function (cls, superCtor, statics, prototype) {
 };
 
 // eslint-disable-next-line no-control-regex
-const xmlDecodeRegex = /[<>&'"\x7F\x00-\x08\x0B-\x0C\x0E-\x1F]/;
+const xmlEscapeRegex = /[<>&'"\x7F\x00-\x08\x0B-\x0C\x0E-\x1F]/;
 const utils = {
   nop() {},
   promiseImmediate(value) {
@@ -73,7 +73,7 @@ const utils = {
     return `${path.path}/_rels/${path.name}.rels`;
   },
   xmlEncode(text) {
-    const regexResult = xmlDecodeRegex.exec(text);
+    const regexResult = xmlEscapeRegex.exec(text);
     if (!regexResult) return text;
 
     let result = '';
@@ -134,12 +134,12 @@ const utils = {
       }
     });
   },
-  validInt(value) {
+  parseIntOrZero(value) {
     const i = parseInt(value, 10);
     return !Number.isNaN(i) ? i : 0;
   },
 
-  isDateFmt(fmt) {
+  isDateFormat(fmt) {
     if (!fmt) {
       return false;
     }

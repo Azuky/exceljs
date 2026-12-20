@@ -22,16 +22,16 @@ describe('utils', () => {
       expect(utils.xmlEncode('new\x0aline')).to.equal('new\x0aline');
     });
   });
-  describe('isDateFmt', () => {
+  describe('isDateFormat', () => {
     ['yyyy-mm-dd'].forEach((fmt) => {
       it(`'${fmt}' a date`, () => {
-        expect(utils.isDateFmt(fmt)).to.be.true;
+        expect(utils.isDateFormat(fmt)).to.be.true;
       });
     });
 
     ['', '[Green]#,##0 ;[Red](#,##0)'].forEach((fmt) => {
       it(`'${fmt}' is not a date`, () => {
-        expect(utils.isDateFmt(fmt)).to.be.false;
+        expect(utils.isDateFormat(fmt)).to.be.false;
       });
     });
   });

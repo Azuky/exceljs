@@ -2,7 +2,7 @@ import colCache = require('./col-cache');
 
 // const cellRefRegex = /(([a-z_\-0-9]*)!)?[$]?([a-z]+)[$]?([1-9][0-9]*)/i;
 const replacementCandidateRx = /(([a-z_\-0-9]*)!)?([a-z0-9_$]{2,})([(])?/gi;
-const CRrx = /^([$])?([a-z]+)([$])?([1-9][0-9]*)$/i;
+const cellReferenceRegex = /^([$])?([a-z]+)([$])?([1-9][0-9]*)$/i;
 
 function slideFormula(formula, fromCell, toCell) {
   const offset = colCache.decode(fromCell);
@@ -11,7 +11,7 @@ function slideFormula(formula, fromCell, toCell) {
     if (trailingParen) {
       return refMatch;
     }
-    const match = CRrx.exec(addrPart);
+    const match = cellReferenceRegex.exec(addrPart);
     if (match) {
       const colDollar = match[1];
       const colStr = match[2].toUpperCase();

@@ -8,15 +8,15 @@ class CellMatrix {
   }
 
   addCell(addressStr) {
-    this.addCellEx(colCache.decodeSheetReference(addressStr));
+    this.addDecodedCells(colCache.decodeSheetReference(addressStr));
   }
 
   getCell(addressStr) {
-    return this.findCellEx(colCache.decodeSheetReference(addressStr), true);
+    return this.findDecodedCell(colCache.decodeSheetReference(addressStr), true);
   }
 
   findCell(addressStr) {
-    return this.findCellEx(colCache.decodeSheetReference(addressStr), false);
+    return this.findDecodedCell(colCache.decodeSheetReference(addressStr), false);
   }
 
   findCellAt(sheetName, rowNumber, colNumber) {
@@ -25,7 +25,7 @@ class CellMatrix {
     return row && row[colNumber];
   }
 
-  addCellEx(address) {
+  addDecodedCells(address) {
     if (address.top) {
       for (let row = address.top; row <= address.bottom; row++) {
         for (let col = address.left; col <= address.right; col++) {
@@ -33,15 +33,15 @@ class CellMatrix {
         }
       }
     } else {
-      this.findCellEx(address, true);
+      this.findDecodedCell(address, true);
     }
   }
 
-  getCellEx(address) {
-    return this.findCellEx(address, true);
+  getDecodedCell(address) {
+    return this.findDecodedCell(address, true);
   }
 
-  findCellEx(address, create) {
+  findDecodedCell(address, create) {
     const sheet = this.findSheet(address, create);
     const row = this.findSheetRow(sheet, address, create);
     return this.findRowCell(row, address, create);
@@ -61,7 +61,7 @@ class CellMatrix {
     return cell;
   }
 
-  removeCellEx(address) {
+  removeDecodedCell(address) {
     const sheet = this.findSheet(address);
     if (!sheet) {
       return;

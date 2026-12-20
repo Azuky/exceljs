@@ -1,4 +1,4 @@
-const oneDepthCopy = (obj, nestKeys) => ({
+const copyWithNestedKeys = (obj, nestKeys) => ({
   ...obj,
   ...nestKeys.reduce((memo, key) => {
     if (obj[key]) memo[key] = { ...obj[key] };
@@ -6,34 +6,34 @@ const oneDepthCopy = (obj, nestKeys) => ({
   }, {}),
 });
 
-const setIfExists = (src, dst, key, nestKeys = []) => {
-  if (src[key]) dst[key] = oneDepthCopy(src[key], nestKeys);
+const copyKeyIfPresent = (src, dst, key, nestKeys = []) => {
+  if (src[key]) dst[key] = copyWithNestedKeys(src[key], nestKeys);
 };
 
-const isEmptyObj = (obj) => Object.keys(obj).length === 0;
+const isEmptyObject = (obj) => Object.keys(obj).length === 0;
 
 const copyStyle = (style) => {
   if (!style) return style;
-  if (isEmptyObj(style)) return {};
+  if (isEmptyObject(style)) return {};
 
   const copied = { ...style };
 
-  setIfExists(style, copied, 'font', ['color']);
-  setIfExists(style, copied, 'alignment');
-  setIfExists(style, copied, 'protection');
+  copyKeyIfPresent(style, copied, 'font', ['color']);
+  copyKeyIfPresent(style, copied, 'alignment');
+  copyKeyIfPresent(style, copied, 'protection');
   if (style.border) {
-    setIfExists(style, copied, 'border');
-    setIfExists(style.border, copied.border, 'top', ['color']);
-    setIfExists(style.border, copied.border, 'left', ['color']);
-    setIfExists(style.border, copied.border, 'bottom', ['color']);
-    setIfExists(style.border, copied.border, 'right', ['color']);
-    setIfExists(style.border, copied.border, 'diagonal', ['color']);
+    copyKeyIfPresent(style, copied, 'border');
+    copyKeyIfPresent(style.border, copied.border, 'top', ['color']);
+    copyKeyIfPresent(style.border, copied.border, 'left', ['color']);
+    copyKeyIfPresent(style.border, copied.border, 'bottom', ['color']);
+    copyKeyIfPresent(style.border, copied.border, 'right', ['color']);
+    copyKeyIfPresent(style.border, copied.border, 'diagonal', ['color']);
   }
 
   if (style.fill) {
-    setIfExists(style, copied, 'fill', ['fgColor', 'bgColor', 'center']);
+    copyKeyIfPresent(style, copied, 'fill', ['fgColor', 'bgColor', 'center']);
     if (style.fill.stops) {
-      copied.fill.stops = style.fill.stops.map((s) => oneDepthCopy(s, ['color']));
+      copied.fill.stops = style.fill.stops.map((s) => copyWithNestedKeys(s, ['color']));
     }
   }
 
