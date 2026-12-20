@@ -19,33 +19,5 @@
     "from": "_hash",
     "to": "indexByString",
     "visibility": "private"
-  },
-  {
-    "class": "CellMatrix",
-    "section": "members",
-    "from": "addCellEx",
-    "to": "addDecodedCells",
-    "visibility": "internal"
-  },
-  {
-    "class": "CellMatrix",
-    "section": "members",
-    "from": "findCellEx",
-    "to": "findDecodedCell",
-    "visibility": "internal"
-  },
-  {
-    "class": "CellMatrix",
-    "section": "members",
-    "from": "removeCellEx",
-    "to": "removeDecodedCell",
-    "visibility": "internal"
-  },
-  {
-    "class": "CellMatrix",
-    "section": "members",
-    "from": "getCellEx",
-    "to": "getDecodedCell",
-    "visibility": "internal"
   }
 ]

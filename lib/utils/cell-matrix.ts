@@ -10,15 +10,15 @@ class CellMatrix {
   }
 
   addCell(addressStr: string): void {
-    this.addDecodedCells(colCache.decodeSheetReference(addressStr));
+    this.addCellEx(colCache.decodeSheetReference(addressStr));
   }
 
   getCell(addressStr: string): CellMatrix.Cell {
-    return this.findDecodedCell(colCache.decodeSheetReference(addressStr), true);
+    return this.findCellEx(colCache.decodeSheetReference(addressStr), true);
   }
 
   findCell(addressStr: string): CellMatrix.Cell | undefined {
-    return this.findDecodedCell(colCache.decodeSheetReference(addressStr), false);
+    return this.findCellEx(colCache.decodeSheetReference(addressStr), false);
   }
 
   findCellAt(sheetName: string, rowNumber: number, colNumber: number): CellMatrix.Cell | null | undefined {
@@ -27,7 +27,7 @@ class CellMatrix {
     return row && row[colNumber];
   }
 
-  addDecodedCells(address: CellMatrix.DecodedAddress): void {
+  addCellEx(address: CellMatrix.DecodedAddress): void {
     if (address.top) {
       // a range address (top set) always carries all four bounds and a sheet name
       for (let row = address.top; row <= (address.bottom as number); row++) {
@@ -36,23 +36,23 @@ class CellMatrix {
         }
       }
     } else {
-      this.findDecodedCell(address, true);
+      this.findCellEx(address, true);
     }
   }
 
-  getDecodedCell(address: CellMatrix.DecodedAddress): CellMatrix.Cell {
-    return this.findDecodedCell(address, true);
+  getCellEx(address: CellMatrix.DecodedAddress): CellMatrix.Cell {
+    return this.findCellEx(address, true);
   }
 
-  findDecodedCell(address: CellMatrix.DecodedAddress, create: true): CellMatrix.Cell;
-  findDecodedCell(address: CellMatrix.DecodedAddress, create?: boolean): CellMatrix.Cell | undefined;
-  findDecodedCell(address: CellMatrix.DecodedAddress, create?: boolean): CellMatrix.Cell | undefined {
+  findCellEx(address: CellMatrix.DecodedAddress, create: true): CellMatrix.Cell;
+  findCellEx(address: CellMatrix.DecodedAddress, create?: boolean): CellMatrix.Cell | undefined;
+  findCellEx(address: CellMatrix.DecodedAddress, create?: boolean): CellMatrix.Cell | undefined {
     const sheet = this.findSheet(address, create);
     const row = this.findSheetRow(sheet, address, create);
     return this.findRowCell(row, address, create);
   }
 
-  private getCellAt(sheetName: string, rowNumber: number, colNumber: number): CellMatrix.Cell {
+  getCellAt(sheetName: string, rowNumber: number, colNumber: number): CellMatrix.Cell {
     const sheet = this.sheets[sheetName] || (this.sheets[sheetName] = []);
     const row = sheet[rowNumber] || (sheet[rowNumber] = []);
     const cell =
@@ -66,7 +66,7 @@ class CellMatrix {
     return cell;
   }
 
-  removeDecodedCell(address: CellMatrix.DecodedAddress): void {
+  removeCellEx(address: CellMatrix.DecodedAddress): void {
     const sheet = this.findSheet(address);
     if (!sheet) {
       return;
@@ -107,7 +107,7 @@ class CellMatrix {
     return results;
   }
 
-  private findSheet(address: CellMatrix.DecodedAddress, create?: boolean): CellMatrix.Sheet | undefined {
+  findSheet(address: CellMatrix.DecodedAddress, create?: boolean): CellMatrix.Sheet | undefined {
     const name = address.sheetName as string; // undefined for an error reference; it would index "undefined", as before
     if (this.sheets[name]) {
       return this.sheets[name];
@@ -118,7 +118,7 @@ class CellMatrix {
     return undefined;
   }
 
-  private findSheetRow(
+  findSheetRow(
     sheet: CellMatrix.Sheet | undefined,
     address: CellMatrix.DecodedAddress,
     create?: boolean,
@@ -134,7 +134,7 @@ class CellMatrix {
     return undefined;
   }
 
-  private findRowCell(
+  findRowCell(
     row: CellMatrix.Row | undefined,
     address: CellMatrix.DecodedAddress,
     create?: boolean,
@@ -191,7 +191,7 @@ declare namespace CellMatrix {
     right?: number;
   }
 
-  // Template keys are merged into every cell created by findDecodedCell.
+  // Template keys are merged into every cell created by findCellEx.
   type Template = Record<string, unknown>;
 
   interface Cell extends DecodedAddress {
