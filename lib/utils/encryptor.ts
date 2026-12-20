@@ -1,14 +1,14 @@
 'use strict';
 
-const crypto = require('crypto');
+import crypto = require('crypto');
 
-const Encryptor = {
+const encryptor: encryptor.Encryptor = {
   /**
    * Calculate a hash of the concatenated buffers with the given algorithm.
    * @param {string} algorithm - The hash algorithm.
    * @returns {Buffer} The hash
    */
-  hash(algorithm, ...buffers) {
+  hash(algorithm: string, ...buffers: Buffer[]): Buffer {
     const hash = crypto.createHash(algorithm);
     hash.update(Buffer.concat(buffers));
     return hash.digest();
@@ -19,11 +19,9 @@ const Encryptor = {
    * @param {string} hashAlgorithm - The hash algoritm
    * @param {string} saltValue - The salt value
    * @param {number} spinCount - The spin count
-   * @param {number} keyBits - The length of the key in bits
-   * @param {Buffer} blockKey - The block key
-   * @returns {Buffer} The encryption key
+   * @returns {string} The encryption key, base64 encoded
    */
-  convertPasswordToHash(password, hashAlgorithm, saltValue, spinCount) {
+  convertPasswordToHash(password: string, hashAlgorithm: string, saltValue: string, spinCount: number): string {
     hashAlgorithm = hashAlgorithm.toLowerCase();
     const hashes = crypto.getHashes();
     if (hashes.indexOf(hashAlgorithm) < 0) {
@@ -33,14 +31,14 @@ const Encryptor = {
     // Password must be in unicode buffer
     const passwordBuffer = Buffer.from(password, 'utf16le');
     // Generate the initial hash
-    let key = this.hash(hashAlgorithm, Buffer.from(saltValue, 'base64'), passwordBuffer);
+    let key = encryptor.hash(hashAlgorithm, Buffer.from(saltValue, 'base64'), passwordBuffer);
     // Now regenerate until spin count
     for (let i = 0; i < spinCount; i++) {
       const iterator = Buffer.alloc(4);
       // this is the 'special' element of Excel password hashing
       // that stops us from using crypto.pbkdf2()
       iterator.writeUInt32LE(i, 0);
-      key = this.hash(hashAlgorithm, key, iterator);
+      key = encryptor.hash(hashAlgorithm, key, iterator);
     }
     return key.toString('base64');
   },
@@ -48,8 +46,16 @@ const Encryptor = {
    * Generates cryptographically strong pseudo-random data.
    * @param size The size argument is a number indicating the number of bytes to generate.
    */
-  randomBytes(size) {
+  randomBytes(size: number): Buffer {
     return crypto.randomBytes(size);
   },
 };
-module.exports = Encryptor;
+declare namespace encryptor {
+  interface Encryptor {
+    hash(algorithm: string, ...buffers: Buffer[]): Buffer;
+    convertPasswordToHash(password: string, hashAlgorithm: string, saltValue: string, spinCount: number): string;
+    randomBytes(size: number): Buffer;
+  }
+}
+
+export = encryptor;

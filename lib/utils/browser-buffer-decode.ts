@@ -1,7 +1,7 @@
 // eslint-disable-next-line node/no-unsupported-features/node-builtins
 const textDecoder = typeof TextDecoder === 'undefined' ? null : new TextDecoder('utf-8');
 
-function bufferToString(chunk) {
+function bufferToString(chunk: string | Uint8Array): string {
   if (typeof chunk === 'string') {
     return chunk;
   }
@@ -11,4 +11,6 @@ function bufferToString(chunk) {
   return chunk.toString();
 }
 
-exports.bufferToString = bufferToString;
+const browserBufferDecode: { bufferToString: typeof bufferToString } = { bufferToString };
+
+export = browserBufferDecode;

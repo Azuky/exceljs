@@ -1,14 +1,18 @@
-const events = require('events');
-const JSZip = require('jszip');
+import events = require('events');
+import JSZip = require('jszip');
 
-const StreamBuf = require('./stream-buf');
-const { stringToBuffer } = require('./browser-buffer-encode');
+import StreamBuf = require('./stream-buf');
+import browserBufferEncode = require('./browser-buffer-encode');
+const { stringToBuffer } = browserBufferEncode;
 
 // =============================================================================
 // The ZipWriter class
 // Packs streamed data into an output zip stream
 class ZipWriter extends events.EventEmitter {
-  constructor(options) {
+  private options: ZipWriter.Options;
+  private zip: JSZip;
+  stream: StreamBuf;
+  constructor(options?: Partial<ZipWriter.Options>) {
     super();
     this.options = Object.assign(
       {
@@ -22,12 +26,12 @@ class ZipWriter extends events.EventEmitter {
     this.stream = new StreamBuf();
   }
 
-  append(data, options) {
+  append(data: string | Buffer, options: ZipWriter.AppendOptions): void {
     if (options.hasOwnProperty('base64') && options.base64) {
       this.zip.file(options.name, data, { base64: true });
     } else {
       // https://www.npmjs.com/package/process
-      if (process.browser && typeof data === 'string') {
+      if ((process as NodeJS.Process & { browser?: boolean }).browser && typeof data === 'string') {
         // use TextEncoder in browser
         data = stringToBuffer(data);
       }
@@ -35,7 +39,7 @@ class ZipWriter extends events.EventEmitter {
     }
   }
 
-  async finalize() {
+  async finalize(): Promise<void> {
     const content = await this.zip.generateAsync(this.options);
     this.stream.end(content);
     this.emit('finish');
@@ -43,45 +47,55 @@ class ZipWriter extends events.EventEmitter {
 
   // ==========================================================================
   // Stream.Readable interface
-  read(size) {
+  read(size?: number): Buffer {
     return this.stream.read(size);
   }
 
-  setEncoding(encoding) {
+  setEncoding(encoding: BufferEncoding): void {
     return this.stream.setEncoding(encoding);
   }
 
-  pause() {
+  pause(): void {
     return this.stream.pause();
   }
 
-  resume() {
+  resume(): void {
     return this.stream.resume();
   }
 
-  isPaused() {
+  isPaused(): boolean {
     return this.stream.isPaused();
   }
 
-  pipe(destination, options) {
+  pipe(destination: NodeJS.WritableStream, options?: { end?: boolean }): void {
     return this.stream.pipe(destination, options);
   }
 
-  unpipe(destination) {
+  unpipe(destination?: NodeJS.WritableStream): void {
     return this.stream.unpipe(destination);
   }
 
-  unshift(chunk) {
+  unshift(chunk: unknown): void {
     return this.stream.unshift(chunk);
   }
 
-  wrap(stream) {
+  wrap(stream: NodeJS.ReadableStream): void {
     return this.stream.wrap(stream);
   }
 }
 
 // =============================================================================
 
-module.exports = {
+declare namespace ZipWriter {
+  type Options = JSZip.JSZipGeneratorOptions<'nodebuffer'>;
+  interface AppendOptions {
+    name: string;
+    base64?: boolean;
+  }
+}
+
+const zipStream: { ZipWriter: typeof ZipWriter } = {
   ZipWriter,
 };
+
+export = zipStream;

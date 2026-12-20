@@ -2224,11 +2224,6 @@
           "arity": 0,
           "kind": "method"
         },
-        "destroyed": {
-          "get": true,
-          "kind": "accessor",
-          "set": true
-        },
         "end": {
           "arity": 3,
           "kind": "method"
@@ -2251,10 +2246,6 @@
         },
         "resume": {
           "arity": 0,
-          "kind": "method"
-        },
-        "setDefaultEncoding": {
-          "arity": 1,
           "kind": "method"
         },
         "setEncoding": {
@@ -2281,32 +2272,12 @@
           "arity": 0,
           "kind": "method"
         },
-        "writableBuffer": {
-          "get": true,
-          "kind": "accessor",
-          "set": false
-        },
-        "writableHighWaterMark": {
-          "get": true,
-          "kind": "accessor",
-          "set": false
-        },
-        "writableLength": {
-          "get": true,
-          "kind": "accessor",
-          "set": false
-        },
         "write": {
           "arity": 3,
           "kind": "method"
         }
       },
-      "statics": {
-        "super_": {
-          "arity": 1,
-          "kind": "method"
-        }
-      }
+      "statics": {}
     },
     "StringXform": {
       "extends": [
@@ -4087,15 +4058,15 @@
     },
     "SharedStrings": {
       "instance": {
-        "_hash": {
+        "indexByString": {
           "kind": "property",
           "type": "object"
         },
-        "_totalRefs": {
+        "referenceCount": {
           "kind": "property",
           "type": "number"
         },
-        "_values": {
+        "strings": {
           "kind": "property",
           "type": "array"
         }
@@ -4205,29 +4176,21 @@
         }
       },
       "members": {
-        "_flush": {
+        "flushToPipes": {
           "arity": 0,
           "kind": "method"
         },
-        "_getWritableBuffer": {
+        "getWritableBuffer": {
           "arity": 0,
           "kind": "method"
         },
-        "_pipe": {
+        "writeToBuffers": {
           "arity": 1,
           "kind": "method"
         },
-        "_write": {
-          "arity": 3,
-          "kind": "method"
-        },
-        "_writeToBuffers": {
+        "writeToPipes": {
           "arity": 1,
           "kind": "method"
-        },
-        "_writev": {
-          "kind": "property",
-          "type": "null"
         }
       },
       "statics": {}

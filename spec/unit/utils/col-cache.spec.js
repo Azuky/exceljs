@@ -2,9 +2,9 @@ const colCache = verquire('utils/col-cache');
 
 describe('colCache', () => {
   it('caches values', () => {
-    expect(colCache.l2n('A')).to.equal(1);
-    expect(colCache._l2n.A).to.equal(1);
-    expect(colCache._n2l[1]).to.equal('A');
+    expect(colCache.columnLettersToNumber('A')).to.equal(1);
+    expect(colCache.numberByLetters.A).to.equal(1);
+    expect(colCache.lettersByNumber[1]).to.equal('A');
 
     // also, because of the fill heuristic A-Z will be there too
     const dic = [
@@ -36,50 +36,50 @@ describe('colCache', () => {
       'Z',
     ];
     dic.forEach((letter, index) => {
-      expect(colCache._l2n[letter]).to.equal(index + 1);
-      expect(colCache._n2l[index + 1]).to.equal(letter);
+      expect(colCache.numberByLetters[letter]).to.equal(index + 1);
+      expect(colCache.lettersByNumber[index + 1]).to.equal(letter);
     });
 
     // next level
-    expect(colCache.n2l(27)).to.equal('AA');
-    expect(colCache._l2n.AB).to.equal(28);
-    expect(colCache._n2l[28]).to.equal('AB');
+    expect(colCache.columnNumberToLetters(27)).to.equal('AA');
+    expect(colCache.numberByLetters.AB).to.equal(28);
+    expect(colCache.lettersByNumber[28]).to.equal('AB');
   });
 
   it('converts numbers to letters', () => {
-    expect(colCache.n2l(1)).to.equal('A');
-    expect(colCache.n2l(26)).to.equal('Z');
-    expect(colCache.n2l(27)).to.equal('AA');
-    expect(colCache.n2l(702)).to.equal('ZZ');
-    expect(colCache.n2l(703)).to.equal('AAA');
+    expect(colCache.columnNumberToLetters(1)).to.equal('A');
+    expect(colCache.columnNumberToLetters(26)).to.equal('Z');
+    expect(colCache.columnNumberToLetters(27)).to.equal('AA');
+    expect(colCache.columnNumberToLetters(702)).to.equal('ZZ');
+    expect(colCache.columnNumberToLetters(703)).to.equal('AAA');
   });
   it('converts letters to numbers', () => {
-    expect(colCache.l2n('A')).to.equal(1);
-    expect(colCache.l2n('Z')).to.equal(26);
-    expect(colCache.l2n('AA')).to.equal(27);
-    expect(colCache.l2n('ZZ')).to.equal(702);
-    expect(colCache.l2n('AAA')).to.equal(703);
+    expect(colCache.columnLettersToNumber('A')).to.equal(1);
+    expect(colCache.columnLettersToNumber('Z')).to.equal(26);
+    expect(colCache.columnLettersToNumber('AA')).to.equal(27);
+    expect(colCache.columnLettersToNumber('ZZ')).to.equal(702);
+    expect(colCache.columnLettersToNumber('AAA')).to.equal(703);
   });
 
   it('throws when out of bounds', () => {
     expect(() => {
-      colCache.n2l(0);
+      colCache.columnNumberToLetters(0);
     }).to.throw('0 is out of bounds. Excel supports columns from 1 to 16384');
     expect(() => {
-      colCache.n2l(-1);
+      colCache.columnNumberToLetters(-1);
     }).to.throw('-1 is out of bounds. Excel supports columns from 1 to 16384');
     expect(() => {
-      colCache.n2l(16385);
+      colCache.columnNumberToLetters(16385);
     }).to.throw('16385 is out of bounds. Excel supports columns from 1 to 16384');
 
     expect(() => {
-      colCache.l2n('');
+      colCache.columnLettersToNumber('');
     }).to.throw('Out of bounds. Invalid column letter: ');
     expect(() => {
-      colCache.l2n('AAAA');
+      colCache.columnLettersToNumber('AAAA');
     }).to.throw('Out of bounds. Excel supports columns from 1 to 16384');
     expect(() => {
-      colCache.l2n(16385);
+      colCache.columnLettersToNumber(16385);
     }).to.throw('Out of bounds. Invalid column letter: 16385');
   });
 
@@ -150,28 +150,28 @@ describe('colCache', () => {
   });
 
   it('convert [sheetName!][$]col[$]row[[$]col[$]row] into address or range structures', () => {
-    expect(colCache.decodeEx('Sheet1!$H$1')).to.deep.equal({
+    expect(colCache.decodeSheetReference('Sheet1!$H$1')).to.deep.equal({
       $col$row: '$H$1',
       address: 'H1',
       col: 8,
       row: 1,
       sheetName: 'Sheet1',
     });
-    expect(colCache.decodeEx("'Sheet 1'!$H$1")).to.deep.equal({
+    expect(colCache.decodeSheetReference("'Sheet 1'!$H$1")).to.deep.equal({
       $col$row: '$H$1',
       address: 'H1',
       col: 8,
       row: 1,
       sheetName: 'Sheet 1',
     });
-    expect(colCache.decodeEx("'Sheet !$:1'!$H$1")).to.deep.equal({
+    expect(colCache.decodeSheetReference("'Sheet !$:1'!$H$1")).to.deep.equal({
       $col$row: '$H$1',
       address: 'H1',
       col: 8,
       row: 1,
       sheetName: 'Sheet !$:1',
     });
-    expect(colCache.decodeEx("'Sheet !$:1'!#REF!")).to.deep.equal({
+    expect(colCache.decodeSheetReference("'Sheet !$:1'!#REF!")).to.deep.equal({
       sheetName: 'Sheet !$:1',
       error: '#REF!',
     });

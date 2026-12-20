@@ -46,7 +46,7 @@ const sheetMock = {
   createColumn(num) {
     this.columns[num] = {
       number: num,
-      letter: colCache.n2l(num),
+      letter: colCache.columnNumberToLetters(num),
     };
     return this.columns[num];
   },
