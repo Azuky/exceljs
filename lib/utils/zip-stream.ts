@@ -1,8 +1,9 @@
-const events = require('events');
-const JSZip = require('jszip');
+import events = require('events');
+import JSZip = require('jszip');
 
-const StreamBuf = require('./stream-buf');
-const { stringToBuffer } = require('./browser-buffer-encode');
+import StreamBuf = require('./stream-buf');
+import browserBufferEncode = require('./browser-buffer-encode');
+const { stringToBuffer } = browserBufferEncode;
 
 // =============================================================================
 // The ZipWriter class
@@ -82,6 +83,6 @@ class ZipWriter extends events.EventEmitter {
 
 // =============================================================================
 
-module.exports = {
+export = {
   ZipWriter,
 };

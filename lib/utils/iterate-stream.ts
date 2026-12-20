@@ -1,4 +1,4 @@
-module.exports = async function* iterateStream(stream) {
+async function* iterateStream(stream) {
   const contents = [];
   stream.on('data', (data) => contents.push(data));
 
@@ -33,7 +33,7 @@ module.exports = async function* iterateStream(stream) {
     if (error) throw error;
   }
   resolveStreamEndedPromise();
-};
+}
 
 function once(eventEmitter, type) {
   // TODO: Use require('events').once when node v10 is dropped
@@ -49,3 +49,5 @@ function once(eventEmitter, type) {
     eventEmitter.addListener(type, handler);
   });
 }
+
+export = iterateStream;

@@ -1,8 +1,8 @@
 /* eslint-disable max-classes-per-file */
-const Stream = require('readable-stream');
+import Stream = require('readable-stream');
 
-const utils = require('./utils');
-const StringBuf = require('./string-buf');
+import utils = require('./utils');
+import StringBuf = require('./string-buf');
 
 // =============================================================================
 // data chunks - encapsulating incoming data
@@ -141,34 +141,34 @@ class ReadWriteBuf {
 //  As StreamHub - pipe to multiple writables
 //  As readable stream - feed data into the writable part and have some other code read from it.
 
-// Note: Not sure why but StreamBuf does not like JS "class" sugar. It fails the
-// integration tests
-const StreamBuf = function (options) {
-  options = options || {};
-  this.bufSize = options.bufSize || 1024 * 1024;
-  this.buffers = [];
+// Not "extends Stream.Duplex": super() would run the Duplex constructor and add its stream state
+// (_readableState etc.), which changes how archiver wraps this stream. The prototype chain is linked below instead.
+class StreamBuf {
+  constructor(options) {
+    options = options || {};
+    this.bufSize = options.bufSize || 1024 * 1024;
+    this.buffers = [];
 
-  // batch mode fills a buffer completely before passing the data on
-  // to pipes or 'readable' event listeners
-  this.batch = options.batch || false;
+    // batch mode fills a buffer completely before passing the data on
+    // to pipes or 'readable' event listeners
+    this.batch = options.batch || false;
 
-  this.corked = false;
-  // where in the current writable buffer we're up to
-  this.inPos = 0;
+    this.corked = false;
+    // where in the current writable buffer we're up to
+    this.inPos = 0;
 
-  // where in the current readable buffer we've read up to
-  this.outPos = 0;
+    // where in the current readable buffer we've read up to
+    this.outPos = 0;
 
-  // consuming pipe streams go here
-  this.pipes = [];
+    // consuming pipe streams go here
+    this.pipes = [];
 
-  // controls emit('data')
-  this.paused = false;
+    // controls emit('data')
+    this.paused = false;
 
-  this.encoding = null;
-};
+    this.encoding = null;
+  }
 
-utils.inherits(StreamBuf, Stream.Duplex, {
   toBuffer() {
     switch (this.buffers.length) {
       case 0:
@@ -178,7 +178,7 @@ utils.inherits(StreamBuf, Stream.Duplex, {
       default:
         return Buffer.concat(this.buffers.map((rwBuf) => rwBuf.toBuffer()));
     }
-  },
+  }
 
   // writable
   // event drain - if write returns false (which it won't), indicates when safe to write again.
@@ -197,7 +197,7 @@ utils.inherits(StreamBuf, Stream.Duplex, {
     const buf = new ReadWriteBuf(this.bufSize);
     this.buffers.push(buf);
     return buf;
-  },
+  }
 
   async _pipe(chunk) {
     const write = function (pipe) {
@@ -208,7 +208,7 @@ utils.inherits(StreamBuf, Stream.Duplex, {
       });
     };
     await Promise.all(this.pipes.map(write));
-  },
+  }
   _writeToBuffers(chunk) {
     let inPos = 0;
     const inLen = chunk.length;
@@ -219,7 +219,7 @@ utils.inherits(StreamBuf, Stream.Duplex, {
       // write some data
       inPos += buffer.write(chunk, inPos, inLen - inPos);
     }
-  },
+  }
   async write(data, encoding, callback) {
     if (encoding instanceof Function) {
       callback = encoding;
@@ -263,10 +263,10 @@ utils.inherits(StreamBuf, Stream.Duplex, {
     }
 
     return true;
-  },
+  }
   cork() {
     this.corked = true;
-  },
+  }
   _flush(/* destination */) {
     // if we have comsumers...
     if (this.pipes.length) {
@@ -275,11 +275,11 @@ utils.inherits(StreamBuf, Stream.Duplex, {
         this._pipe(this.buffers.shift());
       }
     }
-  },
+  }
   uncork() {
     this.corked = false;
     this._flush();
-  },
+  }
   end(chunk, encoding, callback) {
     const writeComplete = (error) => {
       if (error) {
@@ -297,7 +297,7 @@ utils.inherits(StreamBuf, Stream.Duplex, {
     } else {
       writeComplete();
     }
-  },
+  }
 
   // readable
   // event readable - some data is now available
@@ -325,40 +325,43 @@ utils.inherits(StreamBuf, Stream.Duplex, {
     buffers = this.buffers.map((buf) => buf.toBuffer()).filter(Boolean);
     this.buffers = [];
     return Buffer.concat(buffers);
-  },
+  }
   setEncoding(encoding) {
     // causes stream.read or stream.on('data) to return strings of encoding instead of Buffer objects
     this.encoding = encoding;
-  },
+  }
   pause() {
     this.paused = true;
-  },
+  }
   resume() {
     this.paused = false;
-  },
+  }
   isPaused() {
     return !!this.paused;
-  },
+  }
   pipe(destination) {
     // add destination to pipe list & write current buffer
     this.pipes.push(destination);
     if (!this.paused && this.buffers.length) {
       this.end();
     }
-  },
+  }
   unpipe(destination) {
     // remove destination from pipe list
     this.pipes = this.pipes.filter((pipe) => pipe !== destination);
-  },
+  }
   unshift(/* chunk */) {
     // some numpty has read some data that's not for them and they want to put it back!
     // Might implement this some day
     throw new Error('Not Implemented');
-  },
+  }
   wrap(/* stream */) {
     // not implemented
     throw new Error('Not Implemented');
-  },
-});
+  }
+}
 
-module.exports = StreamBuf;
+Object.setPrototypeOf(StreamBuf.prototype, Stream.Duplex.prototype);
+Object.setPrototypeOf(StreamBuf, Stream.Duplex);
+
+export = StreamBuf;

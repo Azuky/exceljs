@@ -1,6 +1,6 @@
-const _ = require('./under-dash');
+import _ = require('./under-dash');
 
-const utils = require('./utils');
+import utils = require('./utils');
 
 // constants
 const OPEN_ANGLE = '<';
@@ -166,4 +166,4 @@ XmlStream.StdDocAttributes = {
   standalone: 'yes',
 };
 
-module.exports = XmlStream;
+export = XmlStream;

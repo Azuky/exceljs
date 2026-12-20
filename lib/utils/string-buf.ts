@@ -79,4 +79,4 @@ class StringBuf {
   }
 }
 
-module.exports = StringBuf;
+export = StringBuf;

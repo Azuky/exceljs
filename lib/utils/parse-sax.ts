@@ -1,8 +1,11 @@
-const { SaxesParser } = require('saxes');
-const { PassThrough } = require('readable-stream');
-const { bufferToString } = require('./browser-buffer-decode');
+import saxes = require('saxes');
+const { SaxesParser } = saxes;
+import readableStream = require('readable-stream');
+const { PassThrough } = readableStream;
+import browserBufferDecode = require('./browser-buffer-decode');
+const { bufferToString } = browserBufferDecode;
 
-module.exports = async function* (iterable) {
+async function* parseSax(iterable) {
   // TODO: Remove once node v8 is deprecated
   // Detect and upgrade old streams
   if (iterable.pipe && !iterable[Symbol.asyncIterator]) {
@@ -27,4 +30,6 @@ module.exports = async function* (iterable) {
     yield events;
     events = [];
   }
-};
+}
+
+export = parseSax;

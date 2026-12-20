@@ -76,28 +76,9 @@ describe('StreamBuf', () => {
       ]);
     });
 
-    // utils.inherits copies the methods as enumerable keys
-    it('prototype keys match the baseline list', () => {
-      expect(Object.keys(StreamBuf.prototype)).to.deep.equal([
-        'toBuffer',
-        '_getWritableBuffer',
-        '_pipe',
-        '_writeToBuffers',
-        'write',
-        'cork',
-        '_flush',
-        'uncork',
-        'end',
-        'read',
-        'setEncoding',
-        'pause',
-        'resume',
-        'isPaused',
-        'pipe',
-        'unpipe',
-        'unshift',
-        'wrap',
-      ]);
+    // approved difference (D1): class methods are not enumerable, utils.inherits made them enumerable
+    it('prototype methods are not enumerable', () => {
+      expect(Object.keys(StreamBuf.prototype)).to.deep.equal([]);
     });
   });
 
