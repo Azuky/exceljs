@@ -354,8 +354,8 @@ function flattenGroups(section) {
 const RENAME_SECTIONS = ['members', 'statics', 'instance'];
 const RENAME_VISIBILITIES = ['private', 'protected', 'internal'];
 
-// Applies the rename map to a copy of the reference: each `from` leaves its group; a non-null `to` re-enters as internal.
-// An entry already applied to the reference (a reference regenerated through the map) is skipped.
+// Applies the rename map to a copy of the reference: each `from` leaves its group; a non-null `to` re-enters as
+// internal. An entry already applied to the reference (a reference regenerated through the map) is skipped.
 function applyRenames(expected, renames, errors) {
   const copy = JSON.parse(JSON.stringify(expected));
   for (const entry of renames) {

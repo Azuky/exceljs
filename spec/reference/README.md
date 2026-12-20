@@ -52,6 +52,8 @@ Triage them in Stage 4 (the rewrite) like this:
   reachable by users before treating it as a break.
 - Nested exports are recorded by dotted path (`export stream.xlsx.WorkbookReader`), so a removed or added nested export
   is reported on its own line.
+- Check that no rename-map `to` names an existing public member (the walk would then classify that public member as
+  internal).
 
 ## Rename map
 
@@ -114,6 +116,7 @@ two must exist.
 ```sh
 pnpm run benchmark -- --runs 3 --json /tmp/head.json            # this checkout
 node --expose-gc benchmark.js --lib <other-checkout>/build/lib/exceljs.nodejs.js --runs 3 --json /tmp/base.json
+# (run `pnpm run build:lib` in <other-checkout> first)
 # a pre-Stage-4 checkout has no build config: use <other-checkout>/lib/exceljs.nodejs.js
 pnpm run benchmark:compare -- --base /tmp/base.json --head /tmp/head.json   # markdown table, --margin 0.10
 ```

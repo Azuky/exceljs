@@ -179,6 +179,10 @@ describe('rename map', () => {
     });
   });
 
+  it('an absent from with to null is skipped', () => {
+    expect(compareApiSurface(base(), base(), [entry('_gone', null)])).to.deep.equal({ errors: [], warnings: [] });
+  });
+
   it('an invalid entry is an error', () => {
     const bad = { class: 'Cell', section: 'rows', from: '_a', to: 'a', visibility: 'private' };
     expect(compareApiSurface(base(), base(), [bad]).errors).to.deep.equal([

@@ -70,9 +70,7 @@ async function runProfiling(name, run, runs) {
 
 (async () => {
   if (typeof global.gc !== 'function') {
-    console.error(
-      'global.gc is not available. Run the benchmark via `pnpm run benchmark` (or `node --expose-gc benchmark`).',
-    );
+    console.error('global.gc is not available. Run the benchmark via `pnpm run benchmark`.');
     process.exit(2);
   }
   let args;

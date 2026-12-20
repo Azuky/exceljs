@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -18,7 +19,13 @@ function build() {
 // vitest runs globalSetup once per process: rebuild on watch/IDE re-runs so they don't test a stale build
 export default function setup(project) {
   build();
-  project.onTestsRerun(build);
+  project.onTestsRerun(() => {
+    try {
+      build();
+    } catch {
+      // tsdown already printed it, and the specs then fail loudly on missing modules; the watcher stays up
+    }
+  });
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) build();
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) build();

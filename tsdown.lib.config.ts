@@ -8,7 +8,7 @@ export default defineConfig({
   format: 'cjs',
   platform: 'node',
   target: 'node22',
-  outDir: process.env.BUILD_LIB_OUT ?? 'build/lib',
+  outDir: process.env.BUILD_LIB_OUT || 'build/lib',
   tsconfig: 'tsconfig.lib.json',
   dts: false,
   // an override folder is never emptied: tsdown's clean deletes everything in it, dotfiles included

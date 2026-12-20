@@ -1,5 +1,6 @@
 /* eslint-disable no-console, no-process-exit */
-// Pin the timezone first: Dates are rendered in local time (e.g. in CSV), which would make references machine-dependent.
+// Pin the timezone first: Dates are rendered in local time (e.g. in CSV), which would make references
+// machine-dependent.
 process.env.TZ = 'UTC';
 // Regenerates the committed references under spec/reference/expected. Run on Node 24 (.nvmrc) only.
 // Usage: pnpm run reference:update -- [--only scenarios|csv|fixtures|api]
