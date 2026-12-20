@@ -11,6 +11,7 @@ const { stringToBuffer } = browserBufferEncode;
 class ZipWriter extends events.EventEmitter {
   private options: ZipWriter.Options;
   private zip: JSZip;
+  /** @internal */
   stream: StreamBuf;
   constructor(options?: Partial<ZipWriter.Options>) {
     super();
@@ -26,6 +27,7 @@ class ZipWriter extends events.EventEmitter {
     this.stream = new StreamBuf();
   }
 
+  /** @internal */
   append(data: string | Buffer, options: ZipWriter.AppendOptions): void {
     if (options.hasOwnProperty('base64') && options.base64) {
       this.zip.file(options.name, data, { base64: true });
@@ -39,6 +41,7 @@ class ZipWriter extends events.EventEmitter {
     }
   }
 
+  /** @internal */
   async finalize(): Promise<void> {
     const content = await this.zip.generateAsync(this.options);
     this.stream.end(content);
@@ -47,38 +50,47 @@ class ZipWriter extends events.EventEmitter {
 
   // ==========================================================================
   // Stream.Readable interface
+  /** @internal */
   read(size?: number): Buffer {
     return this.stream.read(size);
   }
 
+  /** @internal */
   setEncoding(encoding: BufferEncoding): void {
     return this.stream.setEncoding(encoding);
   }
 
+  /** @internal */
   pause(): void {
     return this.stream.pause();
   }
 
+  /** @internal */
   resume(): void {
     return this.stream.resume();
   }
 
+  /** @internal */
   isPaused(): boolean {
     return this.stream.isPaused();
   }
 
+  /** @internal */
   pipe(destination: NodeJS.WritableStream, options?: { end?: boolean }): void {
     return this.stream.pipe(destination, options);
   }
 
+  /** @internal */
   unpipe(destination?: NodeJS.WritableStream): void {
     return this.stream.unpipe(destination);
   }
 
+  /** @internal */
   unshift(chunk: unknown): void {
     return this.stream.unshift(chunk);
   }
 
+  /** @internal */
   wrap(stream: NodeJS.ReadableStream): void {
     return this.stream.wrap(stream);
   }

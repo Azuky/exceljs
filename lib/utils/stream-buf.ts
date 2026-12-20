@@ -193,6 +193,7 @@ class StreamBuf {
     this.encoding = null;
   }
 
+  /** @internal */
   toBuffer(): Buffer | null {
     switch (this.buffers.length) {
       case 0:

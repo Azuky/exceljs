@@ -39,11 +39,13 @@ class XmlStream {
     return this.openTags.length ? this.openTags[this.openTags.length - 1] : undefined;
   }
 
+  /** @internal */
   get cursor(): number {
     // handy way to track whether anything has been added
     return this.parts.length;
   }
 
+  /** @internal */
   openXml(docAttributes: XmlStream.Attributes): void {
     const xml = this.parts;
     // <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -52,6 +54,7 @@ class XmlStream {
     xml.push('?>\n');
   }
 
+  /** @internal */
   openNode(name: string, attributes?: XmlStream.Attributes): void {
     const parent = this.currentTag;
     const xml = this.parts;
@@ -69,6 +72,7 @@ class XmlStream {
     this.startTagOpen = true;
   }
 
+  /** @internal */
   addAttribute(name: string, value: XmlStream.AttributeValue): void {
     if (!this.startTagOpen) {
       throw new Error('Cannot write attributes to node if it is not open');
@@ -78,6 +82,7 @@ class XmlStream {
     }
   }
 
+  /** @internal */
   addAttributes(attrs: XmlStream.Attributes): void {
     if (!this.startTagOpen) {
       throw new Error('Cannot write attributes to node if it is not open');
@@ -85,6 +90,7 @@ class XmlStream {
     pushAttributes(this.parts, attrs);
   }
 
+  /** @internal */
   writeText(text: XmlStream.Text): void {
     const xml = this.parts;
     if (this.startTagOpen) {
@@ -95,6 +101,7 @@ class XmlStream {
     xml.push(utils.xmlEncode(text.toString()));
   }
 
+  /** @internal */
   writeXml(xml: string): void {
     if (this.startTagOpen) {
       this.parts.push(CLOSE_ANGLE);
@@ -104,6 +111,7 @@ class XmlStream {
     this.parts.push(xml);
   }
 
+  /** @internal */
   closeNode(): void {
     // closing with nothing open yields undefined here, as before (it throws or writes '</undefined>')
     const node = this.openTags.pop() as string;
@@ -119,6 +127,7 @@ class XmlStream {
     this.leaf = false;
   }
 
+  /** @internal */
   leafNode(name: string, attributes?: XmlStream.Attributes, text?: XmlStream.Text): void {
     this.openNode(name, attributes);
     if (text !== undefined) {
@@ -128,12 +137,14 @@ class XmlStream {
     this.closeNode();
   }
 
+  /** @internal */
   closeAll(): void {
     while (this.openTags.length) {
       this.closeNode();
     }
   }
 
+  /** @internal */
   addRollback(): number {
     this.rollbackPoints.push({
       xml: this.parts.length,
@@ -144,10 +155,12 @@ class XmlStream {
     return this.cursor;
   }
 
+  /** @internal */
   commit(): void {
     this.rollbackPoints.pop();
   }
 
+  /** @internal */
   rollback(): void {
     // rollback() with no addRollback() throws a TypeError on r.xml below, as before
     const r = this.rollbackPoints.pop() as XmlStream.RollbackPoint;
@@ -161,6 +174,7 @@ class XmlStream {
     this.startTagOpen = r.startTagOpen;
   }
 
+  /** @internal */
   get xml(): string {
     this.closeAll();
     return this.parts.join('');
@@ -183,6 +197,7 @@ declare namespace XmlStream {
     leaf: boolean | undefined;
     startTagOpen: boolean | undefined;
   }
+  /** @internal */
   let StdDocAttributes: { version: string; encoding: string; standalone: string };
 }
 
