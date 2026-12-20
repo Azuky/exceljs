@@ -149,7 +149,7 @@ function walk(roots, libCtors, renames) {
     // members: lib prototypes only, nearest definition wins; stops at the first non-lib prototype
     for (let proto = ctor.prototype; proto && libCtors.has(proto.constructor); proto = Object.getPrototypeOf(proto)) {
       for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(proto))) {
-        if (key !== 'constructor' && !(key in pub.members) && !(key in priv.members)) {
+        if (key !== 'constructor' && !Object.hasOwn(pub.members, key) && !Object.hasOwn(priv.members, key)) {
           place('members', key, describeDescriptor(descriptor));
         }
       }
@@ -332,12 +332,12 @@ const describeEntry = (entry) => {
 
 function diffMaps(actual, expected, errors) {
   for (const key of Object.keys(expected)) {
-    if (!(key in actual)) errors.push(`removed: ${key}`);
+    if (!Object.hasOwn(actual, key)) errors.push(`removed: ${key}`);
     else if (toStableJson(actual[key]) !== toStableJson(expected[key])) {
       errors.push(`changed: ${key} (${describeEntry(expected[key])} → ${describeEntry(actual[key])})`);
     }
   }
-  for (const key of Object.keys(actual)) if (!(key in expected)) errors.push(`added: ${key}`);
+  for (const key of Object.keys(actual)) if (!Object.hasOwn(expected, key)) errors.push(`added: ${key}`);
 }
 
 // Flattens class groups into `Class.member` / `Class.member (static)` / `Class.member (instance)` entries.
@@ -398,15 +398,19 @@ function compareApiSurface(actual, reference, renames = []) {
 
   const actualClasses = actual.classes || {};
   const expectedClasses = expected.classes || {};
-  for (const name of Object.keys(expectedClasses)) if (!(name in actualClasses)) errors.push(`removed: class ${name}`);
-  for (const name of Object.keys(actualClasses)) if (!(name in expectedClasses)) errors.push(`added: class ${name}`);
+  for (const name of Object.keys(expectedClasses))
+    if (!Object.hasOwn(actualClasses, name)) errors.push(`removed: class ${name}`);
+  for (const name of Object.keys(actualClasses))
+    if (!Object.hasOwn(expectedClasses, name)) errors.push(`added: class ${name}`);
   const common = (section) =>
     Object.fromEntries(
-      Object.entries(section || {}).filter(([name]) => name in actualClasses && name in expectedClasses),
+      Object.entries(section || {}).filter(
+        ([name]) => Object.hasOwn(actualClasses, name) && Object.hasOwn(expectedClasses, name),
+      ),
     );
   diffMaps(flattenGroups(common(actualClasses)), flattenGroups(common(expectedClasses)), errors);
   for (const name of Object.keys(expectedClasses)) {
-    if (!(name in actualClasses)) continue;
+    if (!Object.hasOwn(actualClasses, name)) continue;
     const before = expectedClasses[name].extends.join(' > ');
     const after = actualClasses[name].extends.join(' > ');
     if (before !== after) errors.push(`changed: ${name} extends (${before || 'nothing'} → ${after || 'nothing'})`);

@@ -470,6 +470,10 @@
           "arity": 0,
           "kind": "method"
         },
+        "toString": {
+          "arity": 0,
+          "kind": "method"
+        },
         "type": {
           "get": true,
           "kind": "accessor",
@@ -767,6 +771,10 @@
           "get": true,
           "kind": "accessor",
           "set": true
+        },
+        "toString": {
+          "arity": 0,
+          "kind": "method"
         },
         "values": {
           "get": true,
@@ -1781,6 +1789,10 @@
           "get": true,
           "kind": "accessor",
           "set": false
+        },
+        "toString": {
+          "arity": 0,
+          "kind": "method"
         },
         "top": {
           "get": true,
