@@ -83,7 +83,6 @@ class StringBuf {
       if (this.length + inBuf.length > this.capacity) {
         this.grow(this.length + inBuf.length);
       }
-      // eslint-disable-next-line no-underscore-dangle
       inBuf.backingBuffer.copy(this.backingBuffer, this.writePosition, 0, inBuf.length);
       this.writePosition += inBuf.length;
     }

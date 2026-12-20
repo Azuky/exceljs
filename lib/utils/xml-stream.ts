@@ -73,7 +73,7 @@ class XmlStream {
   }
 
   /** @internal */
-  addAttribute(name: string, value: XmlStream.AttributeValue): void {
+  addAttribute(name: string, value: XmlStream.AttributeValue | undefined): void {
     if (!this.startTagOpen) {
       throw new Error('Cannot write attributes to node if it is not open');
     }
