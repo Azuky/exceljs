@@ -82,9 +82,16 @@ jobs:
       - name: Benchmark base vs head
         if: github.event_name == 'pull_request'
         run: |
+          pnpm run build:lib
+          base_lib=base/lib/exceljs.nodejs.js
+          # the base branch only has a per-file build once it carries the lib build config
+          if [ -f base/tsdown.lib.config.ts ]; then
+            (cd base && pnpm run build:lib)
+            base_lib=base/build/lib/exceljs.nodejs.js
+          fi
           for n in 1 2; do
-            node --expose-gc benchmark.js --lib base/lib/exceljs.nodejs.js --runs 3 --json "$RUNNER_TEMP/bench-base-$n.json"
-            node --expose-gc benchmark.js --lib lib/exceljs.nodejs.js --runs 3 --json "$RUNNER_TEMP/bench-head-$n.json"
+            node --expose-gc benchmark.js --lib "$base_lib" --runs 3 --json "$RUNNER_TEMP/bench-base-$n.json"
+            node --expose-gc benchmark.js --lib build/lib/exceljs.nodejs.js --runs 3 --json "$RUNNER_TEMP/bench-head-$n.json"
           done
       - name: Compare base vs head
         if: github.event_name == 'pull_request'

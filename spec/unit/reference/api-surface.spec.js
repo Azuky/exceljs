@@ -1,5 +1,5 @@
-const ExcelJS = require('../../../lib/exceljs.nodejs');
-const { collectApiSurface, compareApiSurface } = require('../../reference/lib/api-surface');
+const ExcelJS = require('../../../build/lib/exceljs.nodejs');
+const { collectApiSurface, compareApiSurface, isInternalName } = require('../../reference/lib/api-surface');
 const { toStableJson } = require('../../reference/lib/stable-json');
 
 const base = () => ({
@@ -121,10 +121,94 @@ describe('compareApiSurface', () => {
   });
 });
 
+describe('rename map', () => {
+  const entry = (from, to, section = 'members') => ({ class: 'Cell', section, from, to, visibility: 'private' });
+
+  it('renamed internal member reports nothing', () => {
+    const actual = base();
+    delete actual.internal.Cell.members._value;
+    actual.internal.Cell.members.rawValue = { kind: 'property', type: 'object' };
+    expect(compareApiSurface(actual, base(), [entry('_value', 'rawValue')])).to.deep.equal({
+      errors: [],
+      warnings: [],
+    });
+  });
+
+  it('undocumented public member renamed to internal reports nothing', () => {
+    const actual = base();
+    const { toString, ...rest } = actual.classes.Cell.members;
+    actual.classes.Cell.members = rest;
+    actual.internal.Cell.members.describe = toString;
+    expect(compareApiSurface(actual, base(), [entry('toString', 'describe')])).to.deep.equal({
+      errors: [],
+      warnings: [],
+    });
+  });
+
+  it('removal listed with to null reports nothing', () => {
+    const actual = base();
+    delete actual.classes.Cell.members.toString;
+    expect(compareApiSurface(actual, base(), [entry('toString', null)])).to.deep.equal({ errors: [], warnings: [] });
+  });
+
+  it('unlisted public removal is still an error', () => {
+    const actual = base();
+    delete actual.classes.Cell.members.toString;
+    expect(compareApiSurface(actual, base(), []).errors).to.deep.equal(['removed: Cell.toString']);
+  });
+
+  it('map entry whose from is not in the reference is an error', () => {
+    expect(compareApiSurface(base(), base(), [entry('_missing', 'x')]).errors).to.deep.equal([
+      'rename map: Cell._missing not in reference',
+    ]);
+  });
+
+  it('prototype names are looked up as own keys only', () => {
+    expect(compareApiSurface(base(), base(), [entry('constructor', 'x')]).errors).to.deep.equal([
+      'rename map: Cell.constructor not in reference',
+    ]);
+  });
+
+  it('an entry already applied to the reference is skipped', () => {
+    const reference = base();
+    delete reference.internal.Cell.members._value;
+    reference.internal.Cell.members.rawValue = { kind: 'property', type: 'object' };
+    expect(compareApiSurface(reference, reference, [entry('_value', 'rawValue')])).to.deep.equal({
+      errors: [],
+      warnings: [],
+    });
+  });
+
+  it('an absent from with to null is skipped', () => {
+    expect(compareApiSurface(base(), base(), [entry('_gone', null)])).to.deep.equal({ errors: [], warnings: [] });
+  });
+
+  it('an invalid entry is an error', () => {
+    const bad = { class: 'Cell', section: 'rows', from: '_a', to: 'a', visibility: 'private' };
+    expect(compareApiSurface(base(), base(), [bad]).errors).to.deep.equal([
+      `rename map: invalid entry ${JSON.stringify(bad)}`,
+    ]);
+  });
+
+  it('a mapped name is classified internal', () => {
+    const map = [{ class: 'Worksheet', section: 'instance', from: '_rows', to: 'rows', visibility: 'private' }];
+    expect(isInternalName('Worksheet', 'instance', 'rows', map)).to.equal(true);
+    expect(isInternalName('Worksheet', 'instance', 'name', [])).to.equal(false);
+    expect(isInternalName('X', 'members', '_a', [])).to.equal(true);
+  });
+});
+
 describe('collectApiSurface', () => {
   it('walk is deterministic', async () => {
     const first = await collectApiSurface(ExcelJS);
     const second = await collectApiSurface(ExcelJS);
     expect(toStableJson(second)).to.equal(toStableJson(first));
+  }, 10000);
+
+  it('a mapped public Cell member lands under internal', async () => {
+    const map = [{ class: 'Cell', section: 'members', from: 'text', to: 'text', visibility: 'internal' }];
+    const surface = await collectApiSurface(ExcelJS, map);
+    expect(surface.classes.Cell.members).to.not.have.property('text');
+    expect(surface.internal.Cell.members).to.have.property('text');
   }, 10000);
 });

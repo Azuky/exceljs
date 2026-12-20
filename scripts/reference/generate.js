@@ -1,12 +1,14 @@
 /* eslint-disable no-console, no-process-exit */
-// Pin the timezone first: Dates are rendered in local time (e.g. in CSV), which would make references machine-dependent.
+// Pin the timezone first: Dates are rendered in local time (e.g. in CSV), which would make references
+// machine-dependent.
 process.env.TZ = 'UTC';
 // Regenerates the committed references under spec/reference/expected. Run on Node 24 (.nvmrc) only.
-// Usage: node scripts/reference/generate.js [--only scenarios|csv|fixtures|api]
+// Usage: pnpm run reference:update -- [--only scenarios|csv|fixtures|api]
 const fs = require('fs');
 const path = require('path');
 
-const ExcelJS = require('../../lib/exceljs.nodejs');
+const ExcelJS = require('../../build/lib/exceljs.nodejs');
+const renames = require('../../spec/reference/renames.json');
 const { EXPECTED_DIR, FIXTURE_FILES, FIXTURE_LOAD_OPTIONS, fixtureRefPath } = require('../../spec/reference/lib/paths');
 const { writeScenario, writeCsvCase } = require('../../spec/reference/lib/write');
 const { normalizeParts } = require('../../spec/reference/lib/normalize');
@@ -81,7 +83,7 @@ async function generateFixtures(expectedDir) {
 }
 
 async function generateApi(expectedDir) {
-  writeFile(path.join(expectedDir, 'api-surface.json'), toStableJson(await collectApiSurface(ExcelJS)));
+  writeFile(path.join(expectedDir, 'api-surface.json'), toStableJson(await collectApiSurface(ExcelJS, renames)));
 }
 
 // A subtree is one function registered here.

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const ExcelJS = require('../../../lib/exceljs.nodejs');
+const ExcelJS = require('../../../build/lib/exceljs.nodejs');
 const { toStableJson } = require('../../reference/lib/stable-json');
 const { readMemoryModel, readStreamModel } = require('../../reference/lib/read');
 const { firstDifferingLine, readRef } = require('../../reference/lib/expected');

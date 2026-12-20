@@ -9,7 +9,7 @@ const { FIXED_DATE, pinTimezone, restoreTimezone } = require('./fixed');
 //                                 | { type: 'object' } (its members follow as `a.b` keys) | { type: <typeof> } }
 //             keyed by dotted path for nested objects, e.g. `stream.xlsx.WorkbookReader`
 //   classes:  { <constructor.name>: { extends: [<ancestor names>], members, statics, instance } }  (public names)
-//   internal: { <constructor.name>: { members, statics, instance } }                                (`_` names)
+//   internal: { <constructor.name>: { members, statics, instance } }          (`_` names and rename-map targets)
 //     members:  prototype members (lib prototypes only):  { kind: 'method', arity } | { kind: 'accessor', get, set }
 //     statics:  own members of the constructor, same shapes (plus properties)
 //     instance: own instance properties: { kind: 'property', type, ctor? }; `type`/`ctor` are sorted lists when the
@@ -19,11 +19,14 @@ const { FIXED_DATE, pinTimezone, restoreTimezone } = require('./fixed');
 // EventEmitter, dependency classes) is recorded as a plain property value (`type` + `ctor`) or as an `extends` name.
 // Lib-entry only: the dist bundles have no per-file modules, so this cannot run against them.
 
-const LIB_DIR = path.resolve(__dirname, '../../../lib') + path.sep;
+const LIB_DIR = path.resolve(__dirname, '../../../build/lib') + path.sep;
 // `arguments`/`caller` are own properties of sloppy-mode functions (e.g. StreamBuf) on Node <= 24 only: engine, not API
 const EXCLUDED_STATICS = new Set(['length', 'name', 'prototype', 'arguments', 'caller']);
 
-const isInternal = (name) => name.startsWith('_');
+// `_` names are internal; so are the `to` names of the committed rename map (spec/reference/renames.json), which
+// are internal members whose underscore was dropped.
+const isInternalName = (className, section, name, renames = []) =>
+  name.startsWith('_') || renames.some((r) => r.class === className && r.section === section && r.to === name);
 
 function collectLibConstructors() {
   const ctors = new Set();
@@ -88,7 +91,7 @@ function isPlain(value) {
   return Array.isArray(value) || proto === Object.prototype || proto === null;
 }
 
-function walk(roots, libCtors) {
+function walk(roots, libCtors, renames) {
   const byName = new Map(); // constructor.name -> { ctor, instanceProps: Map }
   const visited = new Set();
   const queue = [...roots];
@@ -135,7 +138,8 @@ function walk(roots, libCtors) {
     const { ctor, instanceProps } = byName.get(name);
     const pub = emptyGroup();
     const priv = emptyGroup();
-    const place = (section, key, entry) => ((isInternal(key) ? priv : pub)[section][key] = entry);
+    const place = (section, key, entry) =>
+      ((isInternalName(name, section, key, renames) ? priv : pub)[section][key] = entry);
 
     const extendsChain = [];
     for (let proto = Object.getPrototypeOf(ctor.prototype); proto && proto !== Object.prototype;) {
@@ -145,7 +149,7 @@ function walk(roots, libCtors) {
     // members: lib prototypes only, nearest definition wins; stops at the first non-lib prototype
     for (let proto = ctor.prototype; proto && libCtors.has(proto.constructor); proto = Object.getPrototypeOf(proto)) {
       for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(proto))) {
-        if (key !== 'constructor' && !(key in pub.members) && !(key in priv.members)) {
+        if (key !== 'constructor' && !Object.hasOwn(pub.members, key) && !Object.hasOwn(priv.members, key)) {
           place('members', key, describeDescriptor(descriptor));
         }
       }
@@ -299,13 +303,13 @@ async function buildRoots(ExcelJS) {
   };
 }
 
-async function collectApiSurface(ExcelJS) {
+async function collectApiSurface(ExcelJS, renames = []) {
   const previousTz = pinTimezone();
   try {
     const { roots, finish } = await buildRoots(ExcelJS);
     try {
       const libCtors = collectLibConstructors();
-      const { classes, internal } = walk(roots, libCtors);
+      const { classes, internal } = walk(roots, libCtors, renames);
       return { exports: describeExports(ExcelJS, libCtors), classes, internal };
     } finally {
       await finish();
@@ -328,12 +332,12 @@ const describeEntry = (entry) => {
 
 function diffMaps(actual, expected, errors) {
   for (const key of Object.keys(expected)) {
-    if (!(key in actual)) errors.push(`removed: ${key}`);
+    if (!Object.hasOwn(actual, key)) errors.push(`removed: ${key}`);
     else if (toStableJson(actual[key]) !== toStableJson(expected[key])) {
       errors.push(`changed: ${key} (${describeEntry(expected[key])} → ${describeEntry(actual[key])})`);
     }
   }
-  for (const key of Object.keys(actual)) if (!(key in expected)) errors.push(`added: ${key}`);
+  for (const key of Object.keys(actual)) if (!Object.hasOwn(expected, key)) errors.push(`added: ${key}`);
 }
 
 // Flattens class groups into `Class.member` / `Class.member (static)` / `Class.member (instance)` entries.
@@ -347,9 +351,46 @@ function flattenGroups(section) {
   return flat;
 }
 
-function compareApiSurface(actual, expected) {
+const RENAME_SECTIONS = ['members', 'statics', 'instance'];
+const RENAME_VISIBILITIES = ['private', 'protected', 'internal'];
+
+// Applies the rename map to a copy of the reference: each `from` leaves its group; a non-null `to` re-enters as
+// internal. An entry already applied to the reference (a reference regenerated through the map) is skipped.
+function applyRenames(expected, renames, errors) {
+  const copy = JSON.parse(JSON.stringify(expected));
+  for (const entry of renames) {
+    const { class: className, section, from, to, visibility } = entry;
+    if (
+      typeof className !== 'string' ||
+      typeof from !== 'string' ||
+      !RENAME_SECTIONS.includes(section) ||
+      !(typeof to === 'string' || to === null) ||
+      !RENAME_VISIBILITIES.includes(visibility)
+    ) {
+      errors.push(`rename map: invalid entry ${JSON.stringify(entry)}`);
+      continue;
+    }
+    const has = (g, name) => Object.hasOwn(copy[g]?.[className]?.[section] ?? {}, name);
+    const group = ['classes', 'internal'].find((g) => has(g, from));
+    if (!group) {
+      if (to === null || has('internal', to)) continue;
+      errors.push(`rename map: ${className}.${from} not in reference`);
+      continue;
+    }
+    const descriptor = copy[group][className][section][from];
+    delete copy[group][className][section][from];
+    if (to === null) continue;
+    copy.internal = copy.internal || {};
+    const target = (copy.internal[className] = copy.internal[className] || { members: {}, statics: {}, instance: {} });
+    (target[section] = target[section] || {})[to] = descriptor;
+  }
+  return copy;
+}
+
+function compareApiSurface(actual, reference, renames = []) {
   const errors = [];
   const warnings = [];
+  const expected = applyRenames(reference, renames, errors);
 
   const flatExports = (surface) =>
     Object.fromEntries(Object.entries(surface.exports || {}).map(([key, entry]) => [`export ${key}`, entry]));
@@ -357,15 +398,19 @@ function compareApiSurface(actual, expected) {
 
   const actualClasses = actual.classes || {};
   const expectedClasses = expected.classes || {};
-  for (const name of Object.keys(expectedClasses)) if (!(name in actualClasses)) errors.push(`removed: class ${name}`);
-  for (const name of Object.keys(actualClasses)) if (!(name in expectedClasses)) errors.push(`added: class ${name}`);
+  for (const name of Object.keys(expectedClasses))
+    if (!Object.hasOwn(actualClasses, name)) errors.push(`removed: class ${name}`);
+  for (const name of Object.keys(actualClasses))
+    if (!Object.hasOwn(expectedClasses, name)) errors.push(`added: class ${name}`);
   const common = (section) =>
     Object.fromEntries(
-      Object.entries(section || {}).filter(([name]) => name in actualClasses && name in expectedClasses),
+      Object.entries(section || {}).filter(
+        ([name]) => Object.hasOwn(actualClasses, name) && Object.hasOwn(expectedClasses, name),
+      ),
     );
   diffMaps(flattenGroups(common(actualClasses)), flattenGroups(common(expectedClasses)), errors);
   for (const name of Object.keys(expectedClasses)) {
-    if (!(name in actualClasses)) continue;
+    if (!Object.hasOwn(actualClasses, name)) continue;
     const before = expectedClasses[name].extends.join(' > ');
     const after = actualClasses[name].extends.join(' > ');
     if (before !== after) errors.push(`changed: ${name} extends (${before || 'nothing'} → ${after || 'nothing'})`);
@@ -375,4 +420,4 @@ function compareApiSurface(actual, expected) {
   return { errors: errors.sort(), warnings: warnings.sort() };
 }
 
-module.exports = { collectApiSurface, compareApiSurface };
+module.exports = { collectApiSurface, compareApiSurface, isInternalName, LIB_DIR };

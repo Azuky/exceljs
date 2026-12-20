@@ -13,7 +13,8 @@ output is correct: a pinned bug stays pinned until someone fixes it on purpose.
 | API surface | The runtime public API (classes, members, enums) must equal the snapshot. | `expected/api-surface.json` |
 
 Specs: `spec/integration/reference/*.spec.js` (the nets), `spec/unit/reference/*.spec.js` (the helpers in
-`spec/reference/lib`). Run them with `pnpm vitest run --project integration spec/integration/reference`.
+`spec/reference/lib`). The specs and scripts load the lib from `build/lib/` (a per-file build of `lib/`, built by the vitest globalSetup or
+`pnpm run build:lib`). Run them with `pnpm vitest run --project integration spec/integration/reference`.
 
 Fixed conventions that are not normalizations:
 
@@ -33,7 +34,7 @@ rewrites each subtree).
 
 ## Internal API warnings
 
-Changes to `_`-prefixed (internal) members never fail the API net; `compareApiSurface` returns them as `warnings`.
+Changes to `_`-prefixed members and rename-map targets (internal) never fail the API net; `compareApiSurface` returns them as `warnings`.
 `internal api surface (warnings only)` in `spec/integration/reference/api-surface.spec.js` prints them with
 `console.warn` and reports itself as skipped when there are any (the default reporter prints the `stderr | ...` block;
 the agent/dot reporters hide console output, so use `--reporter=default` or `--reporter=verbose`). No warnings means a
@@ -51,6 +52,28 @@ Triage them in Stage 4 (the rewrite) like this:
   reachable by users before treating it as a break.
 - Nested exports are recorded by dotted path (`export stream.xlsx.WorkbookReader`), so a removed or added nested export
   is reported on its own line.
+- Check that no rename-map `to` names an existing public member (the walk would then classify that public member as
+  internal).
+
+## Rename map
+
+`spec/reference/renames.json` is the committed list of Stage 4 member renames, so the API net can tell a renamed
+private member from a new public one. Without it, `_rows` becoming `rows` would look like a new public member.
+Each entry:
+
+```json
+{ "class": "Worksheet", "section": "instance", "from": "_rows", "to": "rows", "visibility": "private" }
+```
+
+- `section` is `members`, `statics` or `instance`; `visibility` is `private`, `protected` or `internal`.
+- `to` is the new name, or `null` when the member is removed.
+- `from` is removed from the reference (public or internal) before diffing; a non-null `to` is classified as
+  internal, so the change only warns (a rename with an unchanged descriptor reports nothing). An entry whose `from`
+  is not in the reference is an error, unless the reference already reflects it (`to` is `null` or already internal).
+- Every Stage 4 rename gets an entry in the same commit as the rename.
+- The API net may be regenerated in Stage 4: `generate.js` applies the map, so renamed members stay under
+  `internal`. Entries stay in `renames.json` (they are the changelog list).
+- A renamed base-class member needs one entry per class the walk records it under.
 
 ## Regenerate
 
@@ -92,7 +115,9 @@ two must exist.
 
 ```sh
 pnpm run benchmark -- --runs 3 --json /tmp/head.json            # this checkout
-node --expose-gc benchmark.js --lib <other-checkout>/lib/exceljs.nodejs.js --runs 3 --json /tmp/base.json
+node --expose-gc benchmark.js --lib <other-checkout>/build/lib/exceljs.nodejs.js --runs 3 --json /tmp/base.json
+# (run `pnpm run build:lib` in <other-checkout> first)
+# a pre-Stage-4 checkout has no build config: use <other-checkout>/lib/exceljs.nodejs.js
 pnpm run benchmark:compare -- --base /tmp/base.json --head /tmp/head.json   # markdown table, --margin 0.10
 ```
 

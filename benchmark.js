@@ -1,12 +1,12 @@
 /* eslint-disable no-console, no-process-exit */
-// Usage: node --expose-gc benchmark [--lib <entry>] [--json <file>] [--runs <n>] [--only <case,...>]
+// Usage: pnpm run benchmark -- [--lib <entry>] [--json <file>] [--runs <n>] [--only <case,...>]
 // Run via `pnpm run benchmark` so --expose-gc is set.
 const fs = require('fs');
 const path = require('path');
 const cases = require('./scripts/benchmark/cases');
 
 const parseArgs = (argv) => {
-  const args = { lib: './lib/exceljs.nodejs.js', json: null, runs: 3, only: null };
+  const args = { lib: './build/lib/exceljs.nodejs.js', json: null, runs: 3, only: null };
   for (let i = 0; i < argv.length; i += 2) {
     const flag = argv[i];
     const value = argv[i + 1];
@@ -70,9 +70,7 @@ async function runProfiling(name, run, runs) {
 
 (async () => {
   if (typeof global.gc !== 'function') {
-    console.error(
-      'global.gc is not available. Run the benchmark via `pnpm run benchmark` (or `node --expose-gc benchmark`).',
-    );
+    console.error('global.gc is not available. Run the benchmark via `pnpm run benchmark`.');
     process.exit(2);
   }
   let args;

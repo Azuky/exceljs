@@ -13,12 +13,14 @@ export default defineConfig([
   {
     ...shared,
     entry: { index: 'lib/exceljs.nodejs.js' },
+    tsconfig: 'tsconfig.lib.json',
     format: 'cjs',
   },
   {
     // thin ESM wrapper over dist/index.cjs: keep the sibling CJS bundle external
     ...shared,
     entry: { index: 'scripts/build/esm-wrapper.mjs' },
+    tsconfig: 'tsconfig.lib.json',
     format: 'esm',
     plugins: [
       {
