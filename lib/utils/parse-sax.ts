@@ -1,3 +1,4 @@
+import nodeStream = require('node:stream');
 import saxes = require('saxes');
 const { SaxesParser } = saxes;
 import readableStream = require('readable-stream');
@@ -5,18 +6,18 @@ const { PassThrough } = readableStream;
 import browserBufferDecode = require('./browser-buffer-decode');
 const { bufferToString } = browserBufferDecode;
 
-async function* parseSax(iterable) {
+async function* parseSax(iterable: parseSax.Source): AsyncGenerator<parseSax.Event[], void, undefined> {
   // TODO: Remove once node v8 is deprecated
   // Detect and upgrade old streams
-  if (iterable.pipe && !iterable[Symbol.asyncIterator]) {
+  if ('pipe' in iterable && !iterable[Symbol.asyncIterator]) {
     iterable = iterable.pipe(new PassThrough());
   }
   const saxesParser = new SaxesParser();
-  let error;
+  let error: Error | undefined;
   saxesParser.on('error', (err) => {
     error = err;
   });
-  let events = [];
+  let events: parseSax.Event[] = [];
   saxesParser.on('opentag', (value) => events.push({ eventType: 'opentag', value }));
   saxesParser.on('text', (value) => events.push({ eventType: 'text', value }));
   saxesParser.on('closetag', (value) => events.push({ eventType: 'closetag', value }));
@@ -29,6 +30,14 @@ async function* parseSax(iterable) {
     // them one by one, which would cause each event to go through the event queue
     yield events;
     events = [];
+  }
+}
+
+declare namespace parseSax {
+  type Source = nodeStream.Readable | AsyncIterable<string | Uint8Array>;
+  interface Event {
+    eventType: 'opentag' | 'text' | 'closetag';
+    value: saxes.SaxesTagPlain | string;
   }
 }
 

@@ -13,5 +13,5 @@
     // class field declarations must not re-initialise values a base constructor already set
     "useDefineForClassFields": false
   },
-  "include": ["lib/**/*"]
+  "include": ["lib/**/*", "types/**/*"]
 }

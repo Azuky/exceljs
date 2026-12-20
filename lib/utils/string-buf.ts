@@ -1,7 +1,11 @@
 // StringBuf - a way to keep string memory operations to a minimum
 // while building the strings for the xml files
 class StringBuf {
-  constructor(options) {
+  private backingBuffer: Buffer;
+  private encoding: BufferEncoding;
+  private writePosition: number;
+  private cachedCopy: Buffer | undefined;
+  constructor(options?: StringBuf.Options) {
     this.backingBuffer = Buffer.alloc((options && options.size) || 16384);
     this.encoding = (options && options.encoding) || 'utf8';
 
@@ -12,19 +16,19 @@ class StringBuf {
     this.cachedCopy = undefined;
   }
 
-  get length() {
+  get length(): number {
     return this.writePosition;
   }
 
-  get capacity() {
+  get capacity(): number {
     return this.backingBuffer.length;
   }
 
-  get buffer() {
+  get buffer(): Buffer {
     return this.backingBuffer;
   }
 
-  toBuffer() {
+  toBuffer(): Buffer {
     // return the current data as a single enclosing buffer
     if (!this.cachedCopy) {
       this.cachedCopy = Buffer.alloc(this.length);
@@ -33,13 +37,13 @@ class StringBuf {
     return this.cachedCopy;
   }
 
-  reset(position) {
+  reset(position?: number): void {
     position = position || 0;
     this.cachedCopy = undefined;
     this.writePosition = position;
   }
 
-  grow(min) {
+  private grow(min: number): void {
     let size = this.backingBuffer.length * 2;
     while (size < min) {
       size *= 2;
@@ -49,7 +53,7 @@ class StringBuf {
     this.backingBuffer = buf;
   }
 
-  addText(text) {
+  addText(text: string): void {
     this.cachedCopy = undefined;
 
     let inPos = this.writePosition + this.backingBuffer.write(text, this.writePosition, this.encoding);
@@ -65,7 +69,7 @@ class StringBuf {
     this.writePosition = inPos;
   }
 
-  addStringBuf(inBuf) {
+  addStringBuf(inBuf: StringBuf): void {
     if (inBuf.length) {
       this.cachedCopy = undefined;
 
@@ -76,6 +80,13 @@ class StringBuf {
       inBuf.backingBuffer.copy(this.backingBuffer, this.writePosition, 0, inBuf.length);
       this.writePosition += inBuf.length;
     }
+  }
+}
+
+declare namespace StringBuf {
+  interface Options {
+    size?: number;
+    encoding?: BufferEncoding;
   }
 }
 

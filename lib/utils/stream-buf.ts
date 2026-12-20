@@ -6,63 +6,75 @@ import StringBuf = require('./string-buf');
 
 // =============================================================================
 // data chunks - encapsulating incoming data
-class StringChunk {
-  constructor(data, encoding) {
+interface Chunk {
+  readonly length: number;
+  copy(target: Buffer, targetOffset: number, offset: number, length: number): unknown;
+  toBuffer(): Buffer;
+}
+
+class StringChunk implements Chunk {
+  private source: string | String | ArrayBuffer;
+  private encoding: BufferEncoding | undefined;
+  private encodedBuffer: Buffer | undefined;
+  constructor(data: string | String | ArrayBuffer, encoding?: BufferEncoding) {
     this.source = data;
     this.encoding = encoding;
   }
 
-  get length() {
+  get length(): number {
     return this.toBuffer().length;
   }
 
   // copy to target buffer
-  copy(target, targetOffset, offset, length) {
+  copy(target: Buffer, targetOffset: number, offset: number, length: number): number {
     return this.toBuffer().copy(target, targetOffset, offset, length);
   }
 
-  toBuffer() {
+  toBuffer(): Buffer {
     if (!this.encodedBuffer) {
-      this.encodedBuffer = Buffer.from(this.source, this.encoding);
+      // an ArrayBuffer source takes the encoding as its byteOffset argument, as before
+      this.encodedBuffer = Buffer.from(this.source as string, this.encoding);
     }
     return this.encodedBuffer;
   }
 }
 
-class StringBufChunk {
-  constructor(data) {
+class StringBufChunk implements Chunk {
+  private stringBuf: StringBuf;
+  constructor(data: StringBuf) {
     this.stringBuf = data;
   }
 
-  get length() {
+  get length(): number {
     return this.stringBuf.length;
   }
 
   // copy to target buffer
-  copy(target, targetOffset, offset, length) {
+  copy(target: Buffer, targetOffset: number, offset: number, length: number): number {
     return this.stringBuf.buffer.copy(target, targetOffset, offset, length);
   }
 
-  toBuffer() {
+  toBuffer(): Buffer {
     return this.stringBuf.toBuffer();
   }
 }
 
-class BufferChunk {
-  constructor(data) {
+class BufferChunk implements Chunk {
+  private buffer: Buffer;
+  constructor(data: Buffer) {
     this.buffer = data;
   }
 
-  get length() {
+  get length(): number {
     return this.buffer.length;
   }
 
   // copy to target buffer
-  copy(target, targetOffset, offset, length) {
+  copy(target: Buffer, targetOffset: number, offset: number, length: number): void {
     this.buffer.copy(target, targetOffset, offset, length);
   }
 
-  toBuffer() {
+  toBuffer(): Buffer {
     return this.buffer;
   }
 }
@@ -70,7 +82,11 @@ class BufferChunk {
 // =============================================================================
 // ReadWriteBuf - a single buffer supporting simple read-write
 class ReadWriteBuf {
-  constructor(size) {
+  private size: number;
+  private buffer: Buffer;
+  private readIndex: number;
+  private writeIndex: number;
+  constructor(size: number) {
     this.size = size;
     // the buffer
     this.buffer = Buffer.alloc(size);
@@ -80,7 +96,7 @@ class ReadWriteBuf {
     this.writeIndex = 0;
   }
 
-  toBuffer() {
+  toBuffer(): Buffer {
     if (this.readIndex === 0 && this.writeIndex === this.size) {
       return this.buffer;
     }
@@ -90,20 +106,20 @@ class ReadWriteBuf {
     return buf;
   }
 
-  get length() {
+  get length(): number {
     return this.writeIndex - this.readIndex;
   }
 
-  get isFullyRead() {
+  get isFullyRead(): boolean {
     return this.readIndex === this.writeIndex;
   }
 
-  get isFull() {
+  get isFull(): boolean {
     return this.writeIndex === this.size;
   }
 
-  read(size) {
-    let buf;
+  read(size?: number): Buffer | null {
+    let buf: Buffer;
     // read size bytes from buffer and return buffer
     if (size === 0) {
       // special case - return null if no data requested
@@ -124,7 +140,7 @@ class ReadWriteBuf {
     return buf;
   }
 
-  write(chunk, offset, length) {
+  write(chunk: Chunk, offset: number, length: number): number {
     // write as many bytes from data from optional source offset
     // and return number of bytes written
     const size = Math.min(length, this.size - this.writeIndex);
@@ -143,7 +159,16 @@ class ReadWriteBuf {
 // Not "extends Stream.Duplex": super() would run the Duplex constructor and add its stream state
 // (_readableState etc.), which changes how archiver wraps this stream. The prototype chain is linked below instead.
 class StreamBuf {
-  constructor(options) {
+  private bufSize: number;
+  private buffers: ReadWriteBuf[];
+  private batch: boolean;
+  private corked: boolean;
+  private inPos: number;
+  private outPos: number;
+  private pipes: NodeJS.WritableStream[];
+  private paused: boolean;
+  private encoding: BufferEncoding | null;
+  constructor(options?: StreamBuf.Options) {
     options = options || {};
     this.bufSize = options.bufSize || 1024 * 1024;
     this.buffers = [];
@@ -168,7 +193,7 @@ class StreamBuf {
     this.encoding = null;
   }
 
-  toBuffer() {
+  toBuffer(): Buffer | null {
     switch (this.buffers.length) {
       case 0:
         return null;
@@ -186,7 +211,7 @@ class StreamBuf {
   // unpipe(src) - unpipe() has been called on readable
   // error - duh
 
-  getWritableBuffer() {
+  private getWritableBuffer(): ReadWriteBuf {
     if (this.buffers.length) {
       const last = this.buffers[this.buffers.length - 1];
       if (!last.isFull) {
@@ -198,9 +223,9 @@ class StreamBuf {
     return buf;
   }
 
-  async writeToPipes(chunk) {
-    const write = function (pipe) {
-      return new Promise((resolve) => {
+  private async writeToPipes(chunk: Pick<Chunk, 'toBuffer'>): Promise<void> {
+    const write = function (pipe: NodeJS.WritableStream) {
+      return new Promise<void>((resolve) => {
         pipe.write(chunk.toBuffer(), () => {
           resolve();
         });
@@ -208,7 +233,7 @@ class StreamBuf {
     };
     await Promise.all(this.pipes.map(write));
   }
-  writeToBuffers(chunk) {
+  private writeToBuffers(chunk: Chunk): void {
     let inPos = 0;
     const inLen = chunk.length;
     while (inPos < inLen) {
@@ -219,7 +244,11 @@ class StreamBuf {
       inPos += buffer.write(chunk, inPos, inLen - inPos);
     }
   }
-  async write(data, encoding, callback) {
+  async write(
+    data: StringBuf | Buffer | string | String | ArrayBuffer,
+    encoding?: BufferEncoding | ((error?: Error | null) => void),
+    callback?: (error?: Error | null) => void,
+  ): Promise<boolean> {
     if (encoding instanceof Function) {
       callback = encoding;
       encoding = 'utf8';
@@ -227,7 +256,7 @@ class StreamBuf {
     callback = callback || utils.nop;
 
     // encapsulate data into a chunk
-    let chunk;
+    let chunk: Chunk;
     if (data instanceof StringBuf) {
       chunk = new StringBufChunk(data);
     } else if (data instanceof Buffer) {
@@ -243,7 +272,8 @@ class StreamBuf {
       if (this.batch) {
         this.writeToBuffers(chunk);
         while (!this.corked && this.buffers.length > 1) {
-          this.writeToPipes(this.buffers.shift());
+          // the loop condition guarantees a buffer is left to shift
+          this.writeToPipes(this.buffers.shift() as ReadWriteBuf);
         }
       } else if (!this.corked) {
         await this.writeToPipes(chunk);
@@ -263,26 +293,28 @@ class StreamBuf {
 
     return true;
   }
-  cork() {
+  cork(): void {
     this.corked = true;
   }
-  flushToPipes(/* destination */) {
+  private flushToPipes(/* destination */): void {
     // if we have comsumers...
     if (this.pipes.length) {
       // and there's stuff not written
       while (this.buffers.length) {
-        this.writeToPipes(this.buffers.shift());
+        // the loop condition guarantees a buffer is left to shift
+        this.writeToPipes(this.buffers.shift() as ReadWriteBuf);
       }
     }
   }
-  uncork() {
+  uncork(): void {
     this.corked = false;
     this.flushToPipes();
   }
-  end(chunk, encoding, callback) {
-    const writeComplete = (error) => {
+  end(chunk?: StringBuf | Buffer | string, encoding?: BufferEncoding, callback?: (error?: Error | null) => void): void {
+    const writeComplete = (error?: Error | null): void => {
       if (error) {
-        callback(error);
+        // end() with a failing write and no callback throws a TypeError here, as before
+        (callback as (error: Error) => void)(error);
       } else {
         this.flushToPipes();
         this.pipes.forEach((pipe) => {
@@ -304,14 +336,15 @@ class StreamBuf {
   // event end - no more data
   // event close - optional, indicates upstream close
   // event error - duh
-  read(size) {
-    let buffers;
+  read(size?: number): Buffer {
+    let buffers: Buffer[];
     // read min(buffer, size || infinity)
     if (size) {
       buffers = [];
       while (size && this.buffers.length && !this.buffers[0].isFullyRead) {
         const first = this.buffers[0];
-        const buffer = first.read(size);
+        // a non-zero size never yields null
+        const buffer = first.read(size) as Buffer;
         size -= buffer.length;
         buffers.push(buffer);
         if (first.isFullyRead && first.isFull) {
@@ -325,42 +358,72 @@ class StreamBuf {
     this.buffers = [];
     return Buffer.concat(buffers);
   }
-  setEncoding(encoding) {
+  setEncoding(encoding: BufferEncoding): void {
     // causes stream.read or stream.on('data) to return strings of encoding instead of Buffer objects
     this.encoding = encoding;
   }
-  pause() {
+  pause(): void {
     this.paused = true;
   }
-  resume() {
+  resume(): void {
     this.paused = false;
   }
-  isPaused() {
+  isPaused(): boolean {
     return !!this.paused;
   }
-  pipe(destination) {
+  // the overload signatures keep the arity-0/1 implementations callable with Duplex-style arguments
+  pipe(destination: NodeJS.WritableStream, options?: { end?: boolean }): void;
+  pipe(destination: NodeJS.WritableStream): void {
     // add destination to pipe list & write current buffer
     this.pipes.push(destination);
     if (!this.paused && this.buffers.length) {
       this.end();
     }
   }
-  unpipe(destination) {
+  unpipe(destination?: NodeJS.WritableStream): void {
     // remove destination from pipe list
     this.pipes = this.pipes.filter((pipe) => pipe !== destination);
   }
-  unshift(/* chunk */) {
+  unshift(chunk?: unknown): void;
+  unshift(/* chunk */): void {
     // some numpty has read some data that's not for them and they want to put it back!
     // Might implement this some day
     throw new Error('Not Implemented');
   }
-  wrap(/* stream */) {
+  wrap(stream?: NodeJS.ReadableStream): void;
+  wrap(/* stream */): void {
     // not implemented
     throw new Error('Not Implemented');
   }
 }
 
+// The Duplex members this class inherits through the prototype link below. TODO(ts): the overridden members are
+// omitted because their runtime shapes differ from Duplex's (write is async; pipe, end, setEncoding... return undefined).
+interface StreamBuf extends Omit<
+  Stream.Duplex,
+  | 'write'
+  | 'end'
+  | 'cork'
+  | 'uncork'
+  | 'read'
+  | 'setEncoding'
+  | 'pause'
+  | 'resume'
+  | 'isPaused'
+  | 'pipe'
+  | 'unpipe'
+  | 'unshift'
+  | 'wrap'
+> {}
+
 Object.setPrototypeOf(StreamBuf.prototype, Stream.Duplex.prototype);
 Object.setPrototypeOf(StreamBuf, Stream.Duplex);
+
+declare namespace StreamBuf {
+  interface Options {
+    bufSize?: number;
+    batch?: boolean;
+  }
+}
 
 export = StreamBuf;
