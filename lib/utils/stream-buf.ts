@@ -8,8 +8,8 @@ import StringBuf = require('./string-buf');
 // data chunks - encapsulating incoming data
 class StringChunk {
   constructor(data, encoding) {
-    this._data = data;
-    this._encoding = encoding;
+    this.source = data;
+    this.encoding = encoding;
   }
 
   get length() {
@@ -22,49 +22,48 @@ class StringChunk {
   }
 
   toBuffer() {
-    if (!this._buffer) {
-      this._buffer = Buffer.from(this._data, this._encoding);
+    if (!this.encodedBuffer) {
+      this.encodedBuffer = Buffer.from(this.source, this.encoding);
     }
-    return this._buffer;
+    return this.encodedBuffer;
   }
 }
 
 class StringBufChunk {
   constructor(data) {
-    this._data = data;
+    this.stringBuf = data;
   }
 
   get length() {
-    return this._data.length;
+    return this.stringBuf.length;
   }
 
   // copy to target buffer
   copy(target, targetOffset, offset, length) {
-    // eslint-disable-next-line no-underscore-dangle
-    return this._data._buf.copy(target, targetOffset, offset, length);
+    return this.stringBuf.buffer.copy(target, targetOffset, offset, length);
   }
 
   toBuffer() {
-    return this._data.toBuffer();
+    return this.stringBuf.toBuffer();
   }
 }
 
 class BufferChunk {
   constructor(data) {
-    this._data = data;
+    this.buffer = data;
   }
 
   get length() {
-    return this._data.length;
+    return this.buffer.length;
   }
 
   // copy to target buffer
   copy(target, targetOffset, offset, length) {
-    this._data.copy(target, targetOffset, offset, length);
+    this.buffer.copy(target, targetOffset, offset, length);
   }
 
   toBuffer() {
-    return this._data;
+    return this.buffer;
   }
 }
 
@@ -76,31 +75,31 @@ class ReadWriteBuf {
     // the buffer
     this.buffer = Buffer.alloc(size);
     // read index
-    this.iRead = 0;
+    this.readIndex = 0;
     // write index
-    this.iWrite = 0;
+    this.writeIndex = 0;
   }
 
   toBuffer() {
-    if (this.iRead === 0 && this.iWrite === this.size) {
+    if (this.readIndex === 0 && this.writeIndex === this.size) {
       return this.buffer;
     }
 
-    const buf = Buffer.alloc(this.iWrite - this.iRead);
-    this.buffer.copy(buf, 0, this.iRead, this.iWrite);
+    const buf = Buffer.alloc(this.writeIndex - this.readIndex);
+    this.buffer.copy(buf, 0, this.readIndex, this.writeIndex);
     return buf;
   }
 
   get length() {
-    return this.iWrite - this.iRead;
+    return this.writeIndex - this.readIndex;
   }
 
-  get eod() {
-    return this.iRead === this.iWrite;
+  get isFullyRead() {
+    return this.readIndex === this.writeIndex;
   }
 
-  get full() {
-    return this.iWrite === this.size;
+  get isFull() {
+    return this.writeIndex === this.size;
   }
 
   read(size) {
@@ -114,23 +113,23 @@ class ReadWriteBuf {
     if (size === undefined || size >= this.length) {
       // if no size specified or size is at least what we have then return all of the bytes
       buf = this.toBuffer();
-      this.iRead = this.iWrite;
+      this.readIndex = this.writeIndex;
       return buf;
     }
 
     // otherwise return a chunk
     buf = Buffer.alloc(size);
-    this.buffer.copy(buf, 0, this.iRead, size);
-    this.iRead += size;
+    this.buffer.copy(buf, 0, this.readIndex, size);
+    this.readIndex += size;
     return buf;
   }
 
   write(chunk, offset, length) {
     // write as many bytes from data from optional source offset
     // and return number of bytes written
-    const size = Math.min(length, this.size - this.iWrite);
-    chunk.copy(this.buffer, this.iWrite, offset, offset + size);
-    this.iWrite += size;
+    const size = Math.min(length, this.size - this.writeIndex);
+    chunk.copy(this.buffer, this.writeIndex, offset, offset + size);
+    this.writeIndex += size;
     return size;
   }
 }
@@ -187,10 +186,10 @@ class StreamBuf {
   // unpipe(src) - unpipe() has been called on readable
   // error - duh
 
-  _getWritableBuffer() {
+  getWritableBuffer() {
     if (this.buffers.length) {
       const last = this.buffers[this.buffers.length - 1];
-      if (!last.full) {
+      if (!last.isFull) {
         return last;
       }
     }
@@ -199,7 +198,7 @@ class StreamBuf {
     return buf;
   }
 
-  async _pipe(chunk) {
+  async writeToPipes(chunk) {
     const write = function (pipe) {
       return new Promise((resolve) => {
         pipe.write(chunk.toBuffer(), () => {
@@ -209,12 +208,12 @@ class StreamBuf {
     };
     await Promise.all(this.pipes.map(write));
   }
-  _writeToBuffers(chunk) {
+  writeToBuffers(chunk) {
     let inPos = 0;
     const inLen = chunk.length;
     while (inPos < inLen) {
       // find writable buffer
-      const buffer = this._getWritableBuffer();
+      const buffer = this.getWritableBuffer();
 
       // write some data
       inPos += buffer.write(chunk, inPos, inLen - inPos);
@@ -242,15 +241,15 @@ class StreamBuf {
     // now, do something with the chunk
     if (this.pipes.length) {
       if (this.batch) {
-        this._writeToBuffers(chunk);
+        this.writeToBuffers(chunk);
         while (!this.corked && this.buffers.length > 1) {
-          this._pipe(this.buffers.shift());
+          this.writeToPipes(this.buffers.shift());
         }
       } else if (!this.corked) {
-        await this._pipe(chunk);
+        await this.writeToPipes(chunk);
         callback();
       } else {
-        this._writeToBuffers(chunk);
+        this.writeToBuffers(chunk);
         process.nextTick(callback);
       }
     } else {
@@ -258,7 +257,7 @@ class StreamBuf {
         this.emit('data', chunk.toBuffer());
       }
 
-      this._writeToBuffers(chunk);
+      this.writeToBuffers(chunk);
       this.emit('readable');
     }
 
@@ -267,25 +266,25 @@ class StreamBuf {
   cork() {
     this.corked = true;
   }
-  _flush(/* destination */) {
+  flushToPipes(/* destination */) {
     // if we have comsumers...
     if (this.pipes.length) {
       // and there's stuff not written
       while (this.buffers.length) {
-        this._pipe(this.buffers.shift());
+        this.writeToPipes(this.buffers.shift());
       }
     }
   }
   uncork() {
     this.corked = false;
-    this._flush();
+    this.flushToPipes();
   }
   end(chunk, encoding, callback) {
     const writeComplete = (error) => {
       if (error) {
         callback(error);
       } else {
-        this._flush();
+        this.flushToPipes();
         this.pipes.forEach((pipe) => {
           pipe.end();
         });
@@ -310,12 +309,12 @@ class StreamBuf {
     // read min(buffer, size || infinity)
     if (size) {
       buffers = [];
-      while (size && this.buffers.length && !this.buffers[0].eod) {
+      while (size && this.buffers.length && !this.buffers[0].isFullyRead) {
         const first = this.buffers[0];
         const buffer = first.read(size);
         size -= buffer.length;
         buffers.push(buffer);
-        if (first.eod && first.full) {
+        if (first.isFullyRead && first.isFull) {
           this.buffers.shift();
         }
       }

@@ -25,22 +25,22 @@ function pushAttributes(xml, attributes) {
 
 class XmlStream {
   constructor() {
-    this._xml = [];
-    this._stack = [];
-    this._rollbacks = [];
+    this.parts = [];
+    this.openTags = [];
+    this.rollbackPoints = [];
   }
 
-  get tos() {
-    return this._stack.length ? this._stack[this._stack.length - 1] : undefined;
+  get currentTag() {
+    return this.openTags.length ? this.openTags[this.openTags.length - 1] : undefined;
   }
 
   get cursor() {
     // handy way to track whether anything has been added
-    return this._xml.length;
+    return this.parts.length;
   }
 
   openXml(docAttributes) {
-    const xml = this._xml;
+    const xml = this.parts;
     // <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     xml.push('<?xml');
     pushAttributes(xml, docAttributes);
@@ -48,60 +48,60 @@ class XmlStream {
   }
 
   openNode(name, attributes) {
-    const parent = this.tos;
-    const xml = this._xml;
-    if (parent && this.open) {
+    const parent = this.currentTag;
+    const xml = this.parts;
+    if (parent && this.startTagOpen) {
       xml.push(CLOSE_ANGLE);
     }
 
-    this._stack.push(name);
+    this.openTags.push(name);
 
     // start streaming node
     xml.push(OPEN_ANGLE);
     xml.push(name);
     pushAttributes(xml, attributes);
     this.leaf = true;
-    this.open = true;
+    this.startTagOpen = true;
   }
 
   addAttribute(name, value) {
-    if (!this.open) {
+    if (!this.startTagOpen) {
       throw new Error('Cannot write attributes to node if it is not open');
     }
     if (value !== undefined) {
-      pushAttribute(this._xml, name, value);
+      pushAttribute(this.parts, name, value);
     }
   }
 
   addAttributes(attrs) {
-    if (!this.open) {
+    if (!this.startTagOpen) {
       throw new Error('Cannot write attributes to node if it is not open');
     }
-    pushAttributes(this._xml, attrs);
+    pushAttributes(this.parts, attrs);
   }
 
   writeText(text) {
-    const xml = this._xml;
-    if (this.open) {
+    const xml = this.parts;
+    if (this.startTagOpen) {
       xml.push(CLOSE_ANGLE);
-      this.open = false;
+      this.startTagOpen = false;
     }
     this.leaf = false;
     xml.push(utils.xmlEncode(text.toString()));
   }
 
   writeXml(xml) {
-    if (this.open) {
-      this._xml.push(CLOSE_ANGLE);
-      this.open = false;
+    if (this.startTagOpen) {
+      this.parts.push(CLOSE_ANGLE);
+      this.startTagOpen = false;
     }
     this.leaf = false;
-    this._xml.push(xml);
+    this.parts.push(xml);
   }
 
   closeNode() {
-    const node = this._stack.pop();
-    const xml = this._xml;
+    const node = this.openTags.pop();
+    const xml = this.parts;
     if (this.leaf) {
       xml.push(CLOSE_SLASH_ANGLE);
     } else {
@@ -109,7 +109,7 @@ class XmlStream {
       xml.push(node);
       xml.push(CLOSE_ANGLE);
     }
-    this.open = false;
+    this.startTagOpen = false;
     this.leaf = false;
   }
 
@@ -123,40 +123,40 @@ class XmlStream {
   }
 
   closeAll() {
-    while (this._stack.length) {
+    while (this.openTags.length) {
       this.closeNode();
     }
   }
 
   addRollback() {
-    this._rollbacks.push({
-      xml: this._xml.length,
-      stack: this._stack.length,
+    this.rollbackPoints.push({
+      xml: this.parts.length,
+      stack: this.openTags.length,
       leaf: this.leaf,
-      open: this.open,
+      startTagOpen: this.startTagOpen,
     });
     return this.cursor;
   }
 
   commit() {
-    this._rollbacks.pop();
+    this.rollbackPoints.pop();
   }
 
   rollback() {
-    const r = this._rollbacks.pop();
-    if (this._xml.length > r.xml) {
-      this._xml.splice(r.xml, this._xml.length - r.xml);
+    const r = this.rollbackPoints.pop();
+    if (this.parts.length > r.xml) {
+      this.parts.splice(r.xml, this.parts.length - r.xml);
     }
-    if (this._stack.length > r.stack) {
-      this._stack.splice(r.stack, this._stack.length - r.stack);
+    if (this.openTags.length > r.stack) {
+      this.openTags.splice(r.stack, this.openTags.length - r.stack);
     }
     this.leaf = r.leaf;
-    this.open = r.open;
+    this.startTagOpen = r.startTagOpen;
   }
 
   get xml() {
     this.closeAll();
-    return this._xml.join('');
+    return this.parts.join('');
   }
 }
 

@@ -61,5 +61,33 @@
     "from": "writableLength",
     "to": null,
     "visibility": "internal"
+  },
+  {
+    "class": "StreamBuf",
+    "section": "members",
+    "from": "_getWritableBuffer",
+    "to": "getWritableBuffer",
+    "visibility": "private"
+  },
+  {
+    "class": "StreamBuf",
+    "section": "members",
+    "from": "_pipe",
+    "to": "writeToPipes",
+    "visibility": "private"
+  },
+  {
+    "class": "StreamBuf",
+    "section": "members",
+    "from": "_writeToBuffers",
+    "to": "writeToBuffers",
+    "visibility": "private"
+  },
+  {
+    "class": "StreamBuf",
+    "section": "members",
+    "from": "_flush",
+    "to": "flushToPipes",
+    "visibility": "private"
   }
 ]

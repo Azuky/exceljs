@@ -24,7 +24,7 @@ async function* iterateStream(stream) {
     if (contents.length === 0) {
       stream.resume();
       // eslint-disable-next-line no-await-in-loop
-      await Promise.race([once(stream, 'data'), streamEndedPromise]);
+      await Promise.race([waitForEvent(stream, 'data'), streamEndedPromise]);
     } else {
       stream.pause();
       const data = contents.shift();
@@ -35,7 +35,7 @@ async function* iterateStream(stream) {
   resolveStreamEndedPromise();
 }
 
-function once(eventEmitter, type) {
+function waitForEvent(eventEmitter, type) {
   // TODO: Use require('events').once when node v10 is dropped
   return new Promise((resolve) => {
     let fired = false;
