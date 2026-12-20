@@ -32,4 +32,4 @@ class SharedStrings {
   }
 }
 
-module.exports = SharedStrings;
+export = SharedStrings;

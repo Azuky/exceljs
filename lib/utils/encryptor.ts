@@ -1,6 +1,6 @@
 'use strict';
 
-const crypto = require('crypto');
+import crypto = require('crypto');
 
 const Encryptor = {
   /**
@@ -52,4 +52,4 @@ const Encryptor = {
     return crypto.randomBytes(size);
   },
 };
-module.exports = Encryptor;
+export = Encryptor;

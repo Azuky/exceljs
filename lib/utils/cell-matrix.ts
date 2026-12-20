@@ -1,5 +1,5 @@
-const _ = require('./under-dash');
-const colCache = require('./col-cache');
+import _ = require('./under-dash');
+import colCache = require('./col-cache');
 
 class CellMatrix {
   constructor(template) {
@@ -160,4 +160,4 @@ class CellMatrix {
   }
 }
 
-module.exports = CellMatrix;
+export = CellMatrix;

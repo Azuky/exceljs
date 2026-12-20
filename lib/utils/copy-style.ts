@@ -40,4 +40,4 @@ const copyStyle = (style) => {
   return copied;
 };
 
-exports.copyStyle = copyStyle;
+export = { copyStyle };

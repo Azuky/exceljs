@@ -1,4 +1,4 @@
-const fs = require('fs');
+import fs = require('fs');
 
 // useful stuff
 const inherits = function (cls, superCtor, statics, prototype) {
@@ -198,4 +198,4 @@ const utils = {
   },
 };
 
-module.exports = utils;
+export = utils;

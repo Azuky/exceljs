@@ -1,4 +1,4 @@
-const colCache = require('./col-cache');
+import colCache = require('./col-cache');
 
 // const cellRefRegex = /(([a-z_\-0-9]*)!)?[$]?([a-z]+)[$]?([1-9][0-9]*)/i;
 const replacementCandidateRx = /(([a-z_\-0-9]*)!)?([a-z0-9_$]{2,})([(])?/gi;
@@ -36,6 +36,4 @@ function slideFormula(formula, fromCell, toCell) {
   });
 }
 
-module.exports = {
-  slideFormula,
-};
+export = { slideFormula };

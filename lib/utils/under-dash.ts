@@ -181,4 +181,4 @@ const _ = {
   },
 };
 
-module.exports = _;
+export = _;
