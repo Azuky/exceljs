@@ -1,9 +1,11 @@
 // eslint-disable-next-line node/no-unsupported-features/node-builtins
-const textEncoder = typeof TextEncoder === 'undefined' ? null : new TextEncoder('utf-8');
+const textEncoder = typeof TextEncoder === 'undefined' ? null : new TextEncoder();
 import buffer = require('buffer');
 const { Buffer } = buffer;
 
-function stringToBuffer(str) {
+function stringToBuffer(str: string): Buffer;
+function stringToBuffer<T>(str: T): T;
+function stringToBuffer(str: unknown): unknown {
   if (typeof str !== 'string') {
     return str;
   }
@@ -13,4 +15,6 @@ function stringToBuffer(str) {
   return Buffer.from(str);
 }
 
-export = { stringToBuffer };
+const browserBufferEncode: { stringToBuffer: typeof stringToBuffer } = { stringToBuffer };
+
+export = browserBufferEncode;
