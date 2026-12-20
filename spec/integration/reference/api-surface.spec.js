@@ -18,7 +18,7 @@ describe('reference api surface', () => {
     expect(errors, errors.join('\n')).to.deep.equal([]);
   });
 
-  // Internal (`_` prefixed) changes never fail. They are printed with console.warn (the default reporter shows it as
+  // Internal (`_` prefixed or renamed through renames.json) changes never fail. They are printed with console.warn (the default reporter shows it as
   // `stderr | ...`; the agent/dot reporters hide it) and the test is skipped when there are any, so the summary line
   // also counts them.
   it('internal api surface (warnings only)', async (context) => {

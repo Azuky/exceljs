@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ExcelJS = require('../../build/lib/exceljs.nodejs');
+const renames = require('../../spec/reference/renames.json');
 const { EXPECTED_DIR, FIXTURE_FILES, FIXTURE_LOAD_OPTIONS, fixtureRefPath } = require('../../spec/reference/lib/paths');
 const { writeScenario, writeCsvCase } = require('../../spec/reference/lib/write');
 const { normalizeParts } = require('../../spec/reference/lib/normalize');
@@ -81,7 +82,7 @@ async function generateFixtures(expectedDir) {
 }
 
 async function generateApi(expectedDir) {
-  writeFile(path.join(expectedDir, 'api-surface.json'), toStableJson(await collectApiSurface(ExcelJS)));
+  writeFile(path.join(expectedDir, 'api-surface.json'), toStableJson(await collectApiSurface(ExcelJS, renames)));
 }
 
 // A subtree is one function registered here.

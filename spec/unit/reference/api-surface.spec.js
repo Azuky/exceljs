@@ -163,6 +163,29 @@ describe('rename map', () => {
     ]);
   });
 
+  it('prototype names are looked up as own keys only', () => {
+    expect(compareApiSurface(base(), base(), [entry('constructor', 'x')]).errors).to.deep.equal([
+      'rename map: Cell.constructor not in reference',
+    ]);
+  });
+
+  it('an entry already applied to the reference is skipped', () => {
+    const reference = base();
+    delete reference.internal.Cell.members._value;
+    reference.internal.Cell.members.rawValue = { kind: 'property', type: 'object' };
+    expect(compareApiSurface(reference, reference, [entry('_value', 'rawValue')])).to.deep.equal({
+      errors: [],
+      warnings: [],
+    });
+  });
+
+  it('an invalid entry is an error', () => {
+    const bad = { class: 'Cell', section: 'rows', from: '_a', to: 'a', visibility: 'private' };
+    expect(compareApiSurface(base(), base(), [bad]).errors).to.deep.equal([
+      `rename map: invalid entry ${JSON.stringify(bad)}`,
+    ]);
+  });
+
   it('a mapped name is classified internal', () => {
     const map = [{ class: 'Worksheet', section: 'instance', from: '_rows', to: 'rows', visibility: 'private' }];
     expect(isInternalName('Worksheet', 'instance', 'rows', map)).to.equal(true);
@@ -176,5 +199,12 @@ describe('collectApiSurface', () => {
     const first = await collectApiSurface(ExcelJS);
     const second = await collectApiSurface(ExcelJS);
     expect(toStableJson(second)).to.equal(toStableJson(first));
+  }, 10000);
+
+  it('a mapped public Cell member lands under internal', async () => {
+    const map = [{ class: 'Cell', section: 'members', from: 'text', to: 'text', visibility: 'internal' }];
+    const surface = await collectApiSurface(ExcelJS, map);
+    expect(surface.classes.Cell.members).to.not.have.property('text');
+    expect(surface.internal.Cell.members).to.have.property('text');
   }, 10000);
 });

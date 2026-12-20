@@ -9,7 +9,7 @@ const { FIXED_DATE, pinTimezone, restoreTimezone } = require('./fixed');
 //                                 | { type: 'object' } (its members follow as `a.b` keys) | { type: <typeof> } }
 //             keyed by dotted path for nested objects, e.g. `stream.xlsx.WorkbookReader`
 //   classes:  { <constructor.name>: { extends: [<ancestor names>], members, statics, instance } }  (public names)
-//   internal: { <constructor.name>: { members, statics, instance } }                                (`_` names)
+//   internal: { <constructor.name>: { members, statics, instance } }          (`_` names and rename-map targets)
 //     members:  prototype members (lib prototypes only):  { kind: 'method', arity } | { kind: 'accessor', get, set }
 //     statics:  own members of the constructor, same shapes (plus properties)
 //     instance: own instance properties: { kind: 'property', type, ctor? }; `type`/`ctor` are sorted lists when the
@@ -351,12 +351,29 @@ function flattenGroups(section) {
   return flat;
 }
 
+const RENAME_SECTIONS = ['members', 'statics', 'instance'];
+const RENAME_VISIBILITIES = ['private', 'protected', 'internal'];
+
 // Applies the rename map to a copy of the reference: each `from` leaves its group; a non-null `to` re-enters as internal.
+// An entry already applied to the reference (a reference regenerated through the map) is skipped.
 function applyRenames(expected, renames, errors) {
   const copy = JSON.parse(JSON.stringify(expected));
-  for (const { class: className, section, from, to } of renames) {
-    const group = ['classes', 'internal'].find((g) => copy[g]?.[className]?.[section]?.[from]);
+  for (const entry of renames) {
+    const { class: className, section, from, to, visibility } = entry;
+    if (
+      typeof className !== 'string' ||
+      typeof from !== 'string' ||
+      !RENAME_SECTIONS.includes(section) ||
+      !(typeof to === 'string' || to === null) ||
+      !RENAME_VISIBILITIES.includes(visibility)
+    ) {
+      errors.push(`rename map: invalid entry ${JSON.stringify(entry)}`);
+      continue;
+    }
+    const has = (g, name) => Object.hasOwn(copy[g]?.[className]?.[section] ?? {}, name);
+    const group = ['classes', 'internal'].find((g) => has(g, from));
     if (!group) {
+      if (to === null || has('internal', to)) continue;
       errors.push(`rename map: ${className}.${from} not in reference`);
       continue;
     }

@@ -34,7 +34,7 @@ rewrites each subtree).
 
 ## Internal API warnings
 
-Changes to `_`-prefixed (internal) members never fail the API net; `compareApiSurface` returns them as `warnings`.
+Changes to `_`-prefixed members and rename-map targets (internal) never fail the API net; `compareApiSurface` returns them as `warnings`.
 `internal api surface (warnings only)` in `spec/integration/reference/api-surface.spec.js` prints them with
 `console.warn` and reports itself as skipped when there are any (the default reporter prints the `stderr | ...` block;
 the agent/dot reporters hide console output, so use `--reporter=default` or `--reporter=verbose`). No warnings means a
@@ -66,8 +66,12 @@ Each entry:
 - `section` is `members`, `statics` or `instance`; `visibility` is `private`, `protected` or `internal`.
 - `to` is the new name, or `null` when the member is removed.
 - `from` is removed from the reference (public or internal) before diffing; a non-null `to` is classified as
-  internal, so the change only warns. An entry whose `from` is not in the reference is an error.
+  internal, so the change only warns (a rename with an unchanged descriptor reports nothing). An entry whose `from`
+  is not in the reference is an error, unless the reference already reflects it (`to` is `null` or already internal).
 - Every Stage 4 rename gets an entry in the same commit as the rename.
+- The API net may be regenerated in Stage 4: `generate.js` applies the map, so renamed members stay under
+  `internal`. Entries stay in `renames.json` (they are the changelog list).
+- A renamed base-class member needs one entry per class the walk records it under.
 
 ## Regenerate
 
