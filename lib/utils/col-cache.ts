@@ -2,7 +2,7 @@ const addressRegex = /^[A-Z]+\d+$/;
 // =========================================================================
 // Column Letter to Number conversion
 class ColCache {
-  _dictionary = [
+  alphabet = [
     'A',
     'B',
     'C',
@@ -30,10 +30,10 @@ class ColCache {
     'Y',
     'Z',
   ];
-  _l2nFill = 0;
-  _l2n = {};
-  _n2l = [];
-  _level(n) {
+  filledLetterCount = 0;
+  numberByLetters = {};
+  lettersByNumber = [];
+  letterCountFor(n) {
     if (n <= 26) {
       return 1;
     }
@@ -42,7 +42,7 @@ class ColCache {
     }
     return 3;
   }
-  _fill(level) {
+  fillLookupTables(level) {
     let c;
     let v;
     let l1;
@@ -52,65 +52,65 @@ class ColCache {
     if (level >= 4) {
       throw new Error('Out of bounds. Excel supports columns from 1 to 16384');
     }
-    if (this._l2nFill < 1 && level >= 1) {
+    if (this.filledLetterCount < 1 && level >= 1) {
       while (n <= 26) {
-        c = this._dictionary[n - 1];
-        this._n2l[n] = c;
-        this._l2n[c] = n;
+        c = this.alphabet[n - 1];
+        this.lettersByNumber[n] = c;
+        this.numberByLetters[c] = n;
         n++;
       }
-      this._l2nFill = 1;
+      this.filledLetterCount = 1;
     }
-    if (this._l2nFill < 2 && level >= 2) {
+    if (this.filledLetterCount < 2 && level >= 2) {
       n = 27;
       while (n <= 26 + 26 * 26) {
         v = n - (26 + 1);
         l1 = v % 26;
         l2 = Math.floor(v / 26);
-        c = this._dictionary[l2] + this._dictionary[l1];
-        this._n2l[n] = c;
-        this._l2n[c] = n;
+        c = this.alphabet[l2] + this.alphabet[l1];
+        this.lettersByNumber[n] = c;
+        this.numberByLetters[c] = n;
         n++;
       }
-      this._l2nFill = 2;
+      this.filledLetterCount = 2;
     }
-    if (this._l2nFill < 3 && level >= 3) {
+    if (this.filledLetterCount < 3 && level >= 3) {
       n = 26 + 26 * 26 + 1;
       while (n <= 16384) {
         v = n - (26 * 26 + 26 + 1);
         l1 = v % 26;
         l2 = Math.floor(v / 26) % 26;
         l3 = Math.floor(v / (26 * 26));
-        c = this._dictionary[l3] + this._dictionary[l2] + this._dictionary[l1];
-        this._n2l[n] = c;
-        this._l2n[c] = n;
+        c = this.alphabet[l3] + this.alphabet[l2] + this.alphabet[l1];
+        this.lettersByNumber[n] = c;
+        this.numberByLetters[c] = n;
         n++;
       }
-      this._l2nFill = 3;
+      this.filledLetterCount = 3;
     }
   }
-  l2n(l) {
-    if (!this._l2n[l]) {
-      this._fill(l.length);
+  columnLettersToNumber(l) {
+    if (!this.numberByLetters[l]) {
+      this.fillLookupTables(l.length);
     }
-    if (!this._l2n[l]) {
+    if (!this.numberByLetters[l]) {
       throw new Error(`Out of bounds. Invalid column letter: ${l}`);
     }
-    return this._l2n[l];
+    return this.numberByLetters[l];
   }
-  n2l(n) {
+  columnNumberToLetters(n) {
     if (n < 1 || n > 16384) {
       throw new Error(`${n} is out of bounds. Excel supports columns from 1 to 16384`);
     }
-    if (!this._n2l[n]) {
-      this._fill(this._level(n));
+    if (!this.lettersByNumber[n]) {
+      this.fillLookupTables(this.letterCountFor(n));
     }
-    return this._n2l[n];
+    return this.lettersByNumber[n];
   }
 
   // =========================================================================
   // Address processing
-  _hash = {};
+  addressCache = {};
 
   // check if value looks like an address
   validateAddress(value) {
@@ -122,7 +122,7 @@ class ColCache {
 
   // convert address string into structure
   decodeAddress(value) {
-    const addr = value.length < 5 && this._hash[value];
+    const addr = value.length < 5 && this.addressCache[value];
     if (addr) {
       return addr;
     }
@@ -175,8 +175,8 @@ class ColCache {
 
     // mem fix - cache only the tl 100x100 square
     if (colNumber <= 100 && rowNumber <= 100) {
-      this._hash[value] = address;
-      this._hash[address.$col$row] = address;
+      this.addressCache[value] = address;
+      this.addressCache[address.$col$row] = address;
     }
 
     return address;
@@ -185,7 +185,7 @@ class ColCache {
   // convert r,c into structure (if only 1 arg, assume r is address string)
   getAddress(r, c) {
     if (c) {
-      const address = this.n2l(c) + r;
+      const address = this.columnNumberToLetters(c) + r;
       return this.decodeAddress(address);
     }
     return this.decodeAddress(r);
@@ -204,8 +204,8 @@ class ColCache {
         right: Math.max(tl.col, br.col),
       };
       // reconstruct tl, br and dimensions
-      result.tl = this.n2l(result.left) + result.top;
-      result.br = this.n2l(result.right) + result.bottom;
+      result.tl = this.columnNumberToLetters(result.left) + result.top;
+      result.br = this.columnNumberToLetters(result.right) + result.bottom;
       result.dimensions = `${result.tl}:${result.br}`;
       return result;
     }
@@ -213,7 +213,7 @@ class ColCache {
   }
 
   // convert [sheetName!][$]col[$]row[[$]col[$]row] into address or range structures
-  decodeEx(value) {
+  decodeSheetReference(value) {
     const groups = value.match(/(?:(?:(?:'((?:[^']|'')*)')|([^'^ !]*))!)?(.*)/);
 
     const sheetName = groups[1] || groups[2]; // Qouted and unqouted groups
@@ -228,8 +228,8 @@ class ColCache {
       const bottom = Math.max(tl.row, br.row);
       const right = Math.max(tl.col, br.col);
 
-      tl = this.n2l(left) + top;
-      br = this.n2l(right) + bottom;
+      tl = this.columnNumberToLetters(left) + top;
+      br = this.columnNumberToLetters(right) + bottom;
 
       return {
         top,
@@ -237,12 +237,12 @@ class ColCache {
         bottom,
         right,
         sheetName,
-        tl: { address: tl, col: left, row: top, $col$row: `$${this.n2l(left)}$${top}`, sheetName },
+        tl: { address: tl, col: left, row: top, $col$row: `$${this.columnNumberToLetters(left)}$${top}`, sheetName },
         br: {
           address: br,
           col: right,
           row: bottom,
-          $col$row: `$${this.n2l(right)}$${bottom}`,
+          $col$row: `$${this.columnNumberToLetters(right)}$${bottom}`,
           sheetName,
         },
         dimensions: `${tl}:${br}`,
@@ -258,7 +258,7 @@ class ColCache {
 
   // convert row,col into address string
   encodeAddress(row, col) {
-    return this.n2l(col) + row;
+    return this.columnNumberToLetters(col) + row;
   }
 
   // convert row,col into string address or t,l,b,r into range
