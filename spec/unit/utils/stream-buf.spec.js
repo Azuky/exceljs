@@ -61,6 +61,70 @@ describe('StreamBuf', () => {
     }
   });
 
+  describe('shape', () => {
+    it('instance keys match the baseline list', () => {
+      expect(Object.keys(new StreamBuf())).to.deep.equal([
+        'bufSize',
+        'buffers',
+        'batch',
+        'corked',
+        'inPos',
+        'outPos',
+        'pipes',
+        'paused',
+        'encoding',
+      ]);
+    });
+
+    // utils.inherits copies the methods as enumerable keys
+    it('prototype keys match the baseline list', () => {
+      expect(Object.keys(StreamBuf.prototype)).to.deep.equal([
+        'toBuffer',
+        '_getWritableBuffer',
+        '_pipe',
+        '_writeToBuffers',
+        'write',
+        'cork',
+        '_flush',
+        'uncork',
+        'end',
+        'read',
+        'setEncoding',
+        'pause',
+        'resume',
+        'isPaused',
+        'pipe',
+        'unpipe',
+        'unshift',
+        'wrap',
+      ]);
+    });
+  });
+
+  describe('round-trip', () => {
+    it('reads back mixed string, Buffer and StringBuf writes in order', async () => {
+      const stream = new StreamBuf({ bufSize: 4 });
+      const strBuf = new StringBuf({ size: 64 });
+      strBuf.addText('-sb-');
+      await stream.write('abc');
+      await stream.write(Buffer.from('-buf-'));
+      await stream.write(strBuf);
+      expect(stream.toBuffer().toString()).to.equal('abc-buf--sb-');
+      expect(stream.read().toString()).to.equal('abc-buf--sb-');
+    });
+
+    it('pipes written data to a destination', async () => {
+      const chunks = [];
+      const sink = { write: (data, cb) => (chunks.push(data), cb()), end: () => chunks.push('end') };
+      const stream = new StreamBuf();
+      stream.pipe(sink);
+      await stream.write('hello');
+      stream.end();
+      expect(Buffer.concat(chunks.filter((c) => typeof c !== 'string')).toString()).to.equal('hello');
+      expect(chunks[chunks.length - 1]).to.equal('end');
+    });
+  });
+
   describe('partial reads', () => {
     // known bug: BufferChunk read(size) copies up to index `size` instead of `iRead + size`, so a second partial read returns NUL bytes — see spec/KNOWN-BUGS.md
     knownBug(
