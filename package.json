@@ -66,7 +66,7 @@
     "lint:fix": "oxlint --fix",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "benchmark": "pnpm run build:lib && node --expose-gc benchmark",
-    "benchmark:debug": "node --expose-gc --inspect-brk --trace-deopt benchmark",
+    "benchmark:debug": "pnpm run build:lib && node --expose-gc --inspect-brk --trace-deopt benchmark",
     "benchmark:compare": "node scripts/benchmark/compare.mjs",
     "build:lib": "tsdown -c tsdown.lib.config.ts",
     "build": "pnpm run clean && tsdown",

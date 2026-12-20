@@ -2,7 +2,7 @@
 // Pin the timezone first: Dates are rendered in local time (e.g. in CSV), which would make references machine-dependent.
 process.env.TZ = 'UTC';
 // Regenerates the committed references under spec/reference/expected. Run on Node 24 (.nvmrc) only.
-// Usage: node scripts/reference/generate.js [--only scenarios|csv|fixtures|api]
+// Usage: pnpm run reference:update -- [--only scenarios|csv|fixtures|api]
 const fs = require('fs');
 const path = require('path');
 

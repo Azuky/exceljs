@@ -7,11 +7,11 @@ const shared = {
   testTimeout: 2000,
   hookTimeout: 2000,
   setupFiles: ['spec/config/setup.mjs'],
-  globalSetup: ['spec/config/build-lib.mjs'],
 };
 
 export default defineConfig({
   test: {
+    globalSetup: ['spec/config/build-lib.mjs'],
     projects: [
       { test: { ...shared, name: 'unit', include: ['spec/unit/**/*.spec.js'] } },
       { test: { ...shared, name: 'integration', include: ['spec/integration/**/*.spec.js'] } },

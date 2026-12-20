@@ -1,5 +1,5 @@
 /* eslint-disable no-console, no-process-exit */
-// Usage: node --expose-gc benchmark [--lib <entry>] [--json <file>] [--runs <n>] [--only <case,...>]
+// Usage: pnpm run benchmark -- [--lib <entry>] [--json <file>] [--runs <n>] [--only <case,...>]
 // Run via `pnpm run benchmark` so --expose-gc is set.
 const fs = require('fs');
 const path = require('path');

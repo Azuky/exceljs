@@ -11,7 +11,9 @@ export default defineConfig({
   outDir: process.env.BUILD_LIB_OUT ?? 'build/lib',
   tsconfig: 'tsconfig.lib.json',
   dts: false,
-  clean: true,
+  // an override folder is never emptied: tsdown's clean deletes everything in it, dotfiles included
+  clean: !process.env.BUILD_LIB_OUT,
+  report: false,
   sourcemap: true,
   outExtensions: () => ({ js: '.js' }),
 });

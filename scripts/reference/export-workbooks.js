@@ -3,7 +3,7 @@
 process.env.TZ = 'UTC';
 // Writes the raw (not normalized) output of every reference scenario x writer and every CSV case, so the files can be
 // opened by hand in Excel or LibreOffice.
-// Usage: node scripts/reference/export-workbooks.js --out <dir>
+// Usage: pnpm run reference:export -- --out <dir>
 const fs = require('fs');
 const path = require('path');
 
@@ -19,7 +19,7 @@ function arg(name) {
 async function main() {
   const out = arg('--out');
   if (!out) {
-    console.error('Usage: node scripts/reference/export-workbooks.js --out <dir>');
+    console.error('Usage: pnpm run reference:export -- --out <dir>');
     process.exit(2);
   }
   if (fs.existsSync(out) && fs.readdirSync(out).length > 0) {

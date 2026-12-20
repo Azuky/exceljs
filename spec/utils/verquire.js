@@ -1,4 +1,4 @@
-// this module allows the specs to load modules from the source tree
+// this module allows the specs to load modules from the per-file test build in build/lib
 
 const libs = {};
 const basePath = '../../build/lib/';

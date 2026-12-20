@@ -8,7 +8,7 @@ describe('test copy of lib in build/lib', () => {
   it('verquire loads from build/lib', () => {
     verquire('utils/col-cache');
     const loaded = Object.keys(require.cache).find((f) => f.endsWith(`${path.sep}utils${path.sep}col-cache.js`));
-    expect(loaded.startsWith(path.resolve('build/lib') + path.sep)).to.equal(true);
+    expect(loaded.startsWith(path.resolve(__dirname, '../../../build/lib') + path.sep)).to.equal(true);
   });
 
   it('LIB_DIR points into build/lib with the platform separator', () => {
@@ -18,7 +18,7 @@ describe('test copy of lib in build/lib', () => {
   it('build-lib globalSetup builds when build/lib is absent', { timeout: 60000 }, () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'build-lib-'));
     try {
-      execFileSync('node', ['spec/config/build-lib.mjs', '--standalone'], {
+      execFileSync(process.execPath, [path.resolve(__dirname, '../../config/build-lib.mjs'), '--standalone'], {
         env: { ...process.env, BUILD_LIB_OUT: out },
         stdio: 'pipe',
       });
