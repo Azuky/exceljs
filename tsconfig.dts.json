@@ -1,0 +1,8 @@
+{
+  // read by tsdown only (check:declarations); never run `tsc -p` on it: TS 7.0.2 panics on isolatedDeclarations + allowJs
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "declaration": true,
+    "isolatedDeclarations": true
+  }
+}

@@ -2,7 +2,7 @@ const addressRegex = /^[A-Z]+\d+$/;
 // =========================================================================
 // Column Letter to Number conversion
 class ColCache {
-  alphabet = [
+  private alphabet: string[] = [
     'A',
     'B',
     'C',
@@ -30,29 +30,29 @@ class ColCache {
     'Y',
     'Z',
   ];
-  filledLetterCount = 0;
-  numberByLetters = {};
-  lettersByNumber = [];
-  letterCountFor(n) {
-    if (n <= 26) {
+  private filledLetterCount = 0;
+  private numberByLetters: Record<string, number> = {};
+  private lettersByNumber: string[] = [];
+  private letterCountFor(columnNumber: number): number {
+    if (columnNumber <= 26) {
       return 1;
     }
-    if (n <= 26 * 26) {
+    if (columnNumber <= 26 * 26) {
       return 2;
     }
     return 3;
   }
-  fillLookupTables(level) {
+  private fillLookupTables(letterCount: number): void {
     let c;
     let v;
     let l1;
     let l2;
     let l3;
     let n = 1;
-    if (level >= 4) {
+    if (letterCount >= 4) {
       throw new Error('Out of bounds. Excel supports columns from 1 to 16384');
     }
-    if (this.filledLetterCount < 1 && level >= 1) {
+    if (this.filledLetterCount < 1 && letterCount >= 1) {
       while (n <= 26) {
         c = this.alphabet[n - 1];
         this.lettersByNumber[n] = c;
@@ -61,7 +61,7 @@ class ColCache {
       }
       this.filledLetterCount = 1;
     }
-    if (this.filledLetterCount < 2 && level >= 2) {
+    if (this.filledLetterCount < 2 && letterCount >= 2) {
       n = 27;
       while (n <= 26 + 26 * 26) {
         v = n - (26 + 1);
@@ -74,7 +74,7 @@ class ColCache {
       }
       this.filledLetterCount = 2;
     }
-    if (this.filledLetterCount < 3 && level >= 3) {
+    if (this.filledLetterCount < 3 && letterCount >= 3) {
       n = 26 + 26 * 26 + 1;
       while (n <= 16384) {
         v = n - (26 * 26 + 26 + 1);
@@ -89,31 +89,34 @@ class ColCache {
       this.filledLetterCount = 3;
     }
   }
-  columnLettersToNumber(l) {
-    if (!this.numberByLetters[l]) {
-      this.fillLookupTables(l.length);
+  /** @internal */
+  columnLettersToNumber(letters: string): number {
+    if (!this.numberByLetters[letters]) {
+      this.fillLookupTables(letters.length);
     }
-    if (!this.numberByLetters[l]) {
-      throw new Error(`Out of bounds. Invalid column letter: ${l}`);
+    if (!this.numberByLetters[letters]) {
+      throw new Error(`Out of bounds. Invalid column letter: ${letters}`);
     }
-    return this.numberByLetters[l];
+    return this.numberByLetters[letters];
   }
-  columnNumberToLetters(n) {
-    if (n < 1 || n > 16384) {
-      throw new Error(`${n} is out of bounds. Excel supports columns from 1 to 16384`);
+  /** @internal */
+  columnNumberToLetters(columnNumber: number): string {
+    if (columnNumber < 1 || columnNumber > 16384) {
+      throw new Error(`${columnNumber} is out of bounds. Excel supports columns from 1 to 16384`);
     }
-    if (!this.lettersByNumber[n]) {
-      this.fillLookupTables(this.letterCountFor(n));
+    if (!this.lettersByNumber[columnNumber]) {
+      this.fillLookupTables(this.letterCountFor(columnNumber));
     }
-    return this.lettersByNumber[n];
+    return this.lettersByNumber[columnNumber];
   }
 
   // =========================================================================
   // Address processing
-  addressCache = {};
+  private addressCache: Record<string, colCache.Address> = {};
 
   // check if value looks like an address
-  validateAddress(value) {
+  /** @internal */
+  validateAddress(value: string): boolean {
     if (!addressRegex.test(value)) {
       throw new Error(`Invalid Address: ${value}`);
     }
@@ -121,17 +124,18 @@ class ColCache {
   }
 
   // convert address string into structure
-  decodeAddress(value) {
+  /** @internal */
+  decodeAddress(value: string): colCache.Address {
     const addr = value.length < 5 && this.addressCache[value];
     if (addr) {
       return addr;
     }
     let hasCol = false;
     let col = '';
-    let colNumber = 0;
+    let colNumber: number | undefined = 0;
     let hasRow = false;
     let row = '';
-    let rowNumber = 0;
+    let rowNumber: number | undefined = 0;
     for (let i = 0, char; i < value.length; i++) {
       char = value.charCodeAt(i);
       // col should before row
@@ -166,7 +170,7 @@ class ColCache {
     // in case $row$col
     value = col + row;
 
-    const address = {
+    const address: colCache.Address = {
       address: value,
       col: colNumber,
       row: rowNumber,
@@ -174,7 +178,7 @@ class ColCache {
     };
 
     // mem fix - cache only the tl 100x100 square
-    if (colNumber <= 100 && rowNumber <= 100) {
+    if ((colNumber as number) <= 100 && (rowNumber as number) <= 100) {
       this.addressCache[value] = address;
       this.addressCache[address.$col$row] = address;
     }
@@ -183,26 +187,28 @@ class ColCache {
   }
 
   // convert r,c into structure (if only 1 arg, assume r is address string)
-  getAddress(r, c) {
-    if (c) {
-      const address = this.columnNumberToLetters(c) + r;
+  /** @internal */
+  getAddress(row: string | number, column?: number): colCache.Address {
+    if (column) {
+      const address = this.columnNumberToLetters(column) + row;
       return this.decodeAddress(address);
     }
-    return this.decodeAddress(r);
+    return this.decodeAddress(row as string);
   }
 
   // convert [address], [tl:br] into address structures
-  decode(value) {
+  /** @internal */
+  decode(value: string): colCache.Address | colCache.Range {
     const parts = value.split(':');
     if (parts.length === 2) {
       const tl = this.decodeAddress(parts[0]);
       const br = this.decodeAddress(parts[1]);
       const result = {
-        top: Math.min(tl.row, br.row),
-        left: Math.min(tl.col, br.col),
-        bottom: Math.max(tl.row, br.row),
-        right: Math.max(tl.col, br.col),
-      };
+        top: Math.min(tl.row as number, br.row as number),
+        left: Math.min(tl.col as number, br.col as number),
+        bottom: Math.max(tl.row as number, br.row as number),
+        right: Math.max(tl.col as number, br.col as number),
+      } as colCache.Range;
       // reconstruct tl, br and dimensions
       result.tl = this.columnNumberToLetters(result.left) + result.top;
       result.br = this.columnNumberToLetters(result.right) + result.bottom;
@@ -213,23 +219,24 @@ class ColCache {
   }
 
   // convert [sheetName!][$]col[$]row[[$]col[$]row] into address or range structures
-  decodeSheetReference(value) {
-    const groups = value.match(/(?:(?:(?:'((?:[^']|'')*)')|([^'^ !]*))!)?(.*)/);
+  /** @internal */
+  decodeSheetReference(value: string): colCache.SheetReference {
+    const groups = value.match(/(?:(?:(?:'((?:[^']|'')*)')|([^'^ !]*))!)?(.*)/) as RegExpMatchArray; // the pattern matches every string
 
     const sheetName = groups[1] || groups[2]; // Qouted and unqouted groups
     const reference = groups[3]; // Remaining address
 
     const parts = reference.split(':');
     if (parts.length > 1) {
-      let tl = this.decodeAddress(parts[0]);
-      let br = this.decodeAddress(parts[1]);
-      const top = Math.min(tl.row, br.row);
-      const left = Math.min(tl.col, br.col);
-      const bottom = Math.max(tl.row, br.row);
-      const right = Math.max(tl.col, br.col);
+      const first = this.decodeAddress(parts[0]);
+      const second = this.decodeAddress(parts[1]);
+      const top = Math.min(first.row as number, second.row as number);
+      const left = Math.min(first.col as number, second.col as number);
+      const bottom = Math.max(first.row as number, second.row as number);
+      const right = Math.max(first.col as number, second.col as number);
 
-      tl = this.columnNumberToLetters(left) + top;
-      br = this.columnNumberToLetters(right) + bottom;
+      const tl = this.columnNumberToLetters(left) + top;
+      const br = this.columnNumberToLetters(right) + bottom;
 
       return {
         top,
@@ -257,12 +264,14 @@ class ColCache {
   }
 
   // convert row,col into address string
-  encodeAddress(row, col) {
-    return this.columnNumberToLetters(col) + row;
+  /** @internal */
+  encodeAddress(row: number, column: number): string {
+    return this.columnNumberToLetters(column) + row;
   }
 
   // convert row,col into string address or t,l,b,r into range
-  encode(...args) {
+  /** @internal */
+  encode(...args: number[]): string {
     switch (args.length) {
       case 2:
         return this.encodeAddress(args[0], args[1]);
@@ -274,7 +283,8 @@ class ColCache {
   }
 
   // return true if address is contained within range
-  inRange(range, address) {
+  /** @internal */
+  inRange(range: number[], address: number[]): boolean {
     const [left, top, , right, bottom] = range;
     const [col, row] = address;
     return col >= left && col <= right && row >= top && row <= bottom;
@@ -282,5 +292,39 @@ class ColCache {
 }
 
 const colCache: ColCache = new ColCache();
+
+declare namespace colCache {
+  interface Address {
+    address: string;
+    // undefined when the address has no column / no row part
+    col: number | undefined;
+    row: number | undefined;
+    $col$row: string;
+    sheetName?: string;
+  }
+
+  interface Range {
+    top: number;
+    left: number;
+    bottom: number;
+    right: number;
+    tl: string;
+    br: string;
+    dimensions: string;
+  }
+
+  interface SheetRange {
+    top: number;
+    left: number;
+    bottom: number;
+    right: number;
+    sheetName: string | undefined;
+    tl: Address;
+    br: Address;
+    dimensions: string;
+  }
+
+  type SheetReference = SheetRange | Address | { sheetName?: string; error: string };
+}
 
 export = colCache;
