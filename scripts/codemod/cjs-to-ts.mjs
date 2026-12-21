@@ -14,7 +14,7 @@ const NEEDS_MANUAL = /require\(|module\.exports|exports\./;
 
 const moduleBinding = (path) =>
   path
-    .split('/')
+    .split(/[/:]/)
     .pop()
     .replace(/[-_.]+(\w)/g, (_, c) => c.toUpperCase());
 
@@ -69,7 +69,7 @@ export { transform };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const file of process.argv.slice(2)) {
     const target = file.replace(/\.js$/, '.ts');
-    execFileSync('git', ['mv', file, target]);
+    execFileSync('git', ['mv', '--', file, target]);
     const { code, manual } = transform(readFileSync(target, 'utf8'));
     writeFileSync(target, code);
     for (const line of manual) console.log(`${target}:${line}: manual`);

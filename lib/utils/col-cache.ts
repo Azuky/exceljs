@@ -177,6 +177,7 @@ class ColCache {
       $col$row: `$${col}$${row}`,
     };
 
+    // as number: a whole-row/column ref leaves one of these undefined, and undefined <= 100 is false, as before
     // mem fix - cache only the tl 100x100 square
     if ((colNumber as number) <= 100 && (rowNumber as number) <= 100) {
       this.addressCache[value] = address;
@@ -203,6 +204,7 @@ class ColCache {
     if (parts.length === 2) {
       const tl = this.decodeAddress(parts[0]);
       const br = this.decodeAddress(parts[1]);
+      // as number: a whole-row/column ref leaves row/col undefined; Math.min/max give NaN for it, as before
       const result = {
         top: Math.min(tl.row as number, br.row as number),
         left: Math.min(tl.col as number, br.col as number),
@@ -221,7 +223,8 @@ class ColCache {
   // convert [sheetName!][$]col[$]row[[$]col[$]row] into address or range structures
   /** @internal */
   decodeSheetReference(value: string): colCache.SheetReference {
-    const groups = value.match(/(?:(?:(?:'((?:[^']|'')*)')|([^'^ !]*))!)?(.*)/) as RegExpMatchArray; // the pattern matches every string
+    // the pattern matches every string
+    const groups = value.match(/(?:(?:(?:'((?:[^']|'')*)')|([^'^ !]*))!)?(.*)/) as RegExpMatchArray;
 
     const sheetName = groups[1] || groups[2]; // Qouted and unqouted groups
     const reference = groups[3]; // Remaining address
@@ -230,6 +233,7 @@ class ColCache {
     if (parts.length > 1) {
       const first = this.decodeAddress(parts[0]);
       const second = this.decodeAddress(parts[1]);
+      // as number: a whole-row/column ref leaves row/col undefined; Math.min/max give NaN for it, as before
       const top = Math.min(first.row as number, second.row as number);
       const left = Math.min(first.col as number, second.col as number);
       const bottom = Math.max(first.row as number, second.row as number);

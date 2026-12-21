@@ -10,6 +10,12 @@ describe('cjs-to-ts codemod', () => {
     );
   });
 
+  it('strips the node: scheme from the module binding', () => {
+    expect(transform("const { readFileSync } = require('node:fs');").code).to.contain(
+      "import fs = require('node:fs');",
+    );
+  });
+
   it('converts node built-ins', () => {
     expect(transform("const crypto = require('crypto');").code).to.equal("import crypto = require('crypto');");
   });

@@ -16,18 +16,22 @@ class StringBuf {
     this.cachedCopy = undefined;
   }
 
+  /** @internal */
   get length(): number {
     return this.writePosition;
   }
 
+  /** @internal */
   get capacity(): number {
     return this.backingBuffer.length;
   }
 
+  /** @internal */
   get buffer(): Buffer {
     return this.backingBuffer;
   }
 
+  /** @internal */
   toBuffer(): Buffer {
     // return the current data as a single enclosing buffer
     if (!this.cachedCopy) {
@@ -37,6 +41,7 @@ class StringBuf {
     return this.cachedCopy;
   }
 
+  /** @internal */
   reset(position?: number): void {
     position = position || 0;
     this.cachedCopy = undefined;
@@ -53,6 +58,7 @@ class StringBuf {
     this.backingBuffer = buf;
   }
 
+  /** @internal */
   addText(text: string): void {
     this.cachedCopy = undefined;
 
@@ -69,6 +75,7 @@ class StringBuf {
     this.writePosition = inPos;
   }
 
+  /** @internal */
   addStringBuf(inBuf: StringBuf): void {
     if (inBuf.length) {
       this.cachedCopy = undefined;
@@ -76,7 +83,6 @@ class StringBuf {
       if (this.length + inBuf.length > this.capacity) {
         this.grow(this.length + inBuf.length);
       }
-      // eslint-disable-next-line no-underscore-dangle
       inBuf.backingBuffer.copy(this.backingBuffer, this.writePosition, 0, inBuf.length);
       this.writePosition += inBuf.length;
     }

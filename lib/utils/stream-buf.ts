@@ -193,6 +193,7 @@ class StreamBuf {
     this.encoding = null;
   }
 
+  /** @internal */
   toBuffer(): Buffer | null {
     switch (this.buffers.length) {
       case 0:
@@ -398,7 +399,8 @@ class StreamBuf {
 }
 
 // The Duplex members this class inherits through the prototype link below. TODO(ts): the overridden members are
-// omitted because their runtime shapes differ from Duplex's (write is async; pipe, end, setEncoding... return undefined).
+// omitted because their runtime shapes differ from Duplex's (write is async; pipe, end, setEncoding... return
+// undefined).
 interface StreamBuf extends Omit<
   Stream.Duplex,
   | 'write'

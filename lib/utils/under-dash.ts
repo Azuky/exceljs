@@ -1,7 +1,8 @@
 const { toString } = Object.prototype;
 const escapeHtmlRegex = /["&<>]/;
 type Collection = unknown[] | Record<string, unknown> | null | undefined;
-// TODO(ts): any: the implementation serves arrays (index key) and objects (string key); the overloads below carry the exact types
+// TODO(ts): any: the implementation serves arrays (index key) and objects (string key);
+// the overloads below carry the exact types
 type Iteratee<R> = (value: any, key: any) => R;
 
 // Overloads keep the callback's key type exact for arrays (number) and objects (string).
@@ -174,6 +175,7 @@ const _: _.UnderDash = {
     return toString.call(val) === '[object Object]';
   },
 
+  // TODO(ts): any via arguments; overload at 225 carries the type
   deepMerge(): Record<string, unknown> {
     const target = arguments[0] || {};
     const { length } = arguments;

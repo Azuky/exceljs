@@ -78,6 +78,7 @@ class CellMatrix {
     delete row[address.col as number];
   }
 
+  /** @internal */
   forEachInSheet(sheetName: string, callback: CellMatrix.Callback): void {
     const sheet = this.sheets[sheetName];
     if (sheet) {
@@ -152,6 +153,7 @@ class CellMatrix {
     return undefined;
   }
 
+  /** @internal */
   spliceRows(sheetName: string, start: number, numDelete: number, numInsert: number): void {
     const sheet = this.sheets[sheetName];
     if (sheet) {
@@ -163,6 +165,7 @@ class CellMatrix {
     }
   }
 
+  /** @internal */
   spliceColumns(sheetName: string, start: number, numDelete: number, numInsert: number): void {
     const sheet = this.sheets[sheetName];
     if (sheet) {

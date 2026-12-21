@@ -8,22 +8,27 @@ class SharedStrings {
     this.indexByString = Object.create(null);
   }
 
+  /** @internal */
   get count(): number {
     return this.strings.length;
   }
 
+  /** @internal */
   get values(): string[] {
     return this.strings;
   }
 
+  /** @internal */
   get totalRefs(): number {
     return this.referenceCount;
   }
 
+  /** @internal */
   getString(index: number): string {
     return this.strings[index];
   }
 
+  /** @internal */
   add(value: string): number {
     let index = this.indexByString[value];
     if (index === undefined) {
